@@ -169,7 +169,7 @@ const AuthSuccessScreen = () => {
         transition={{ delay: 1.5, duration: 0.8 }}
         className="absolute bottom-6 left-1/2 transform -translate-x-1/2"
       >
-        <p className="text-white opacity-60 text-sm flex items-center">
+        <p className="text-white opacity-60 text-sm flex items-center justify-center">
           <HandRaisedIcon className="w-4 h-4 mr-2" />
           Touchez pour continuer
         </p>
