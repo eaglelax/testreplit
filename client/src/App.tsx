@@ -16,6 +16,7 @@ import WelcomeScreen from "@/pages/welcome-screen";
 import PromisesParticularScreen from "@/pages/promises-particular-screen";
 import PromisesProScreen from "@/pages/promises-pro-screen";
 import NotificationPermissionScreen from "@/pages/notification-permission-screen";
+import SignUpScreen from "@/pages/sign-up-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 // Composant pour gérer le scroll vers le haut lors des changements de route
@@ -66,6 +67,9 @@ function Router() {
       
       {/* PAGE 11 - NotificationPermissionScreen */}
       <Route path="/permissions/notifications" component={NotificationPermissionScreen} />
+      
+      {/* PAGE 12 - SignUpScreen */}
+      <Route path="/auth/register" component={SignUpScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
