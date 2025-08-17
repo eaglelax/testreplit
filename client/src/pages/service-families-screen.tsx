@@ -164,18 +164,14 @@ const ServiceFamiliesScreen = () => {
           {/* Logo et Navigation - Mobile optimisé */}
           <div className="flex items-center justify-between mb-6 sm:mb-8">
             <div className="flex items-center space-x-2 sm:space-x-3">
-              <div 
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
-                style={{ background: '#492884' }}
-              >
-                <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-white relative">
-                  <div 
-                    className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full absolute -bottom-0.5 -left-0.5 sm:-bottom-1 sm:-left-1"
-                    style={{ background: '#EC681F' }}
-                  ></div>
-                </div>
-              </div>
-              <span className="text-white text-lg sm:text-xl font-bold">leclub</span>
+              <img 
+                src="/attached_assets/LOGO O 2025_Plan de travail 1 copie copy 14_1755438037808.png"
+                alt="Club O"
+                className="h-8 sm:h-10 w-auto"
+                style={{ 
+                  filter: 'brightness(0) invert(1)', // Rend le logo blanc sur fond violet
+                }}
+              />
             </div>
             <button 
               className="text-white hover:text-gray-300 transition-colors p-2"
