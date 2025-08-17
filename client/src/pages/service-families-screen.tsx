@@ -221,7 +221,8 @@ const ServiceFamiliesScreen: React.FC = () => {
             {serviceFamilies.map((service, index) => (
               <motion.div
                 key={service.id}
-                className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm relative cursor-pointer transition-all duration-200 hover:shadow-md transform hover:scale-105"
+                className="bg-white rounded-2xl p-4 border-2 shadow-sm relative cursor-pointer transition-all duration-200 hover:shadow-md transform hover:scale-105"
+                style={{ borderColor: service.color }}
                 onClick={() => handleServiceClick(service.id)}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
