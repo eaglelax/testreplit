@@ -96,7 +96,7 @@ const ConsentScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-club-o-bg pb-32 sm:pb-24" data-testid="consent-container">
+    <div className="min-h-screen bg-club-o-bg pb-40 sm:pb-32" data-testid="consent-container">
       {/* Header */}
       <motion.div 
         className="px-4 sm:px-5 pt-8 sm:pt-12 pb-4 sm:pb-6"
@@ -143,7 +143,7 @@ const ConsentScreen = () => {
 
       {/* Scroll Container */}
       <motion.div 
-        className="px-4 sm:px-5 space-y-3 sm:space-y-4 pb-6"
+        className="px-4 sm:px-5 space-y-3 sm:space-y-4 pb-8 sm:pb-6"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.6 }}
@@ -263,7 +263,7 @@ const ConsentScreen = () => {
 
       {/* Sticky Footer */}
       <motion.div 
-        className="fixed bottom-0 left-0 right-0 px-4 sm:px-5 pb-6 sm:pb-8 pt-4"
+        className="fixed bottom-0 left-0 right-0 px-4 sm:px-5 pb-6 sm:pb-8 pt-6"
         style={{
           background: "linear-gradient(to bottom, transparent 0%, rgba(28, 22, 54, 0.9) 95%)"
         }}
