@@ -81,7 +81,7 @@ const SuperAdminMenu = () => {
       ]
     },
     { path: "/profile/setup-pro", name: "PAGE 19 - ProfileFormProScreen", description: "Formulaire profil professionnel", status: 'created', phase: 'MVP', lot: "Onboarding" },
-    { path: "/auth/create-pin", name: "PinCreationScreen", description: "Création PIN 4 chiffres", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/auth/create-pin", name: "PAGE 20 - PinCreationScreen", description: "Création code PIN", status: 'created', phase: 'MVP', lot: "Auth" },
     { path: "/auth/create-pin-pro", name: "PinCreationProScreen", description: "PIN renforcé professionnel", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/profile/setup-success", name: "ProfileSetupSuccessScreen", description: "Confirmation création profil", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/groups/join", name: "JoinGroupScreen", description: "Rejoindre groupe", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 20 - PinCreationScreen (/auth/create-pin)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+            --white: #FFFFFF;
+            --black: #1A1A1A;
+            --gray-100: #F5F5F5;
+            --gray-300: #D1D5DB;
+            --gray-500: #6B7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            min-height: 100vh;
+        }
+
+        .font-manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .pin-input {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            border: 2px solid #E5E7EB;
+            background: #F9FAFB;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            transition: all 150ms ease-out;
+        }
+
+        .pin-input:focus {
+            outline: none;
+            border-color: var(--club-o-purple);
+            background: #F8F4FF;
+            box-shadow: 0 0 0 4px rgba(73, 40, 132, 0.1);
+        }
+
+        .pin-input.filled {
+            border-color: var(--club-o-purple);
+            background: var(--club-o-purple);
+            color: white;
+        }
+
+        .pin-input.error {
+            border-color: #EF4444;
+            background: #FEF2F2;
+            animation: shake 0.3s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .toggle-track {
+            width: 48px;
+            height: 24px;
+            background: #E5E7EB;
+            border-radius: 12px;
+            position: relative;
+            transition: all 200ms ease-out;
+            cursor: pointer;
+        }
+
+        .toggle-track.active {
+            background: var(--club-o-purple);
+        }
+
+        .toggle-thumb {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 10px;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 200ms ease-out;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .toggle-track.active .toggle-thumb {
+            transform: translateX(24px);
+        }
+
+        .btn-primary {
+            background: var(--club-o-purple);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 150ms ease-out;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--club-o-orange);
+            transform: scale(1.02);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--club-o-purple);
+            padding: 12px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 150ms ease-out;
+            border: 2px solid var(--club-o-purple);
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--club-o-purple);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .security-tip {
+            background: #F8F4FF;
+            border: 1px solid #E0E7FF;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 8px 0;
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .success-animation {
+            animation: successPulse 0.6s ease-out;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .orbital-glow {
+            position: relative;
+        }
+
+        .orbital-glow::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 28px;
+            background: conic-gradient(var(--club-o-orange), transparent, var(--club-o-orange));
+            animation: rotate 3s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen">
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <!-- Main Card -->
+            <div class="bg-white rounded-2xl p-8 card-shadow border border-gray-100">
+                <!-- Logo Club O -->
+                <div class="text-center mb-6">
+                    <div class="w-12 h-12 mx-auto bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="18" cy="6" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h1 class="font-manrope text-2xl font-bold text-gray-900 mb-2">Créez votre code PIN</h1>
+                    <p class="text-gray-600 text-sm">Sécurisez votre compte avec un code à 4 chiffres</p>
+                </div>
+
+                <!-- PIN Creation Form -->
+                <div id="pinForm" class="space-y-6">
+                    <!-- PIN Input Phase -->
+                    <div id="pinInputSection">
+                        <div class="text-center mb-6">
+                            <!-- Lock Icon -->
+                            <div class="w-16 h-16 mx-auto mb-4 bg-purple-50 rounded-full flex items-center justify-center orbital-glow">
+                                <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </div>
+                            <h3 id="pinTitle" class="font-manrope text-lg font-semibold text-gray-900 mb-2">
+                                Créez votre PIN
+                            </h3>
+                            <p id="pinInstruction" class="text-gray-600 text-sm">
+                                Choisissez 4 chiffres faciles à retenir
+                            </p>
+                        </div>
+
+                        <!-- PIN Inputs -->
+                        <div class="flex justify-center space-x-4 mb-6">
+                            <input type="tel" maxlength="1" class="pin-input" id="pin1" autocomplete="off">
+                            <input type="tel" maxlength="1" class="pin-input" id="pin2" autocomplete="off">
+                            <input type="tel" maxlength="1" class="pin-input" id="pin3" autocomplete="off">
+                            <input type="tel" maxlength="1" class="pin-input" id="pin4" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <!-- Security Tips -->
+                    <div class="space-y-3">
+                        <h4 class="font-manrope text-sm font-semibold text-gray-900 flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.031 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            Conseils sécurité
+                        </h4>
+                        
+                        <div class="security-tip">
+                            <div class="flex items-start">
+                                <svg class="w-4 h-4 mt-0.5 mr-2 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                                </svg>
+                                <div class="text-xs text-gray-700">
+                                    <strong>Évitez :</strong> 1234, 0000, votre année de naissance
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-tip">
+                            <div class="flex items-start">
+                                <svg class="w-4 h-4 mt-0.5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <div class="text-xs text-gray-700">
+                                    <strong>Recommandé :</strong> Combinaison personnelle non évidente
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biometric Toggle -->
+                    <div class="bg-gray-50 rounded-xl p-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-3 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Authentification biométrique</p>
+                                    <p class="text-xs text-gray-600">Empreinte digitale ou Face ID</p>
+                                </div>
+                            </div>
+                            <div class="toggle-track" id="biometricToggle" onclick="toggleBiometric()">
+                                <div class="toggle-thumb"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="space-y-3 pt-4">
+                        <button type="button" class="btn-primary w-full" id="continueBtn" onclick="handlePinCreation()">
+                            Continuer
+                        </button>
+                        <button type="button" class="btn-secondary w-full" onclick="goBack()">
+                            Retour
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Success Message (Hidden initially) -->
+                <div id="successMessage" class="hidden text-center py-8">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center success-animation">
+                        <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-manrope text-xl font-bold text-gray-900 mb-2">PIN créé avec succès</h3>
+                    <p class="text-gray-600 mb-6">Votre compte est maintenant sécurisé</p>
+                    <button class="btn-primary" onclick="completeSetup()">
+                        Terminer la configuration
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="text-center mt-6">
+                <p class="text-xs text-gray-500">
+                    <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Ce code protège vos paiements et données sensibles
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPhase = 'create'; // 'create' or 'confirm'
+        let firstPin = '';
+        let biometricEnabled = false;
+        
+        // PIN input handling
+        const pinInputs = document.querySelectorAll('.pin-input');
+        
+        pinInputs.forEach((input, index) => {
+            input.addEventListener('input', function(e) {
+                const value = e.target.value;
+                
+                // Only allow digits
+                if (!/^\d$/.test(value)) {
+                    e.target.value = '';
+                    return;
+                }
+                
+                // Add filled class
+                e.target.classList.add('filled');
+                
+                // Auto-focus next input
+                if (index < pinInputs.length - 1) {
+                    pinInputs[index + 1].focus();
+                }
+                
+                // Check if all inputs are filled
+                checkPinComplete();
+            });
+            
+            input.addEventListener('keydown', function(e) {
+                // Handle backspace
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    pinInputs[index - 1].focus();
+                    pinInputs[index - 1].classList.remove('filled');
+                }
+            });
+            
+            input.addEventListener('focus', function() {
+                // Clear error state on focus
+                this.classList.remove('error');
+            });
+        });
+        
+        function checkPinComplete() {
+            const pin = Array.from(pinInputs).map(input => input.value).join('');
+            const continueBtn = document.getElementById('continueBtn');
+            
+            if (pin.length === 4) {
+                continueBtn.disabled = false;
+                continueBtn.style.opacity = '1';
+                
+                // Validate PIN strength
+                if (isWeakPin(pin)) {
+                    showPinWarning(pin);
+                }
+            } else {
+                continueBtn.disabled = true;
+                continueBtn.style.opacity = '0.6';
+            }
+        }
+        
+        function isWeakPin(pin) {
+            const weakPins = ['1234', '0000', '1111', '2222', '3333', '4444', '5555', '6666', '7777', '8888', '9999'];
+            return weakPins.includes(pin) || pin === '0123' || pin === '3210';
+        }
+        
+        function showPinWarning(pin) {
+            // Add shake animation to inputs
+            pinInputs.forEach(input => {
+                input.classList.add('error');
+            });
+            
+            setTimeout(() => {
+                pinInputs.forEach(input => {
+                    input.classList.remove('error');
+                });
+            }, 500);
+        }
+        
+        function handlePinCreation() {
+            const pin = Array.from(pinInputs).map(input => input.value).join('');
+            
+            if (pin.length !== 4) return;
+            
+            if (currentPhase === 'create') {
+                if (isWeakPin(pin)) {
+                    showPinWarning(pin);
+                    return;
+                }
+                
+                firstPin = pin;
+                switchToConfirmPhase();
+            } else if (currentPhase === 'confirm') {
+                if (pin === firstPin) {
+                    showSuccess();
+                } else {
+                    showMismatchError();
+                }
+            }
+        }
+        
+        function switchToConfirmPhase() {
+            currentPhase = 'confirm';
+            
+            // Clear inputs
+            pinInputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('filled');
+            });
+            
+            // Update UI
+            document.getElementById('pinTitle').textContent = 'Confirmez votre PIN';
+            document.getElementById('pinInstruction').textContent = 'Ressaisissez les 4 chiffres';
+            document.getElementById('continueBtn').textContent = 'Confirmer';
+            
+            // Focus first input
+            pinInputs[0].focus();
+        }
+        
+        function showMismatchError() {
+            // Reset to create phase
+            currentPhase = 'create';
+            firstPin = '';
+            
+            // Clear inputs with shake
+            pinInputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('filled');
+                input.classList.add('error');
+            });
+            
+            // Update UI
+            document.getElementById('pinTitle').textContent = 'Les codes ne correspondent pas';
+            document.getElementById('pinInstruction').textContent = 'Recommencez la création de votre PIN';
+            document.getElementById('continueBtn').textContent = 'Continuer';
+            
+            setTimeout(() => {
+                pinInputs.forEach(input => {
+                    input.classList.remove('error');
+                });
+                document.getElementById('pinTitle').textContent = 'Créez votre PIN';
+                document.getElementById('pinInstruction').textContent = 'Choisissez 4 chiffres faciles à retenir';
+            }, 2000);
+        }
+        
+        function showSuccess() {
+            document.getElementById('pinForm').classList.add('hidden');
+            document.getElementById('successMessage').classList.remove('hidden');
+            
+            // Simulate haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate(100);
+            }
+        }
+        
+        function toggleBiometric() {
+            const toggle = document.getElementById('biometricToggle');
+            biometricEnabled = !biometricEnabled;
+            
+            if (biometricEnabled) {
+                toggle.classList.add('active');
+            } else {
+                toggle.classList.remove('active');
+            }
+        }
+        
+        function goBack() {
+            if (currentPhase === 'confirm') {
+                // Go back to create phase
+                currentPhase = 'create';
+                firstPin = '';
+                
+                pinInputs.forEach(input => {
+                    input.value = '';
+                    input.classList.remove('filled');
+                });
+                
+                document.getElementById('pinTitle').textContent = 'Créez votre PIN';
+                document.getElementById('pinInstruction').textContent = 'Choisissez 4 chiffres faciles à retenir';
+                document.getElementById('continueBtn').textContent = 'Continuer';
+            } else {
+                // Go to previous screen
+                window.history.back();
+            }
+        }
+        
+        function completeSetup() {
+            // Simulate navigation to next screen
+            console.log('PIN created successfully:', {
+                biometricEnabled: biometricEnabled,
+                timestamp: new Date().toISOString()
+            });
+            
+            // In real app, navigate to next screen
+            alert('Configuration terminée ! Redirection vers le profil...');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            pinInputs[0].focus();
+            checkPinComplete();
+        });
+    </script>
+</body>
+</html>
