@@ -27,6 +27,7 @@ import ProfileFormProScreen from "@/pages/profile-form-pro-screen";
 import PinCreationScreen from "@/pages/pin-creation-screen";
 import PinCreationProScreen from "@/pages/pin-creation-pro-screen";
 import ProfileSetupSuccessScreen from "@/pages/profile-setup-success-screen";
+import JoinGroupScreen from "@/pages/join-group-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 // Composant pour gérer le scroll vers le haut lors des changements de route
@@ -110,6 +111,9 @@ function Router() {
       
       {/* PAGE 22 - ProfileSetupSuccessScreen */}
       <Route path="/profile/setup-success" component={ProfileSetupSuccessScreen} />
+      
+      {/* PAGE 23 - JoinGroupScreen */}
+      <Route path="/groups/join" component={JoinGroupScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
