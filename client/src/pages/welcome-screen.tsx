@@ -45,10 +45,30 @@ const WelcomeScreen = () => {
   ];
 
   const services = [
-    { name: "Restauration", discount: "-40% en moyenne", icon: ShoppingBagIcon },
-    { name: "Supermarché", discount: "-25% en moyenne", icon: BuildingStorefrontIcon },
-    { name: "Hébergement", discount: "-35% en moyenne", icon: HomeIcon },
-    { name: "Loisirs", discount: "-30% en moyenne", icon: SparklesIcon }
+    { 
+      name: "Restauration", 
+      discount: "-40% en moyenne", 
+      icon: "utensils",
+      color: "#E94B0D"
+    },
+    { 
+      name: "Supermarché & Marché", 
+      discount: "-25% en moyenne", 
+      icon: "shopping-cart",
+      color: "#00B04F"
+    },
+    { 
+      name: "Hébergement", 
+      discount: "-35% en moyenne", 
+      icon: "bed",
+      color: "#00A3E0"
+    },
+    { 
+      name: "By Night", 
+      discount: "-30% en moyenne", 
+      icon: "cocktail",
+      color: "#003F7F"
+    }
   ];
 
   const handleGetStarted = () => {
@@ -180,8 +200,11 @@ const WelcomeScreen = () => {
                 transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.1 }}
                 data-testid={`service-card-${index}`}
               >
-                <div className="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <service.icon className="w-6 h-6 text-club-o-purple" />
+                <div 
+                  className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3"
+                  style={{ backgroundColor: service.color }}
+                >
+                  <i className={`fas fa-${service.icon} text-white text-lg`}></i>
                 </div>
                 <h4 className="font-semibold text-gray-900 mb-1">{service.name}</h4>
                 <p className="text-sm text-gray-600">{service.discount}</p>
@@ -240,6 +263,8 @@ const WelcomeScreen = () => {
           </motion.div>
         </section>
       </main>
+      {/* FontAwesome CSS */}
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
     </div>
   );
 };
