@@ -9,10 +9,10 @@ import clubOLogo from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_17554
 
 const AppDiscoveryScreen: React.FC = () => {
   const [, setLocation] = useLocation();
-  const [timeLeft, setTimeLeft] = useState(300); // 5 minutes en secondes
+  const [timeLeft, setTimeLeft] = useState(600); // 10 minutes en secondes
   const [showModal, setShowModal] = useState(false);
 
-  // Timer de 5 minutes
+  // Timer de 10 minutes
   useEffect(() => {
     const interval = setInterval(() => {
       setTimeLeft((prev) => {
@@ -34,7 +34,7 @@ const AppDiscoveryScreen: React.FC = () => {
     return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const progressPercentage = (timeLeft / 300) * 100;
+  const progressPercentage = (timeLeft / 600) * 100;
 
   const handleSignupModal = () => {
     setShowModal(true);
@@ -207,23 +207,72 @@ const AppDiscoveryScreen: React.FC = () => {
           </div>
         </div>
       </motion.div>
-      {/* Timer Progress */}
-      <div className="bg-gray-50 px-4 py-2">
+      {/* Timer Progress - Design moderne */}
+      <div className="bg-white px-4 py-4 border-b border-gray-100">
         <div className="max-w-md mx-auto">
-          <div className="flex items-center justify-between text-xs text-gray-600 mb-1">
-            <span>Temps restant</span>
-            <span data-testid="timer-display">{formatTime(timeLeft)}</span>
-          </div>
-          <div className="w-full bg-gray-200 rounded-full h-1">
-            <motion.div 
-              className="h-1 rounded-full transition-all duration-1000"
-              style={{ 
-                backgroundColor: '#EC681F',
-                width: `${progressPercentage}%`
-              }}
-              animate={{ width: `${progressPercentage}%` }}
-            />
-          </div>
+          <motion.div 
+            className="relative"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {/* Titre et temps en forme de badge moderne */}
+            <div className="flex items-center justify-center mb-3">
+              <div className="bg-gradient-to-r from-purple-600 to-orange-500 text-white px-4 py-2 rounded-2xl flex items-center gap-3 shadow-lg">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                  <span className="text-sm font-medium">Temps de découverte</span>
+                </div>
+                <div className="bg-white bg-opacity-20 rounded-xl px-3 py-1">
+                  <span className="font-mono text-lg font-bold" data-testid="timer-display">
+                    {formatTime(timeLeft)}
+                  </span>
+                </div>
+              </div>
+            </div>
+            
+            {/* Barre de progression circulaire moderne */}
+            <div className="relative w-20 h-20 mx-auto">
+              <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
+                {/* Cercle de fond */}
+                <path
+                  className="text-gray-200"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  fill="none"
+                  d="M18 2.0845
+                    a 15.9155 15.9155 0 0 1 0 31.831
+                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                />
+                {/* Cercle de progression */}
+                <motion.path
+                  className="text-orange-500"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  fill="none"
+                  strokeDasharray="100, 100"
+                  initial={{ strokeDashoffset: 0 }}
+                  animate={{ strokeDashoffset: 100 - progressPercentage }}
+                  transition={{ duration: 1 }}
+                  d="M18 2.0845
+                    a 15.9155 15.9155 0 0 1 0 31.831
+                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                />
+              </svg>
+              {/* Icône centrale */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-orange-500 rounded-full flex items-center justify-center">
+                  <i className="fas fa-clock text-white text-sm"></i>
+                </div>
+              </div>
+            </div>
+            
+            {/* Message d'encouragement */}
+            <p className="text-center text-xs text-gray-500 mt-2">
+              Explorez nos services premium
+            </p>
+          </motion.div>
         </div>
       </div>
       {/* Main Content */}
