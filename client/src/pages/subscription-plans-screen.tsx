@@ -136,12 +136,6 @@ const SubscriptionPlansScreen = () => {
         <div className="max-w-6xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              {/* Logo Club O standardized */}
-              <img 
-                src={clubOLogoUrl} 
-                alt="Club O Logo" 
-                className="w-24 h-24 object-contain scale-150"
-              />
               <div>
                 <h1 className="font-manrope font-bold text-xl text-gray-900">leclub</h1>
                 <p className="text-sm text-gray-500">Choisissez votre plan</p>
