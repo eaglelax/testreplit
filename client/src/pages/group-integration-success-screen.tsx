@@ -44,23 +44,7 @@ const ConfettiParticle = ({ delay, color, startX }: { delay: number; color: stri
 
 const GroupIntegrationSuccessScreen = () => {
   const [, setLocation] = useLocation();
-  const [showConfetti, setShowConfetti] = useState(false);
-
-  // Animation de confetti avec vagues
-  useEffect(() => {
-    // Première vague de confetti immédiate
-    setShowConfetti(true);
-    
-    // Vagues supplémentaires de confetti
-    const timers = [
-      setTimeout(() => setShowConfetti(prev => !prev), 2000),
-      setTimeout(() => setShowConfetti(prev => !prev), 2100),
-      setTimeout(() => setShowConfetti(prev => !prev), 4000),
-      setTimeout(() => setShowConfetti(prev => !prev), 4100),
-    ];
-
-    return () => timers.forEach(timer => clearTimeout(timer));
-  }, []);
+  const [showConfetti, setShowConfetti] = useState(true);
 
   const handleChooseSubscription = () => {
     setLocation("/subscriptions/plans");
@@ -86,7 +70,7 @@ const GroupIntegrationSuccessScreen = () => {
           
           return (
             <ConfettiParticle
-              key={`${particle}-${showConfetti}`}
+              key={`confetti-${particle}`}
               delay={Math.random() * 3}
               color={color}
               startX={Math.random() * 100}
@@ -97,7 +81,7 @@ const GroupIntegrationSuccessScreen = () => {
         {/* Particules d'étoiles spéciales */}
         {Array.from({ length: 15 }, (_, i) => (
           <motion.div
-            key={`star-${i}-${showConfetti}`}
+            key={`star-${i}`}
             className="absolute"
             style={{
               left: `${Math.random() * 100}%`,
@@ -128,7 +112,7 @@ const GroupIntegrationSuccessScreen = () => {
         {/* Particules en forme de cœur pour la célébration */}
         {Array.from({ length: 10 }, (_, i) => (
           <motion.div
-            key={`heart-${i}-${showConfetti}`}
+            key={`heart-${i}`}
             className="absolute text-red-400"
             style={{
               left: `${Math.random() * 100}%`,
