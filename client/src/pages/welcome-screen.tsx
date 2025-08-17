@@ -102,7 +102,7 @@ const WelcomeScreen = () => {
       </div>
 
       {/* Header minimal */}
-      <header className="py-6 relative z-10">
+      <header className="py-8 relative z-10">
         <div className="container mx-auto px-6 text-center">
           <motion.div 
             className="w-24 h-24 mx-auto relative"
@@ -126,11 +126,11 @@ const WelcomeScreen = () => {
       </header>
 
       {/* Contenu principal */}
-      <main className="container mx-auto px-6 pb-20 relative z-10">
+      <main className="container mx-auto px-6 pb-16 relative z-10">
         {/* Titre principal */}
-        <section className="text-center mb-16">
+        <section className="text-center mb-12">
           <motion.h1 
-            className="font-manrope text-4xl md:text-6xl font-bold text-gray-900 mb-6"
+            className="font-manrope text-4xl md:text-6xl font-bold text-gray-900 mb-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -141,7 +141,7 @@ const WelcomeScreen = () => {
           </motion.h1>
           
           <motion.p 
-            className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-8"
+            className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-6"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
@@ -156,18 +156,18 @@ const WelcomeScreen = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
           >
-            <span className="inline-block bg-club-o-orange text-white px-4 py-2 rounded-full text-sm font-medium mb-8" data-testid="promo-badge">
+            <span className="inline-block bg-club-o-orange text-white px-6 py-3 rounded-full text-sm font-medium mb-6" data-testid="promo-badge">
               Jusqu'à 50% d'économies possible sur vos achats de tous les jours
             </span>
           </motion.div>
         </section>
 
         {/* Bénéfices */}
-        <section className="grid md:grid-cols-3 gap-8 mb-16">
+        <section className="grid md:grid-cols-3 gap-6 mb-12">
           {benefits.map((benefit, index) => (
             <motion.div
               key={benefit.title}
-              className="bg-white border border-purple-100 rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:scale-105"
+              className="bg-white border border-purple-100 rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:scale-105"
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.2 }}
@@ -183,8 +183,8 @@ const WelcomeScreen = () => {
         </section>
 
         {/* Services populaires */}
-        <section className="mb-16">
-          <div className="text-center mb-12">
+        <section className="mb-12">
+          <div className="text-center mb-8">
             <motion.h2 
               className="font-manrope text-3xl font-bold text-gray-900 mb-4"
               initial={{ opacity: 0, y: 30 }}
@@ -205,7 +205,7 @@ const WelcomeScreen = () => {
             </motion.p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {services.map((service, index) => (
               <motion.div
                 key={service.name}
@@ -228,7 +228,7 @@ const WelcomeScreen = () => {
         {/* CTA Section */}
         <section className="text-center">
           <motion.div 
-            className="bg-white border border-purple-100 rounded-3xl p-8 md:p-12 max-w-4xl mx-auto shadow-xl"
+            className="bg-white border border-purple-100 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto shadow-xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -237,7 +237,7 @@ const WelcomeScreen = () => {
             <h2 className="font-manrope text-3xl font-bold text-gray-900 mb-4">
               Prêt à commencer votre aventure Club O ?
             </h2>
-            <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
+            <p className="text-gray-600 text-lg mb-6 max-w-2xl mx-auto">
               Rejoignez plus de 50,000 membres qui économisent déjà des milliers de FCFA chaque mois sur leurs dépenses quotidiennes.
             </p>
 
@@ -263,7 +263,7 @@ const WelcomeScreen = () => {
               </motion.button>
             </div>
 
-            <div className="mt-8 text-center">
+            <div className="mt-6 text-center">
               <p className="text-sm text-gray-500 flex items-center justify-center gap-2">
                 <CheckCircleIcon className="w-4 h-4 text-green-500" />
                 Aucune carte de crédit requise 
