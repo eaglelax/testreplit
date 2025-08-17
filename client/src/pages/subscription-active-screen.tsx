@@ -150,7 +150,7 @@ const SubscriptionActiveScreen = () => {
             <div className="space-y-2 mb-6">
               <div className="font-inter font-semibold text-lg text-club-o-purple">Plan Professionnel</div>
               <div className="font-inter text-2xl font-bold text-gray-900">
-                35 000 FCFA<span className="text-base font-normal text-gray-500">/mois</span>
+                25 000 FCFA<span className="text-base font-normal text-gray-500">/mois</span>
               </div>
               <div className="font-inter text-sm text-gray-500">Prochaine facturation : 15 janvier 2024 (Wave)</div>
             </div>
