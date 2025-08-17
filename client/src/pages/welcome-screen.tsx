@@ -9,7 +9,7 @@ import {
   BuildingStorefrontIcon, 
   TruckIcon 
 } from "@heroicons/react/24/outline";
-import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 15_1755424395837.png";
+import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755421580168.png";
 import welcomeBackgroundMobileUrl from "@assets/welcome_background_mobile.png";
 import welcomeBackgroundTabletUrl from "@assets/welcome_background_tablet.png";
 import welcomeBackgroundDesktopUrl from "@assets/welcome_background_desktop.png";
@@ -63,21 +63,21 @@ const WelcomeScreen = () => {
     <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-gray-100 relative overflow-hidden" data-testid="welcome-screen">
       {/* Image de fond en filigrane responsive */}
       <div 
-        className="absolute inset-0 opacity-5 bg-cover bg-center bg-no-repeat sm:hidden"
+        className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat sm:hidden"
         style={{
           backgroundImage: `url(${welcomeBackgroundMobileUrl})`,
           filter: 'blur(1px)'
         }}
       />
       <div 
-        className="absolute inset-0 opacity-5 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden"
+        className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden"
         style={{
           backgroundImage: `url(${welcomeBackgroundTabletUrl})`,
           filter: 'blur(1px)'
         }}
       />
       <div 
-        className="absolute inset-0 opacity-5 bg-cover bg-center bg-no-repeat hidden md:block"
+        className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat hidden md:block"
         style={{
           backgroundImage: `url(${welcomeBackgroundDesktopUrl})`,
           filter: 'blur(1px)'
