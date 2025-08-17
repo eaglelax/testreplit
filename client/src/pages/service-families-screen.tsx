@@ -123,11 +123,6 @@ const ServiceFamiliesScreen: React.FC = () => {
         <div className="px-4 py-4 max-w-sm mx-auto sm:max-w-md md:max-w-lg">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <img 
-                src="/attached_assets/LOGO O 2025_Plan de travail 1 copie copy 13_1755438533013.png"
-                alt="Club O"
-                className="h-8 sm:h-10 w-auto"
-              />
             </div>
             {/* Progress indicator */}
             <div className="flex space-x-1">
