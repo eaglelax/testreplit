@@ -14,7 +14,6 @@ import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 16_17
 const GroupIntegrationSuccessScreen = () => {
   const [, setLocation] = useLocation();
   const [showConfetti, setShowConfetti] = useState(false);
-  const [countdown, setCountdown] = useState(3);
 
   // Animation de confetti
   useEffect(() => {
@@ -25,24 +24,11 @@ const GroupIntegrationSuccessScreen = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Countdown pour auto-transition
-  useEffect(() => {
-    if (countdown > 0) {
-      const timer = setTimeout(() => {
-        setCountdown(countdown - 1);
-      }, 1000);
-      return () => clearTimeout(timer);
-    } else {
-      // Auto transition après countdown
-      setLocation("/subscriptions/plans");
-    }
-  }, [countdown, setLocation]);
-
   const handleChooseSubscription = () => {
     setLocation("/subscriptions/plans");
   };
 
-  const handleSkip = () => {
+  const handleNext = () => {
     setLocation("/subscriptions/plans");
   };
 
@@ -250,50 +236,25 @@ const GroupIntegrationSuccessScreen = () => {
           </motion.button>
         </motion.div>
 
-        {/* Progress Ring */}
+        {/* Bouton Suivant */}
         <motion.div 
           className="text-center mt-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 3, ease: "easeOut" }}
         >
-          <div className="inline-flex items-center justify-center">
-            <svg className="w-8 h-8 transform -rotate-90" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="45" stroke="#E5E7EB" strokeWidth="6" fill="none"/>
-              <motion.circle 
-                cx="50" 
-                cy="50" 
-                r="45" 
-                stroke="#EC681F" 
-                strokeWidth="6" 
-                fill="none" 
-                strokeDasharray="283" 
-                strokeLinecap="round"
-                initial={{ strokeDashoffset: 283 }}
-                animate={{ strokeDashoffset: 0 }}
-                transition={{ duration: 3, delay: 3, ease: "linear" }}
-              />
-            </svg>
-            <span className="ml-2 text-sm text-gray-500">
-              Transition automatique dans {countdown}s
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Skip Button */}
-        <motion.div 
-          className="text-center mt-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 3.5 }}
-        >
-          <button 
-            onClick={handleSkip}
-            className="text-gray-500 text-sm hover:text-club-o-purple transition-colors"
-            data-testid="skip-button"
+          <motion.button 
+            onClick={handleNext}
+            className="w-full bg-club-o-orange text-white font-medium py-4 px-6 rounded-2xl hover:bg-club-o-purple transition-all duration-200"
+            whileHover={{ 
+              scale: 1.02,
+              boxShadow: '0 8px 25px rgba(236, 104, 31, 0.3)'
+            }}
+            whileTap={{ scale: 0.98 }}
+            data-testid="next-button"
           >
-            Passer cette étape
-          </button>
+            Suivant
+          </motion.button>
         </motion.div>
       </div>
     </div>
