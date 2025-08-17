@@ -156,6 +156,11 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
               >
+                {/* Arrière-plan gradient pour la slide ROI */}
+                {slide.id === 'roi' && (
+                  <div className="absolute inset-0 bg-gradient-to-br from-orange-50 via-purple-50 to-blue-50 opacity-30" />
+                )}
+
                 {/* Icône principale - Position fixe */}
                 <div className="absolute top-0 left-1/2 transform -translate-x-1/2">
                   <motion.div 
