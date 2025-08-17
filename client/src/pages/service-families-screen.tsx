@@ -290,7 +290,7 @@ const ServiceFamiliesScreen = () => {
               </div>
               
               {/* Filtres par catégorie Mobile - Horizontal scroll */}
-              <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
+              <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide justify-center sm:justify-start">
                 {[
                   { id: 'all', label: 'Tous' },
                   { id: 'sensoriel', label: 'Sensoriel' },
