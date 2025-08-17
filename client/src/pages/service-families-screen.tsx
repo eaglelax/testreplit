@@ -231,7 +231,7 @@ const ServiceFamiliesScreen = () => {
                 
                 {/* Preview économies - Cercle orange centré sous cette carte */}
                 <motion.div 
-                  className="absolute -bottom-12 sm:-bottom-14 left-1/2 transform -translate-x-1/2 rounded-full shadow-xl z-40 w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center"
+                  className="absolute -bottom-12 sm:-bottom-14 left-1/2 transform -translate-x-1/2 rounded-full shadow-xl z-40 w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center mt-[-19px] mb-[-19px]"
                   style={{ 
                     background: 'linear-gradient(135deg, #EC681F, #FF8A4C)',
                     boxShadow: '0 8px 25px rgba(236, 104, 31, 0.4)'
@@ -265,7 +265,6 @@ const ServiceFamiliesScreen = () => {
           </div>
         </div>
       </motion.header>
-
       {/* Section principale Mobile-First */}
       <main className="relative">
         <div className="bg-white min-h-screen">
@@ -373,7 +372,6 @@ const ServiceFamiliesScreen = () => {
           </div>
         </div>
       </main>
-
       {/* CTA Flottant Mobile-First */}
       <motion.div 
         className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-1/2 sm:right-auto sm:transform sm:-translate-x-1/2 z-50"
@@ -396,12 +394,8 @@ const ServiceFamiliesScreen = () => {
           </div>
         </button>
       </motion.div>
-
-
-
       {/* FontAwesome CSS */}
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
-      
       {/* Custom Mobile Styles */}
       <style dangerouslySetInnerHTML={{
         __html: `
