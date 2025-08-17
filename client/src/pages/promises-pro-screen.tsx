@@ -211,13 +211,13 @@ const PromisesProScreen = () => {
                       {slide.metrics.map((metric, i) => (
                         <motion.div
                           key={i}
-                          className="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-club-o-purple hover:shadow-lg transition-all duration-300"
+                          className="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-club-o-orange hover:shadow-lg transition-all duration-300"
                           whileHover={{ scale: 1.02 }}
                         >
                           <div className="text-2xl md:text-3xl font-bold text-club-o-orange">
                             {metric.value}
                           </div>
-                          <div className="text-sm text-gray-600 mt-1">
+                          <div className="text-sm text-gray-700 mt-1">
                             {metric.label}
                           </div>
                         </motion.div>
@@ -231,16 +231,16 @@ const PromisesProScreen = () => {
                       {slide.features.map((feature, i) => (
                         <motion.div
                           key={i}
-                          className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:border-club-o-purple hover:shadow-lg transition-all duration-300"
+                          className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:border-club-o-orange hover:shadow-lg transition-all duration-300"
                           whileHover={{ scale: 1.02 }}
                         >
                           <div className="flex items-center space-x-4">
-                            <feature.icon className="w-8 h-8 text-club-o-purple" strokeWidth={1.5} />
+                            <feature.icon className="w-8 h-8 text-club-o-orange" strokeWidth={1.5} />
                             <div>
-                              <h3 className="font-semibold text-club-o-purple">
+                              <h3 className="font-semibold text-club-o-orange">
                                 {feature.title}
                               </h3>
-                              <p className="text-sm text-gray-600">
+                              <p className="text-sm text-gray-700">
                                 {feature.description}
                               </p>
                             </div>
@@ -253,14 +253,14 @@ const PromisesProScreen = () => {
                   {/* Stats pour IA */}
                   {slide.id === 'ia' && slide.stats && (
                     <div className="space-y-6">
-                      <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6">
+                      <div className="bg-gradient-to-r from-orange-50 to-orange-100 rounded-xl p-6">
                         <div className="grid grid-cols-2 gap-6">
                           {slide.stats.map((stat, i) => (
                             <div key={i} className="text-center">
                               <div className="text-3xl font-bold text-club-o-orange">
                                 {stat.value}
                               </div>
-                              <div className="text-sm text-gray-600 mt-1">
+                              <div className="text-sm text-gray-700 mt-1">
                                 {stat.label}
                               </div>
                             </div>
