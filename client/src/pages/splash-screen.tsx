@@ -19,6 +19,20 @@ const SplashScreen = () => {
     }
   };
 
+  // Variantes d'animation pour le message de bienvenue
+  const welcomeVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { 
+        duration: 2, 
+        delay: 6,
+        ease: "easeOut" 
+      }
+    }
+  };
+
   return (
     <div 
       className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-8 bg-club-o-bg"
@@ -37,6 +51,22 @@ const SplashScreen = () => {
           alt="Club O - leclub"
           className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw]"
         />
+      </motion.div>
+
+      {/* Message de bienvenue */}
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={welcomeVariants}
+        className="text-center space-y-4"
+        data-testid="welcome-message"
+      >
+        <h1 className="text-white text-2xl md:text-3xl font-manrope font-bold">
+          Bienvenue dans Club O
+        </h1>
+        <p className="text-white/80 text-lg md:text-xl font-inter">
+          Votre application de services premium
+        </p>
       </motion.div>
     </div>
   );
