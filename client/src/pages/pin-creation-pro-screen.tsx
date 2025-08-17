@@ -225,7 +225,7 @@ const PinCreationProScreen: React.FC = () => {
       <div 
         className="min-h-screen flex items-center justify-center p-4"
         style={{ 
-          background: 'radial-gradient(circle at center, #492884, #1C1636)'
+          background: 'radial-gradient(circle at center, #EC681F, #D65A1C)'
         }}
       >
         <motion.div 
@@ -267,7 +267,7 @@ const PinCreationProScreen: React.FC = () => {
     <div 
       className="min-h-screen flex flex-col items-center justify-center p-4 lg:p-8"
       style={{ 
-        background: 'radial-gradient(circle at center, #492884, #1C1636)'
+        background: 'radial-gradient(circle at center, #EC681F, #D65A1C)'
       }}
     >
       {/* Badge Pro */}
