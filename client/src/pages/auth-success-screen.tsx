@@ -58,8 +58,7 @@ const AuthSuccessScreen = () => {
   };
 
   // Calculate progress for circular ring
-  const circumference = 163.36;
-  const strokeDashoffset = circumference - (progress / 100) * circumference;
+  const circumference = 326.72;
 
   return (
     <div 
@@ -80,6 +79,36 @@ const AuthSuccessScreen = () => {
         {/* Animation checkmark */}
         <div className="relative mb-8">
           <div className="checkmark-container mx-auto relative">
+            {/* Progress ring autour du checkmark */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1, duration: 0.5 }}
+              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 sm:w-36 h-32 sm:h-36"
+            >
+              <svg className="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+                <circle 
+                  cx="60" 
+                  cy="60" 
+                  r="52" 
+                  stroke="rgba(255,255,255,0.2)" 
+                  strokeWidth="4" 
+                  fill="none" 
+                />
+                <circle 
+                  cx="60" 
+                  cy="60" 
+                  r="52" 
+                  stroke="#EC681F" 
+                  strokeWidth="4" 
+                  fill="none" 
+                  strokeDasharray={circumference * 2}
+                  strokeDashoffset={circumference * 2 - (progress / 100) * circumference * 2}
+                  className="transition-all duration-75 ease-linear"
+                />
+              </svg>
+            </motion.div>
+
             {/* Checkmark circle */}
             <motion.div
               className="w-24 sm:w-30 h-24 sm:h-30 bg-white rounded-full flex items-center justify-center mx-auto relative z-10"
@@ -131,35 +160,7 @@ const AuthSuccessScreen = () => {
         )}
       </div>
 
-      {/* Progress ring pour auto-transition */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.5 }}
-        className="absolute bottom-20 left-1/2 transform -translate-x-1/2 w-15 h-15"
-      >
-        <svg className="w-full h-full transform -rotate-90" viewBox="0 0 60 60">
-          <circle 
-            cx="30" 
-            cy="30" 
-            r="26" 
-            stroke="rgba(255,255,255,0.2)" 
-            strokeWidth="4" 
-            fill="none" 
-          />
-          <circle 
-            cx="30" 
-            cy="30" 
-            r="26" 
-            stroke="#EC681F" 
-            strokeWidth="4" 
-            fill="none" 
-            strokeDasharray={circumference}
-            strokeDashoffset={strokeDashoffset}
-            className="transition-all duration-75 ease-linear"
-          />
-        </svg>
-      </motion.div>
+
 
       {/* Skip hint */}
       <motion.div
