@@ -2,55 +2,55 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  CheckIcon,
-  UserIcon,
-  ArrowRightIcon
-} from '@heroicons/react/24/outline';
+import { CheckCircleIcon } from '@heroicons/react/24/solid';
 
 interface Confetti {
   id: number;
   x: number;
   y: number;
+  endX: number;
+  endY: number;
   color: string;
   rotation: number;
   size: number;
-  velocityX: number;
-  velocityY: number;
   shape: 'circle' | 'square' | 'triangle';
 }
 
 const ProfileSetupSuccessScreen: React.FC = () => {
   const [, setLocation] = useLocation();
-  const [progress, setProgress] = useState(0);
-  const [showSkipButton, setShowSkipButton] = useState(false);
   const [confetti, setConfetti] = useState<Confetti[]>([]);
   const [showExplosion, setShowExplosion] = useState(false);
+  const [progressValue, setProgressValue] = useState(0);
 
-  // Génération des confettis
+  // Génération des confettis depuis le centre avec explosion circulaire
   const generateConfetti = () => {
-    const colors = ['#EC681F', '#492884', '#FFD700', '#FF6B9D', '#4ECDC4', '#45B7D1'];
+    const colors = ['#492884', '#EC681F', '#F59E0B', '#10B981', '#EF4444'];
     const shapes: ('circle' | 'square' | 'triangle')[] = ['circle', 'square', 'triangle'];
     
     const newConfetti: Confetti[] = [];
     const centerX = window.innerWidth / 2;
     const centerY = window.innerHeight / 2;
+    const confettiCount = 80;
     
-    for (let i = 0; i < 80; i++) {
-      // Angle pour la propagation circulaire
-      const angle = (i / 80) * 2 * Math.PI;
-      const radius = Math.random() * 300 + 100; // Distance de propagation
-      const speed = Math.random() * 8 + 6; // Vitesse de propagation
+    for (let i = 0; i < confettiCount; i++) {
+      // Direction aléatoire (360 degrés)
+      const angle = (Math.PI * 2 * i) / confettiCount + (Math.random() - 0.5) * 0.5;
+      const velocity = 200 + Math.random() * 300;
+      const distance = velocity * 2;
+
+      // Calcul de la position finale
+      const endX = centerX + Math.cos(angle) * distance;
+      const endY = centerY + Math.sin(angle) * distance + 200; // Ajout de gravité
       
       newConfetti.push({
         id: i,
-        x: centerX, // Départ du centre
-        y: centerY, // Départ du centre
+        x: centerX,
+        y: centerY,
+        endX,
+        endY,
         color: colors[Math.floor(Math.random() * colors.length)],
         rotation: Math.random() * 360,
-        size: Math.random() * 10 + 6,
-        velocityX: Math.cos(angle) * speed,
-        velocityY: Math.sin(angle) * speed,
+        size: Math.random() * 6 + 4,
         shape: shapes[Math.floor(Math.random() * shapes.length)]
       });
     }
@@ -58,88 +58,57 @@ const ProfileSetupSuccessScreen: React.FC = () => {
     setConfetti(newConfetti);
   };
 
-  // Auto redirection après 5 secondes
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLocation('/groups/join');
-    }, 5000);
+    // Animation de l'icône de succès puis confettis
+    const confettiTimer = setTimeout(() => {
+      setShowExplosion(true);
+      generateConfetti();
+    }, 300);
 
-    // Montrer le bouton "Passer" après 2 secondes
-    const skipTimer = setTimeout(() => {
-      setShowSkipButton(true);
-    }, 2000);
-
-    // Animation de progression
+    // Démarrer l'animation de progression
     const progressTimer = setTimeout(() => {
       const interval = setInterval(() => {
-        setProgress(prev => {
+        setProgressValue(prev => {
           if (prev >= 100) {
             clearInterval(interval);
             return 100;
           }
-          return prev + 2;
+          return prev + 3.33; // 100% en 3 secondes
         });
-      }, 60);
-    }, 1600);
+      }, 100);
+    }, 2000);
 
-    // Déclencher l'explosion de confettis après 0.8 secondes
-    const confettiTimer = setTimeout(() => {
-      setShowExplosion(true);
-      generateConfetti();
-    }, 800);
+    // Auto redirection après 3 secondes
+    const redirectTimer = setTimeout(() => {
+      setLocation('/groups/join');
+    }, 3000);
 
     return () => {
-      clearTimeout(timer);
-      clearTimeout(skipTimer);
-      clearTimeout(progressTimer);
       clearTimeout(confettiTimer);
+      clearTimeout(progressTimer);
+      clearTimeout(redirectTimer);
     };
   }, [setLocation]);
 
-  const handleSkip = () => {
+  // Gestion du clic pour passer
+  const handleClick = () => {
     setLocation('/groups/join');
   };
 
   // Composant Confetti
   const ConfettiPiece: React.FC<{ confetti: Confetti }> = ({ confetti }) => {
     const getShape = () => {
-      switch (confetti.shape) {
-        case 'circle':
-          return (
-            <div 
-              className="rounded-full"
-              style={{
-                width: confetti.size,
-                height: confetti.size,
-                backgroundColor: confetti.color
-              }}
-            />
-          );
-        case 'square':
-          return (
-            <div 
-              style={{
-                width: confetti.size,
-                height: confetti.size,
-                backgroundColor: confetti.color
-              }}
-            />
-          );
-        case 'triangle':
-          return (
-            <div 
-              style={{
-                width: 0,
-                height: 0,
-                borderLeft: `${confetti.size / 2}px solid transparent`,
-                borderRight: `${confetti.size / 2}px solid transparent`,
-                borderBottom: `${confetti.size}px solid ${confetti.color}`
-              }}
-            />
-          );
-        default:
-          return null;
-      }
+      const style = {
+        width: confetti.shape === 'triangle' ? 0 : confetti.size,
+        height: confetti.shape === 'triangle' ? 0 : confetti.size,
+        backgroundColor: confetti.shape !== 'triangle' ? confetti.color : 'transparent',
+        borderRadius: confetti.shape === 'circle' ? '50%' : '0',
+        borderLeft: confetti.shape === 'triangle' ? `${confetti.size / 2}px solid transparent` : 'none',
+        borderRight: confetti.shape === 'triangle' ? `${confetti.size / 2}px solid transparent` : 'none',
+        borderBottom: confetti.shape === 'triangle' ? `${confetti.size}px solid ${confetti.color}` : 'none',
+      };
+
+      return <div style={style} />;
     };
 
     return (
@@ -149,20 +118,19 @@ const ProfileSetupSuccessScreen: React.FC = () => {
           x: confetti.x,
           y: confetti.y,
           rotate: confetti.rotation,
-          opacity: 0,
-          scale: 0
+          opacity: 1,
+          scale: 1
         }}
         animate={{
-          x: confetti.x + confetti.velocityX * 50, // Propagation circulaire plus large
-          y: confetti.y + confetti.velocityY * 50,
-          rotate: confetti.rotation + 1080, // Plus de rotation
-          opacity: [0, 1, 1, 0], // Apparition puis disparition
-          scale: [0, 1.2, 1, 0] // Effet d'expansion
+          x: confetti.endX,
+          y: confetti.endY,
+          rotate: confetti.rotation + (360 + Math.random() * 360),
+          opacity: 0,
+          scale: 0.3
         }}
         transition={{
-          duration: 4,
-          ease: "easeOut",
-          times: [0, 0.1, 0.7, 1] // Timing pour opacity et scale
+          duration: 2,
+          ease: "easeOut"
         }}
       >
         {getShape()}
@@ -171,9 +139,12 @@ const ProfileSetupSuccessScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen relative bg-white overflow-hidden">
-      {/* Explosion de confettis - Derrière le contenu */}
-      <div className="absolute inset-0 pointer-events-none z-0">
+    <div 
+      className="min-h-screen bg-white flex items-center justify-center p-4 cursor-pointer"
+      onClick={handleClick}
+    >
+      {/* Container de confettis */}
+      <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
         <AnimatePresence>
           {showExplosion && confetti.map((piece) => (
             <ConfettiPiece key={piece.id} confetti={piece} />
@@ -182,116 +153,118 @@ const ProfileSetupSuccessScreen: React.FC = () => {
       </div>
 
       {/* Contenu principal */}
-      <motion.div 
-        className="relative z-20 min-h-screen flex flex-col items-center justify-center p-6"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        {/* Cercle de succès avec checkmark */}
+      <div className="relative z-10 max-w-md w-full text-center">
+        {/* Icône de succès avec glow */}
         <motion.div 
-          className="relative mb-8"
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+          className="mb-8 relative"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ 
+            delay: 0,
+            type: "spring", 
+            stiffness: 200,
+            damping: 10
+          }}
         >
-          <div className="relative w-30 h-30 bg-white rounded-full border-3 border-purple-600 flex items-center justify-center shadow-lg">
-            {/* Checkmark */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-            >
-              <CheckIcon className="w-12 h-12 text-purple-600" strokeWidth={2} />
-            </motion.div>
+          <div className="w-32 h-32 mx-auto bg-purple-600 rounded-full flex items-center justify-center shadow-lg">
+            <CheckCircleIcon className="w-16 h-16 text-white" />
           </div>
+          {/* Glow effect */}
+          <div className="absolute inset-0 w-32 h-32 mx-auto bg-purple-600 rounded-full opacity-30 blur-xl animate-pulse" />
         </motion.div>
 
         {/* Avatar utilisateur */}
         <motion.div 
-          className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-600 to-orange-500 flex items-center justify-center mb-4"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.8 }}
+          className="mb-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
         >
-          <UserIcon className="w-8 h-8 text-white" />
+          <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-purple-600 to-orange-500 flex items-center justify-center">
+            <span className="text-white font-inter font-semibold text-lg">JD</span>
+          </div>
         </motion.div>
 
-        {/* Texte de bienvenue */}
-        <div className="text-center mb-10">
-          <motion.h1 
-            className="text-3xl font-bold text-gray-900 mb-2 font-manrope"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.0 }}
-          >
-            Alex Kouame
-          </motion.h1>
-          <motion.p 
-            className="text-gray-600 text-lg"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2 }}
-          >
-            Votre profil a été créé avec succès ! Bienvenue dans le Club O.
-          </motion.p>
-        </div>
-
-        {/* Barre de progression */}
+        {/* Nom utilisateur */}
         <motion.div 
-          className="w-60 max-w-sm"
+          className="mb-2"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+        >
+          <h1 className="font-manrope font-bold text-3xl text-gray-900">Bienvenue John !</h1>
+        </motion.div>
+
+        {/* Message de succès */}
+        <motion.div 
+          className="mb-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.0 }}
+        >
+          <p className="font-inter text-lg text-gray-600 leading-relaxed">
+            Votre profil Club O a été créé avec succès.<br />
+            Découvrez maintenant tous vos avantages exclusifs.
+          </p>
+        </motion.div>
+
+        {/* Progress vers la suite */}
+        <motion.div 
+          className="mb-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.4 }}
         >
-          <div className="w-full h-1 bg-gray-200 rounded-full overflow-hidden">
-            <motion.div 
-              className="h-full bg-gradient-to-r from-purple-600 to-orange-500 relative"
-              initial={{ width: 0 }}
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.1 }}
-            >
-              {/* Point lumineux à la fin */}
-              <motion.div
-                className="absolute right-0 top-0 w-2 h-full bg-orange-500 rounded-full"
-                style={{
-                  boxShadow: '0 0 8px rgba(236, 104, 31, 0.6)'
-                }}
-                animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [1, 0.8, 1]
-                }}
-                transition={{
-                  duration: 1,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
+          <div className="w-24 h-24 mx-auto relative">
+            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+              {/* Track */}
+              <circle
+                cx="50"
+                cy="50"
+                r="45"
+                fill="none"
+                stroke="#E5E7EB"
+                strokeWidth="6"
               />
-            </motion.div>
+              {/* Progress */}
+              <motion.circle
+                cx="50"
+                cy="50"
+                r="45"
+                fill="none"
+                stroke="#EC681F"
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeDasharray="283"
+                initial={{ strokeDashoffset: 283 }}
+                animate={{ strokeDashoffset: 283 - (283 * progressValue) / 100 }}
+                transition={{ duration: 0.1 }}
+              />
+            </svg>
+            {/* Point orbital */}
+            <motion.div 
+              className="absolute top-1/2 left-1/2 w-3 h-3 bg-orange-500 rounded-full transform -translate-x-1/2 -translate-y-1/2"
+              animate={{ rotate: 360 }}
+              transition={{ 
+                duration: 3, 
+                repeat: Infinity, 
+                ease: "linear" 
+              }}
+            />
           </div>
-          <p className="text-center text-sm font-medium text-purple-600 mt-3">
-            Redirection vers les groupes...
+        </motion.div>
+
+        {/* Texte de progression */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.0 }}
+        >
+          <p className="font-inter text-sm text-gray-500">
+            Redirection automatique en cours...
           </p>
         </motion.div>
-      </motion.div>
-
-      {/* Bouton "Passer" */}
-      <AnimatePresence>
-        {showSkipButton && (
-          <motion.button
-            onClick={handleSkip}
-            className="fixed bottom-8 right-8 bg-transparent border border-gray-300 text-gray-600 px-4 py-2 rounded-xl text-sm font-medium hover:border-purple-600 hover:text-purple-600 transition-all duration-200 hover:scale-105 flex items-center space-x-2"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.3 }}
-            data-testid="button-skip-success"
-          >
-            <span>Passer</span>
-            <ArrowRightIcon className="w-4 h-4" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      </div>
     </div>
   );
 };
