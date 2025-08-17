@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 15 - ServiceFamiliesScreen (/onboarding/services)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .club-o-bg {
+            background-color: var(--club-o-bg);
+        }
+
+        .club-o-purple {
+            color: var(--club-o-purple);
+        }
+
+        .bg-club-o-purple {
+            background-color: var(--club-o-purple);
+        }
+
+        .club-o-orange {
+            color: var(--club-o-orange);
+        }
+
+        .bg-club-o-orange {
+            background-color: var(--club-o-orange);
+        }
+
+        .border-club-o-purple {
+            border-color: var(--club-o-purple);
+        }
+
+        .service-card {
+            transition: all 0.15s ease-out;
+        }
+
+        .service-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .savings-badge {
+            animation: pulse-orange 2s infinite;
+        }
+
+        @keyframes pulse-orange {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .simulator-counter {
+            animation: count-up 2s ease-out;
+        }
+
+        @keyframes count-up {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-orbit {
+            position: relative;
+        }
+
+        .logo-orbit::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--club-o-orange);
+            border-radius: 50%;
+            animation: orbit 3s linear infinite;
+        }
+
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(20px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(20px) rotate(-360deg); }
+        }
+
+        .cta-bounce {
+            animation: bounce-attention 3s ease-in-out infinite;
+        }
+
+        @keyframes bounce-attention {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Service family themed colors */
+        .restauration { color: #701C28; }
+        .supermarche { color: #2E5E4E; }
+        .hebergement { color: #1A2B4C; }
+        .bynight { color: #8B00B7; }
+        .events { color: #D4AF37; }
+        .construction { color: #264653; }
+        .automobile { color: #757575; }
+        .electromenager { color: #264653; }
+        .vetement { color: #8B5CF6; }
+        .bienetre { color: #EC4899; }
+    </style>
+</head>
+<body class="bg-white min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 bg-white z-20 border-b border-gray-100">
+        <div class="px-4 py-4 max-w-sm mx-auto sm:max-w-md md:max-w-lg">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="logo-orbit w-8 h-8 bg-club-o-purple rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">O</span>
+                    </div>
+                    <div>
+                        <span class="font-manrope font-bold text-lg club-o-purple">leclub</span>
+                    </div>
+                </div>
+                <!-- Progress indicator -->
+                <div class="flex space-x-1">
+                    <div class="w-2 h-2 bg-club-o-purple rounded-full"></div>
+                    <div class="w-2 h-2 bg-club-o-orange rounded-full"></div>
+                    <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-4 py-6 max-w-sm mx-auto sm:max-w-md md:max-w-lg lg:max-w-2xl">
+        <!-- Title Section -->
+        <div class="text-center mb-8">
+            <h1 class="font-manrope font-bold text-2xl text-gray-900 mb-3">
+                Découvrez nos services
+            </h1>
+            <p class="text-gray-600 text-base leading-relaxed">
+                10 familles de services pour répondre à tous vos besoins quotidiens
+            </p>
+        </div>
+
+        <!-- Simulator Preview -->
+        <div class="bg-gradient-to-r from-purple-50 to-orange-50 rounded-2xl p-6 mb-8 border border-purple-100">
+            <div class="text-center">
+                <div class="mb-4">
+                    <svg class="w-12 h-12 mx-auto club-o-orange" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                <h3 class="font-manrope font-semibold text-lg text-gray-900 mb-2">
+                    Simulateur d'économies
+                </h3>
+                <div class="simulator-counter mb-4">
+                    <span class="text-3xl font-bold club-o-orange">50%</span>
+                    <p class="text-gray-600 text-sm">d'économies moyennes</p>
+                </div>
+                <button class="bg-club-o-orange text-white px-6 py-2 rounded-xl text-sm font-medium hover:bg-opacity-90 transition-all">
+                    Calculer mes économies
+                </button>
+            </div>
+        </div>
+
+        <!-- Service Families Grid -->
+        <div class="mb-8">
+            <h2 class="font-manrope font-semibold text-xl text-gray-900 mb-6 text-center">
+                Nos familles de services
+            </h2>
+            
+            <!-- Grid Container -->
+            <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+                <!-- Restauration -->
+                <div class="service-card bg-white rounded-2xl p-4 border border-gray-100 shadow-sm relative">
+                    <div class="absolute top-2 right-2">
+                        <span class="savings-badge bg-club-o-orange text-white text-xs font-medium px-2 py-1 rounded-full">
+                            -30%
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <svg class="w-8 h-8 restauration" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-medium text-gray-900 text-sm mb-1">Restauration</h3>
+                    <p class="text-gray-500 text-xs">Restaurants classiques</p>
+                </div>
+
+                <!-- Supermarché -->
+                <div class="service-card bg-white rounded-2xl p-4 border border-gray-100 shadow-sm relative">
+                    <div class="absolute top-2 right-2">
+                        <span class="savings-badge bg-club-o-orange text-white text-xs font-medium px-2 py-1 rounded-full">
+                            -40%
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <svg class="w-8 h-8 supermarche" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17M17 13a2 2 0 100 4 2 2 0 000-4zM9 19a2 2 0 100 4 2 2 0 000-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-medium text-gray-900 text-sm mb-1">Supermarché</h3>
+                    <p class="text-gray-500 text-xs">Courses quotidiennes</p>
+                </div>
+
+                <!-- Hébergement -->
+                <div class="service-card bg-white rounded-2xl p-4 border border-gray-100 shadow-sm relative">
+                    <div class="absolute top-2 right-2">
+                        <span class="savings-badge bg-club-o-orange text-white text-xs font-medium px-2 py-1 rounded-full">
+                            -25%
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <svg class="w-8 h-8 hebergement" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-medium text-gray-900 text-sm mb-1">Hébergement</h3>
+                    <p class="text-gray-500 text-xs">Hôtels et logements</p>
+                </div>
+
+                <!-- By Night -->
+                <div class="service-card bg-white rounded-2xl p-4 border border-gray-100 shadow-sm relative">
+                    <div class="absolute top-2 right-2">
+                        <span class="savings-badge bg-club-o-orange text-white text-xs font-medium px-2 py-1 rounded-full">
+                            -20%
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <svg class="w-8 h-8 bynight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-medium text-gray-900 text-sm mb-1">By Night</h3>
+                    <p class="text-gray-500 text-xs">Sorties nocturnes</p>
+                </div>
+
+                <!-- Events & Cinéma -->
+                <div class="service-card bg-white rounded-2xl p-4 border border-gray-100 shadow-sm relative">
+                    <div class="absolute top-2 right-2">
+                        <span class="savings-badge bg-club-o-orange text-white text-xs font-medium px-2 py-1 rounded-full">
+                            -35%
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <svg class="w-8 h-8 events" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 4V2a1 1 0 00-1-1H5a1 1 0 00-1 1v2H3a2 2 0 00-2 2v11a2 2 0 002 2h18a2 2 0 002-2V6a2 2 0 00-2-2h-1V2a1 1 0 00-1-1h-1a1 1 0 00-1 1v2H7zM3 8h18v9H3V8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-medium text-gray-900 text-sm mb-1">Events</h3>
+                    <p class="text-gray-500 text-xs">Événements et cinéma</p>
+                </div>
+
+                <!-- Construction -->
+                <div class="service-card bg-white rounded-2xl p-4 border border-gray-100 shadow-sm relative">
+                    <div class="absolute top-2 right-2">
+                        <span class="savings-badge bg-club-o-orange text-white text-xs font-medium px-2 py-1 rounded-full">
+                            -45%
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <svg class="w-8 h-8 construction" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-medium text-gray-900 text-sm mb-1">Construction</h3>
+                    <p class="text-gray-500 text-xs">Matériaux et services</p>
+                </div>
+
+                <!-- Automobile -->
+                <div class="service-card bg-white rounded-2xl p-4 border border-gray-100 shadow-sm relative">
+                    <div class="absolute top-2 right-2">
+                        <span class="savings-badge bg-club-o-orange text-white text-xs font-medium px-2 py-1 rounded-full">
+                            -30%
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <svg class="w-8 h-8 automobile" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-medium text-gray-900 text-sm mb-1">Automobile</h3>
+                    <p class="text-gray-500 text-xs">Services auto</p>
+                </div>
+
+                <!-- Vêtement -->
+                <div class="service-card bg-white rounded-2xl p-4 border border-gray-100 shadow-sm relative">
+                    <div class="absolute top-2 right-2">
+                        <span class="savings-badge bg-club-o-orange text-white text-xs font-medium px-2 py-1 rounded-full">
+                            -50%
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <svg class="w-8 h-8 vetement" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3a2 2 0 00-2 2v1c0 8.284 6.716 15 15 15h2a2 2 0 002-2V3H5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 17h-4v-2a2 2 0 012-2h0a2 2 0 012 2v2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-medium text-gray-900 text-sm mb-1">Vêtement</h3>
+                    <p class="text-gray-500 text-xs">Mode et accessoires</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer CTA -->
+    <footer class="sticky bottom-0 bg-white border-t border-gray-100 px-4 py-4">
+        <div class="max-w-sm mx-auto sm:max-w-md md:max-w-lg">
+            <button class="cta-bounce w-full bg-club-o-purple text-white py-4 rounded-2xl font-manrope font-semibold text-lg hover:bg-opacity-90 transition-all duration-300 shadow-lg">
+                Rejoindre le Club
+            </button>
+            <p class="text-center text-gray-500 text-sm mt-3">
+                Plus de 50 000 membres nous font déjà confiance
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Add dynamic interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate service cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Apply observer to service cards
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(card);
+            });
+
+            // Simulator interaction
+            document.querySelector('.bg-club-o-orange').addEventListener('click', function() {
+                const counter = document.querySelector('.simulator-counter .text-3xl');
+                let currentValue = 50;
+                const targetValue = Math.floor(Math.random() * 30) + 40; // 40-70%
+                
+                const interval = setInterval(() => {
+                    if (currentValue < targetValue) {
+                        currentValue++;
+                        counter.textContent = currentValue + '%';
+                    } else if (currentValue > targetValue) {
+                        currentValue--;
+                        counter.textContent = currentValue + '%';
+                    } else {
+                        clearInterval(interval);
+                    }
+                }, 50);
+            });
+
+            // CTA button interaction
+            document.querySelector('footer button').addEventListener('click', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
