@@ -63,9 +63,9 @@ Stack: ErrorBoundary.componentDidCatch()
 
   return (
     <div 
-      className="min-h-screen bg-club-o-bg flex items-center justify-center p-4 sm:p-5 font-inter"
+      className="min-h-screen flex items-center justify-center p-4 sm:p-5 font-inter"
       style={{
-        background: "radial-gradient(ellipse at center, hsl(256, 52%, 12%) 0%, hsl(256, 50%, 8%) 100%)"
+        background: `radial-gradient(circle at center, #492884, #1C1636)`
       }}
       data-testid="error-boundary-container"
     >

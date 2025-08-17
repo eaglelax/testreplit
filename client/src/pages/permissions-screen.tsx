@@ -116,7 +116,13 @@ const PermissionsScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-club-o-bg pb-32 sm:pb-24" data-testid="permissions-container">
+    <div 
+      className="min-h-screen pb-32 sm:pb-24" 
+      style={{
+        background: `radial-gradient(circle at center, #492884, #1C1636)`
+      }}
+      data-testid="permissions-container"
+    >
       {/* Safe Area Header */}
       <motion.div 
         className="px-4 sm:px-6 md:px-8 pt-8 sm:pt-12 pb-4 sm:pb-6"

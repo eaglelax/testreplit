@@ -38,7 +38,13 @@ const SignUpScreen = () => {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden font-inter" style={{ backgroundColor: "#1C1636" }} data-testid="sign-up-screen">
+    <div 
+      className="min-h-screen relative overflow-hidden font-inter" 
+      style={{ 
+        background: `radial-gradient(circle at center, #492884, #1C1636)` 
+      }} 
+      data-testid="sign-up-screen"
+    >
       <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8 max-w-md mt-[87px] mb-[87px]">
         {/* Header avec logo */}
         <motion.div

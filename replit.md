@@ -4,6 +4,8 @@ Club O is a premium services application that provides users with a unified plat
 
 ## Recent Changes
 
+- **Uniformisation arrière-plan dégradé violet** (August 17, 2025): Application du dégradé violet `radial-gradient(circle at center, #492884, #1C1636)` sur toutes les pages principales (1-7, 11-14) pour cohérence visuelle. Toutes les pages d'authentification, d'onboarding, d'erreurs et de maintenance utilisent maintenant le même arrière-plan premium Club O.
+
 - **Menu SUPER ADMIN complet** (August 17, 2025): Menu flottant déplaçable avec toutes les 191 pages de l'application Club O organisées par Phase (MVP/Extension/Optimisation) et Lot. Interface compacte avec statuts visuels (✓ créé, ○ en attente, ○ prévu) et navigation directe vers chaque page. Le menu se met automatiquement à jour quand une nouvelle page est créée.
 
 - **Page 1 - SplashScreen statique** (August 17, 2025): Écran de démarrage fixe avec le logo Club O 2025 en taille doublée. Animation de fondu du logo (3 secondes) et message de bienvenue (à 6 secondes). Pas de redirection automatique - l'utilisateur reste sur cet écran. Page home supprimée selon les instructions utilisateur.

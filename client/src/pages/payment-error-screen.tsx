@@ -76,7 +76,13 @@ const PaymentErrorScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-club-o-bg bg-opacity-50 backdrop-blur-md flex items-center justify-center p-4 z-50" data-testid="payment-error-backdrop">
+    <div 
+      className="min-h-screen bg-opacity-50 backdrop-blur-md flex items-center justify-center p-4 z-50" 
+      style={{
+        background: `radial-gradient(circle at center, #492884, #1C1636)`
+      }}
+      data-testid="payment-error-backdrop"
+    >
       {/* Modal Container */}
       <motion.div 
         className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 sm:p-10 relative"

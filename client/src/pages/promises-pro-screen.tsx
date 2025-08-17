@@ -90,7 +90,13 @@ const PromisesProScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-300 relative overflow-hidden flex flex-col" data-testid="promises-pro-screen">
+    <div 
+      className="min-h-screen relative overflow-hidden flex flex-col" 
+      style={{
+        background: `radial-gradient(circle at center, #492884, #1C1636)`
+      }}
+      data-testid="promises-pro-screen"
+    >
       {/* Images d'arrière-plan pleine page pour chaque slide */}
       {slides.map((slide, index) => (
         <div

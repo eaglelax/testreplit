@@ -69,7 +69,7 @@ const SplashScreen = () => {
     <div 
       className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-4 sm:px-8"
       style={{
-        background: '#1C1636'
+        background: `radial-gradient(circle at center, #492884, #1C1636)`
       }}
       data-testid="splash-container"
     >

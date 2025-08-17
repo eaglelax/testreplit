@@ -101,7 +101,13 @@ const ConsentScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-club-o-bg pb-40 sm:pb-32" data-testid="consent-container">
+    <div 
+      className="min-h-screen pb-40 sm:pb-32" 
+      style={{
+        background: `radial-gradient(circle at center, #492884, #1C1636)`
+      }}
+      data-testid="consent-container"
+    >
       {/* Header */}
       <motion.div 
         className="px-4 sm:px-5 pt-8 sm:pt-12 pb-4 sm:pb-6"
