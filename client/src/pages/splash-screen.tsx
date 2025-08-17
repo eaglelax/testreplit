@@ -64,7 +64,7 @@ const SplashScreen = () => {
           data-testid="welcome-message"
         >
           <h1 className="text-white text-2xl md:text-3xl font-manrope font-bold">Bienvenue dans Le Club O</h1>
-          <p className="text-white/80 text-lg md:text-xl font-inter">
+          <p className="text-white/80 text-lg md:text-xl font-inter mt-[3px] mb-[3px]">
             Votre application de services premium
           </p>
         </motion.div>
