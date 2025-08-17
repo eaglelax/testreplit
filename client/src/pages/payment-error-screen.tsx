@@ -1,6 +1,10 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { CreditCard, X, CheckCircle, MessageCircle } from "lucide-react";
+import waveLogoUrl from "@assets/LOGO MOBILE MONEY-04_1755419086999.jpg";
+import orangeLogoUrl from "@assets/LOGO MOBILE MONEY-03_1755419163518.jpg";
+import mtnLogoUrl from "@assets/LOGO MOBILE MONEY-05_1755419241002.jpg";
+import visaLogoUrl from "@assets/LOGO MOBILE MONEY-01_1755419300072.jpg";
 
 const PaymentErrorScreen = () => {
   const [screenSize, setScreenSize] = useState('large');
@@ -30,9 +34,9 @@ const PaymentErrorScreen = () => {
 
   const paymentMethods = [
     { id: 'wave', name: 'Wave', color: 'bg-blue-500', letter: 'W', logo: 'wave' },
-    { id: 'orange', name: 'Orange', color: 'bg-white', letter: 'O', logo: 'orange' },
+    { id: 'orange', name: 'Orange', color: 'bg-orange-500', letter: 'O', logo: 'orange' },
     { id: 'mtn', name: 'MTN', color: 'bg-yellow-400', letter: 'M', logo: 'mtn' },
-    { id: 'visa', name: 'Visa', color: 'bg-white', letter: 'V', logo: 'visa' }
+    { id: 'visa', name: 'Visa', color: 'bg-blue-700', letter: 'V', logo: 'visa' }
   ];
 
   const closeModal = () => {
@@ -56,72 +60,6 @@ const PaymentErrorScreen = () => {
   const selectPaymentMethod = (methodId: string) => {
     console.log(`Méthode de paiement sélectionnée: ${methodId}`);
   };
-
-  const WaveLogo = () => (
-    <svg width="20" height="20" viewBox="0 0 100 100" className="text-white">
-      {/* Pingouin Wave simplifié */}
-      <ellipse cx="50" cy="70" rx="18" ry="22" fill="black"/>
-      {/* Ventre blanc */}
-      <ellipse cx="50" cy="72" rx="10" ry="14" fill="white"/>
-      {/* Tête */}
-      <circle cx="50" cy="35" r="15" fill="black"/>
-      {/* Yeux */}
-      <circle cx="46" cy="32" r="2.5" fill="white"/>
-      <circle cx="54" cy="32" r="2.5" fill="white"/>
-      {/* Bec orange */}
-      <polygon points="50,38 47,42 53,42" fill="#FF8C00"/>
-      {/* Pattes oranges */}
-      <ellipse cx="44" cy="88" rx="4" ry="2" fill="#FF8C00"/>
-      <ellipse cx="56" cy="88" rx="4" ry="2" fill="#FF8C00"/>
-      {/* Aile */}
-      <ellipse cx="40" cy="65" rx="6" ry="12" fill="black"/>
-    </svg>
-  );
-
-  const OrangeLogo = () => (
-    <svg width="22" height="22" viewBox="0 0 100 60" className="text-orange-500">
-      {/* Flèche noire */}
-      <path d="M15 45 L45 15 L35 15 L35 5 L55 5 L55 25 L45 25 L15 55 Z" fill="black"/>
-      {/* Flèche orange */}
-      <path d="M45 15 L75 15 L75 5 L85 20 L75 35 L75 25 L45 25 Z" fill="#FF6600"/>
-    </svg>
-  );
-
-  const MtnLogo = () => (
-    <svg width="20" height="20" viewBox="0 0 100 100" className="text-teal-600">
-      {/* Téléphone principal */}
-      <rect x="30" y="20" width="25" height="45" rx="3" fill="white" stroke="#2D7D7D" strokeWidth="2"/>
-      {/* Écran */}
-      <rect x="32" y="25" width="21" height="20" fill="#2D7D7D"/>
-      {/* CFA dans l'écran */}
-      <text x="42.5" y="37" fontSize="6" fill="white" textAnchor="middle" fontWeight="bold">CFA</text>
-      {/* Boutons */}
-      <circle cx="39" cy="55" r="1.5" fill="#2D7D7D"/>
-      <circle cx="45" cy="55" r="1.5" fill="#2D7D7D"/>
-      {/* Cartes en arrière-plan */}
-      <rect x="45" y="15" width="20" height="30" rx="2" fill="#2D7D7D" opacity="0.8"/>
-      <rect x="50" y="10" width="20" height="30" rx="2" fill="black" opacity="0.6"/>
-      {/* Section rouge */}
-      <rect x="32" y="50" width="21" height="8" fill="#E53E3E"/>
-    </svg>
-  );
-
-  const VisaLogo = () => (
-    <svg width="22" height="14" viewBox="0 0 100 30" className="text-blue-600">
-      {/* V - avec orange */}
-      <path d="M5 5 L15 25 L20 25 L30 5 L25 5 L17.5 20 L10 5 Z" fill="#1A5296"/>
-      <path d="M5 5 L10 5 L17.5 20 L15 25 L5 5" fill="#F79100"/>
-      
-      {/* I */}
-      <rect x="32" y="5" width="5" height="20" fill="#1A5296"/>
-      
-      {/* S */}
-      <path d="M40 5 L55 5 L55 10 L45 10 L45 12.5 L53 12.5 L53 17.5 L45 17.5 L45 20 L55 20 L55 25 L40 25 L40 20 L50 20 L50 17.5 L42 17.5 L42 12.5 L50 12.5 L50 10 L40 10 Z" fill="#1A5296"/>
-      
-      {/* A */}
-      <path d="M58 25 L60 20 L70 20 L72 25 L77 25 L68 5 L62 5 L53 25 Z M62 15 L65 8 L68 15 Z" fill="#1A5296"/>
-    </svg>
-  );
 
   return (
     <div className="min-h-screen bg-club-o-bg bg-opacity-50 backdrop-blur-md flex items-center justify-center p-4 z-50" data-testid="payment-error-backdrop">
@@ -227,17 +165,19 @@ const PaymentErrorScreen = () => {
                 data-testid={`payment-method-${method.id}`}
               >
                 <div className="text-center">
-                  <div className={`w-8 h-8 ${method.color} rounded mx-auto mb-2 flex items-center justify-center ${(method.id === 'orange' || method.id === 'visa') ? 'border border-gray-200' : ''}`}>
+                  <div className="w-8 h-8 rounded mx-auto mb-2 flex items-center justify-center overflow-hidden">
                     {method.logo === 'wave' ? (
-                      <WaveLogo />
+                      <img src={waveLogoUrl} alt="Wave" className="w-full h-full object-cover" />
                     ) : method.logo === 'orange' ? (
-                      <OrangeLogo />
+                      <img src={orangeLogoUrl} alt="Orange Money" className="w-full h-full object-cover" />
                     ) : method.logo === 'mtn' ? (
-                      <MtnLogo />
+                      <img src={mtnLogoUrl} alt="MTN MoMo" className="w-full h-full object-cover" />
                     ) : method.logo === 'visa' ? (
-                      <VisaLogo />
+                      <img src={visaLogoUrl} alt="Visa" className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-white text-xs font-bold">{method.letter}</span>
+                      <div className={`w-full h-full ${method.color} rounded flex items-center justify-center`}>
+                        <span className="text-white text-xs font-bold">{method.letter}</span>
+                      </div>
                     )}
                   </div>
                   <span className="text-xs text-gray-600">{method.name}</span>
