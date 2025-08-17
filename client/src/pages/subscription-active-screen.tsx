@@ -94,7 +94,7 @@ const SubscriptionActiveScreen = () => {
               transition={{ duration: 0.8, delay: 0.2, type: "spring", stiffness: 200 }}
             >
               {/* Cercle principal */}
-              <div className="w-full h-full bg-club-o-purple rounded-full flex items-center justify-center relative z-10">
+              <div className="w-full h-full bg-club-o-orange rounded-full flex items-center justify-center relative z-10">
                 <CheckCircleIcon className="w-10 h-10 md:w-12 md:h-12 text-white" />
               </div>
               
@@ -114,7 +114,7 @@ const SubscriptionActiveScreen = () => {
               
               {/* Deuxième cercle orbital */}
               <motion.div 
-                className="absolute inset-0 w-full h-full rounded-full border-2 border-club-o-purple opacity-40"
+                className="absolute inset-0 w-full h-full rounded-full border-2 border-club-o-orange opacity-40"
                 animate={{ 
                   scale: [1, 1.3, 1],
                   opacity: [0.4, 0.1, 0.4] 
@@ -139,8 +139,8 @@ const SubscriptionActiveScreen = () => {
             <div className="flex items-center justify-center gap-3 mb-4">
               <h1 className="font-manrope font-bold text-2xl text-gray-900">Abonnement activé !</h1>
               <motion.span 
-                className="px-3 py-1 rounded-full text-xs font-inter font-medium text-white bg-club-o-purple"
-                animate={{ boxShadow: ['0 0 0 0 rgba(73, 40, 132, 0.7)', '0 0 0 8px rgba(73, 40, 132, 0)', '0 0 0 0 rgba(73, 40, 132, 0.7)'] }}
+                className="px-3 py-1 rounded-full text-xs font-inter font-medium text-white bg-club-o-orange"
+                animate={{ boxShadow: ['0 0 0 0 rgba(236, 104, 31, 0.7)', '0 0 0 8px rgba(236, 104, 31, 0)', '0 0 0 0 rgba(236, 104, 31, 0.7)'] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
                 PRO
@@ -148,7 +148,7 @@ const SubscriptionActiveScreen = () => {
             </div>
             
             <div className="space-y-2 mb-6">
-              <div className="font-inter font-semibold text-lg text-club-o-purple">Plan Professionnel</div>
+              <div className="font-inter font-semibold text-lg text-club-o-orange">Plan Professionnel</div>
               <div className="font-inter text-2xl font-bold text-gray-900">
                 35 000 FCFA<span className="text-base font-normal text-gray-500">/mois</span>
               </div>
@@ -169,7 +169,7 @@ const SubscriptionActiveScreen = () => {
                   transition={{ duration: 0.5, delay: 0.6 + index * 0.2 }}
                 >
                   <motion.div 
-                    className="flex-shrink-0 w-5 h-5 bg-club-o-purple rounded-full flex items-center justify-center"
+                    className="flex-shrink-0 w-5 h-5 bg-club-o-orange rounded-full flex items-center justify-center"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ duration: 0.3, delay: 0.8 + index * 0.2 }}
@@ -186,7 +186,7 @@ const SubscriptionActiveScreen = () => {
           <div className="space-y-4">
             <motion.button 
               onClick={handleCreateSubAccounts}
-              className="w-full py-4 px-6 bg-club-o-purple text-white rounded-xl font-inter font-semibold transition-all duration-150 hover:scale-105 hover:shadow-lg"
+              className="w-full py-4 px-6 bg-club-o-orange text-white rounded-xl font-inter font-semibold transition-all duration-150 hover:scale-105 hover:shadow-lg"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 1.4 }}
@@ -201,7 +201,7 @@ const SubscriptionActiveScreen = () => {
             
             <motion.button 
               onClick={handleExploreServices}
-              className="w-full py-4 px-6 rounded-xl font-inter font-semibold border-2 border-club-o-purple text-gray-700 hover:bg-gray-50 transition-all duration-150 hover:scale-105"
+              className="w-full py-4 px-6 rounded-xl font-inter font-semibold border-2 border-club-o-orange text-gray-700 hover:bg-gray-50 transition-all duration-150 hover:scale-105"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 1.6 }}
