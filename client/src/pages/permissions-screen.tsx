@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
+import { Bell, Camera, MapPin, CheckCircle, Shield } from "lucide-react";
 
 interface Permission {
   id: string;
   title: string;
   description: string;
-  icon: string;
+  icon: React.ComponentType<any>;
   iconColor: string;
   bgColor: string;
   status: 'recommended' | 'optional';
@@ -14,9 +15,28 @@ interface Permission {
 }
 
 const PermissionsScreen = () => {
+  const [screenSize, setScreenSize] = useState('large');
+
   // Scroll vers le haut au chargement de la page
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  // Détection de la taille d'écran
+  useEffect(() => {
+    const updateScreenSize = () => {
+      if (window.innerWidth < 640) {
+        setScreenSize('small');
+      } else if (window.innerWidth < 768) {
+        setScreenSize('medium');
+      } else {
+        setScreenSize('large');
+      }
+    };
+
+    updateScreenSize();
+    window.addEventListener('resize', updateScreenSize);
+    return () => window.removeEventListener('resize', updateScreenSize);
   }, []);
 
   const [permissions, setPermissions] = useState<Permission[]>([
@@ -24,7 +44,7 @@ const PermissionsScreen = () => {
       id: 'notifications',
       title: 'Notifications',
       description: 'Recevez des alertes pour vos économies et nouvelles offres',
-      icon: 'fas fa-bell',
+      icon: Bell,
       iconColor: '#492884',
       bgColor: 'rgba(73, 40, 132, 0.1)',
       status: 'recommended',
@@ -38,7 +58,7 @@ const PermissionsScreen = () => {
       id: 'camera',
       title: 'Appareil Photo',
       description: 'Scanner les QR codes et prendre des photos de produits',
-      icon: 'fas fa-camera',
+      icon: Camera,
       iconColor: '#EC681F',
       bgColor: 'rgba(236, 104, 31, 0.1)',
       status: 'optional',
@@ -52,7 +72,7 @@ const PermissionsScreen = () => {
       id: 'location',
       title: 'Localisation',
       description: 'Trouver les meilleures offres près de vous',
-      icon: 'fas fa-map-marker-alt',
+      icon: MapPin,
       iconColor: '#492884',
       bgColor: 'rgba(73, 40, 132, 0.1)',
       status: 'recommended',
@@ -158,12 +178,9 @@ const PermissionsScreen = () => {
                   className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center flex-shrink-0"
                   style={{ background: permission.bgColor }}
                 >
-                  <i 
-                    className={permission.icon}
-                    style={{ 
-                      color: permission.iconColor, 
-                      fontSize: window.innerWidth < 640 ? '14px' : window.innerWidth < 768 ? '16px' : '18px'
-                    }}
+                  <permission.icon 
+                    size={screenSize === 'small' ? 16 : screenSize === 'medium' ? 18 : 20}
+                    style={{ color: permission.iconColor }}
                   />
                 </div>
                 
@@ -203,7 +220,7 @@ const PermissionsScreen = () => {
                 <motion.div
                   className="w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-full absolute top-0.5 shadow-md"
                   animate={{
-                    x: permission.enabled ? (window.innerWidth < 640 ? 24 : 28) : 2
+                    x: permission.enabled ? (screenSize === 'small' ? 24 : 28) : 2
                   }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
                 />
@@ -219,7 +236,7 @@ const PermissionsScreen = () => {
             >
               {permission.benefits.map((benefit, benefitIndex) => (
                 <div key={benefitIndex} className="flex items-center space-x-2">
-                  <i className="fas fa-check-circle text-club-o-purple text-xs" />
+                  <CheckCircle size={12} className="text-club-o-purple" />
                   <span className="text-gray-600 text-xs sm:text-sm">{benefit}</span>
                 </div>
               ))}
@@ -238,7 +255,7 @@ const PermissionsScreen = () => {
         data-testid="privacy-info"
       >
         <div className="flex items-start space-x-3">
-          <i className="fas fa-shield-alt text-club-o-purple text-lg sm:text-xl mt-0.5" />
+          <Shield size={20} className="text-club-o-purple mt-0.5" />
           <div>
             <h4 className="text-white font-semibold text-sm sm:text-base mb-1">
               Vos données sont protégées
