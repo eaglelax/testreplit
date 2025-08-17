@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 7 - PaymentErrorScreen (/errors/payment)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--club-o-bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .modal-backdrop {
+            background: rgba(28, 22, 54, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .error-icon {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+
+        .payment-method {
+            transition: all 150ms ease-out;
+        }
+
+        .payment-method:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-primary {
+            background: var(--club-o-purple);
+            transition: all 150ms ease-out;
+        }
+
+        .cta-primary:hover {
+            background: var(--club-o-orange);
+            transform: scale(1.02);
+        }
+
+        .cta-secondary {
+            border: 2px solid var(--club-o-purple);
+            color: var(--club-o-purple);
+            transition: all 150ms ease-out;
+        }
+
+        .cta-secondary:hover {
+            background: var(--club-o-purple);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .modal-container {
+            animation: modalEnter 300ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes modalEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .payment-logo {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .modal-container {
+                max-width: calc(100vw - 32px);
+                margin: 16px;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    <!-- Modal Backdrop -->
+    <div class="modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50">
+        <!-- Modal Container -->
+        <div class="modal-container bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 relative">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Error Icon -->
+            <div class="flex justify-center mb-6">
+                <div class="error-icon bg-red-50 rounded-full p-4">
+                    <svg class="w-16 h-16" style="color: #EC681F;" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10S2 17.52 2 12zm4.64-1.96L9.46 7.22c.38-.38.97-.38 1.35 0l1.43 1.43 1.43-1.43c.38-.38.97-.38 1.35 0l2.82 2.82c.38.38.38.97 0 1.35L16.41 12.7l1.43 1.43c.38.38.38.97 0 1.35l-2.82 2.82c-.38.38-.97.38-1.35 0L12.24 16.87l-1.43 1.43c-.38.38-.97.38-1.35 0L6.64 15.48c-.38-.38-.38-.97 0-1.35L8.07 12.7 6.64 11.27c-.38-.38-.38-.97 0-1.35z"/>
+                        <rect x="7" y="11" width="10" height="2" rx="1" fill="white"/>
+                    </svg>
+                    <!-- Credit Card with X Overlay -->
+                    <svg class="w-16 h-16" style="color: #EC681F;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" style="color: #EF4444;"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h2 class="manrope text-2xl font-bold text-gray-900 text-center mb-4">
+                Échec du paiement
+            </h2>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-center mb-6 leading-relaxed">
+                Une erreur s'est produite lors du traitement de votre paiement. Pas d'inquiétude, aucun montant n'a été débité.
+            </p>
+
+            <!-- Payment Alternatives -->
+            <div class="mb-6">
+                <h3 class="text-sm font-medium text-gray-700 mb-3">Essayer avec un autre moyen :</h3>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- Wave -->
+                    <div class="payment-method bg-gray-50 rounded-xl p-3 flex items-center justify-center cursor-pointer">
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-blue-600 rounded mx-auto mb-2 flex items-center justify-center">
+                                <span class="text-white text-xs font-bold">W</span>
+                            </div>
+                            <span class="text-xs text-gray-600">Wave</span>
+                        </div>
+                    </div>
+
+                    <!-- Orange Money -->
+                    <div class="payment-method bg-gray-50 rounded-xl p-3 flex items-center justify-center cursor-pointer">
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-orange-500 rounded mx-auto mb-2 flex items-center justify-center">
+                                <span class="text-white text-xs font-bold">O</span>
+                            </div>
+                            <span class="text-xs text-gray-600">Orange</span>
+                        </div>
+                    </div>
+
+                    <!-- MTN -->
+                    <div class="payment-method bg-gray-50 rounded-xl p-3 flex items-center justify-center cursor-pointer">
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-yellow-500 rounded mx-auto mb-2 flex items-center justify-center">
+                                <span class="text-white text-xs font-bold">M</span>
+                            </div>
+                            <span class="text-xs text-gray-600">MTN</span>
+                        </div>
+                    </div>
+
+                    <!-- Visa -->
+                    <div class="payment-method bg-gray-50 rounded-xl p-3 flex items-center justify-center cursor-pointer">
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-blue-700 rounded mx-auto mb-2 flex items-center justify-center">
+                                <span class="text-white text-xs font-bold">V</span>
+                            </div>
+                            <span class="text-xs text-gray-600">Visa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="space-y-3">
+                <!-- Primary CTA -->
+                <button onclick="retryPayment()" class="cta-primary w-full h-12 rounded-xl text-white font-semibold text-base">
+                    Réessayer le paiement
+                </button>
+
+                <!-- Secondary CTA -->
+                <button onclick="contactSupport()" class="cta-secondary w-full h-12 rounded-xl bg-transparent font-semibold text-base">
+                    Contacter le support
+                </button>
+            </div>
+
+            <!-- Info -->
+            <div class="mt-6 text-center">
+                <p class="text-xs text-gray-500">
+                    <svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    Paiement sécurisé • Support 24/7
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function closeModal() {
+            // Animation de fermeture
+            const modal = document.querySelector('.modal-container');
+            modal.style.animation = 'modalExit 200ms ease-in forwards';
+            
+            setTimeout(() => {
+                console.log('Modal fermée');
+            }, 200);
+        }
+
+        function retryPayment() {
+            const button = event.target;
+            button.innerHTML = '<span class="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2"></span>Traitement...';
+            button.disabled = true;
+            
+            // Simulation retry
+            setTimeout(() => {
+                button.innerHTML = 'Réessayer le paiement';
+                button.disabled = false;
+                console.log('Retry paiement');
+            }, 2000);
+        }
+
+        function contactSupport() {
+            console.log('Contact support');
+        }
+
+        // Animation CSS additionnelle
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes modalExit {
+                to {
+                    opacity: 0;
+                    transform: scale(0.9);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
