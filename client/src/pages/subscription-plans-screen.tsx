@@ -199,12 +199,12 @@ const SubscriptionPlansScreen = () => {
             <motion.div
               key={plan.id}
               className={`
-                relative bg-white rounded-3xl p-8 border-2 transition-all duration-300 cursor-pointer
+                relative rounded-3xl p-8 border-2 transition-all duration-300 cursor-pointer
                 ${plan.recommended 
-                  ? 'border-club-o-orange shadow-lg' 
+                  ? 'bg-orange-50 border-club-o-orange shadow-lg' 
                   : selectedPlan === plan.id 
-                    ? 'border-club-o-purple shadow-lg'
-                    : 'border-gray-200 hover:border-club-o-purple hover:shadow-lg'
+                    ? 'bg-white border-club-o-purple shadow-lg'
+                    : 'bg-white border-gray-200 hover:border-club-o-purple hover:shadow-lg'
                 }
                 hover:scale-105
               `}
