@@ -9,7 +9,7 @@ import {
   BuildingStorefrontIcon, 
   TruckIcon 
 } from "@heroicons/react/24/outline";
-import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie_1755421128925.png";
+import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755421580168.png";
 
 const WelcomeScreen = () => {
   // Scroll vers le haut au chargement de la page
