@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club O - Page 14 - AuthSuccessScreen</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --club-bg: #1C1636;
+            --club-purple: #492884;
+            --club-orange: #EC681F;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at center, var(--club-purple), var(--club-bg));
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .checkmark-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+
+        .checkmark-circle {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 var(--club-orange);
+            animation: checkmarkPulse 2s ease-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkmark-icon {
+            font-size: 48px;
+            color: var(--club-purple);
+            animation: checkmarkDraw 0.6s ease-out 0.3s both;
+        }
+
+        .orbital-glow {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border: 2px solid var(--club-orange);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+            animation: orbitalGlow 3s linear infinite;
+        }
+
+        .orbital-glow::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--club-orange);
+            border-radius: 50%;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px var(--club-orange);
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--club-orange);
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        .particle:nth-child(1) {
+            animation: particleOrbit1 4s linear infinite;
+        }
+        .particle:nth-child(2) {
+            animation: particleOrbit2 3.5s linear infinite;
+        }
+        .particle:nth-child(3) {
+            animation: particleOrbit3 4.5s linear infinite;
+        }
+        .particle:nth-child(4) {
+            animation: particleOrbit4 5s linear infinite;
+        }
+        .particle:nth-child(5) {
+            animation: particleOrbit5 3.2s linear infinite;
+        }
+
+        .progress-ring {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.1s linear;
+            transform-origin: 50% 50%;
+        }
+
+        .progress-text {
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+        }
+
+        .title-text {
+            animation: fadeInUp 0.8s ease-out 0.7s both;
+        }
+
+        .subtitle-text {
+            animation: fadeInUp 0.8s ease-out 0.9s both;
+        }
+
+        @keyframes checkmarkPulse {
+            0% { box-shadow: 0 0 0 0 rgba(236, 104, 31, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(236, 104, 31, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(236, 104, 31, 0); }
+        }
+
+        @keyframes checkmarkDraw {
+            from { transform: scale(0) rotate(-45deg); opacity: 0; }
+            to { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes orbitalGlow {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes particleOrbit1 {
+            from { transform: translate(-50%, -50%) rotate(0deg) translateX(100px) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+
+        @keyframes particleOrbit2 {
+            from { transform: translate(-50%, -50%) rotate(90deg) translateX(120px) rotate(-90deg); }
+            to { transform: translate(-50%, -50%) rotate(450deg) translateX(120px) rotate(-450deg); }
+        }
+
+        @keyframes particleOrbit3 {
+            from { transform: translate(-50%, -50%) rotate(180deg) translateX(140px) rotate(-180deg); }
+            to { transform: translate(-50%, -50%) rotate(540deg) translateX(140px) rotate(-540deg); }
+        }
+
+        @keyframes particleOrbit4 {
+            from { transform: translate(-50%, -50%) rotate(270deg) translateX(110px) rotate(-270deg); }
+            to { transform: translate(-50%, -50%) rotate(630deg) translateX(110px) rotate(-630deg); }
+        }
+
+        @keyframes particleOrbit5 {
+            from { transform: translate(-50%, -50%) rotate(45deg) translateX(130px) rotate(-45deg); }
+            to { transform: translate(-50%, -50%) rotate(405deg) translateX(130px) rotate(-405deg); }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @media (max-width: 768px) {
+            .checkmark-container {
+                width: 100px;
+                height: 100px;
+            }
+            .checkmark-circle {
+                width: 100px;
+                height: 100px;
+            }
+            .checkmark-icon {
+                font-size: 40px;
+            }
+            .orbital-glow {
+                width: 140px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex items-center justify-center relative px-4">
+        
+        <!-- Particules orbitales -->
+        <div class="absolute top-1/2 left-1/2">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <!-- Container principal -->
+        <div class="text-center relative z-10">
+            
+            <!-- Animation checkmark avec glow orbital -->
+            <div class="relative mb-8">
+                <div class="checkmark-container mx-auto">
+                    <div class="orbital-glow"></div>
+                    <div class="checkmark-circle">
+                        <i class="fas fa-check checkmark-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Textes -->
+            <div class="title-text">
+                <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">
+                    Authentification réussie !
+                </h1>
+            </div>
+            
+            <div class="subtitle-text">
+                <p class="text-lg md:text-xl text-white opacity-90 mb-2">
+                    Bienvenue dans Club O
+                </p>
+                <p class="text-sm md:text-base text-white opacity-70">
+                    Préparation de votre espace personnel...
+                </p>
+            </div>
+        </div>
+
+        <!-- Progress ring pour auto-transition -->
+        <div class="progress-ring">
+            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="26" stroke="rgba(255,255,255,0.2)" stroke-width="4" fill="none" />
+                <circle 
+                    id="progress-circle"
+                    cx="30" 
+                    cy="30" 
+                    r="26" 
+                    stroke="#EC681F" 
+                    stroke-width="4" 
+                    fill="none" 
+                    stroke-dasharray="163.36" 
+                    stroke-dashoffset="163.36"
+                    class="progress-ring-circle"
+                />
+            </svg>
+        </div>
+
+        <!-- Skip hint -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2">
+            <p class="text-white opacity-60 text-sm">
+                <i class="fas fa-hand-pointer mr-2"></i>Touchez pour continuer
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Haptic feedback simulation
+        function triggerHapticFeedback() {
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+        }
+
+        // Progress ring animation
+        function animateProgress() {
+            const circle = document.getElementById('progress-circle');
+            const circumference = 163.36;
+            let progress = 0;
+            
+            const animation = setInterval(() => {
+                progress += 1;
+                const offset = circumference - (progress / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+                
+                if (progress >= 100) {
+                    clearInterval(animation);
+                    // Transition vers la page suivante
+                    setTimeout(() => {
+                        triggerHapticFeedback();
+                        window.location.href = '#/profile/type';
+                    }, 200);
+                }
+            }, 20); // 2000ms / 100 steps = 20ms
+        }
+
+        // Démarrer les animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Haptic feedback au chargement
+            setTimeout(() => {
+                triggerHapticFeedback();
+            }, 600);
+            
+            // Démarrer le progress après un délai
+            setTimeout(() => {
+                animateProgress();
+            }, 1000);
+        });
+
+        // Skip sur click/tap
+        document.addEventListener('click', function() {
+            triggerHapticFeedback();
+            window.location.href = '#/profile/type';
+        });
+
+        // Accessibility - skip sur Entrée
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                triggerHapticFeedback();
+                window.location.href = '#/profile/type';
+            }
+        });
+    </script>
+</body>
+</html>
