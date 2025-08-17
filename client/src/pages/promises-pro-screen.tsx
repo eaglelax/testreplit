@@ -154,9 +154,7 @@ const PromisesProScreen = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          Solutions intelligentes pour votre entreprise
-        </motion.p>
+        >Solutions adaptées pour votre entreprise</motion.p>
       </header>
       {/* Slider Container */}
       <main className="flex-1 flex items-center justify-center px-4 relative z-20">
