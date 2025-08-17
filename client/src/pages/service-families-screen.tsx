@@ -182,7 +182,7 @@ const ServiceFamiliesScreen: React.FC = () => {
     }, 5000); // Mise à jour toutes les 5 secondes
 
     return () => clearInterval(interval);
-  }, [serviceFamilies]);
+  }, []); // Enlever serviceFamilies des dépendances pour éviter la boucle
 
   return (
     <div className="bg-white min-h-screen">

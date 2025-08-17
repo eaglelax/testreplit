@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProfileTypeScreen - Club O</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+        }
+        
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        
+        .text-club-purple { color: var(--club-o-purple); }
+        .text-club-orange { color: var(--club-o-orange); }
+        .bg-club-purple { background-color: var(--club-o-purple); }
+        .bg-club-orange { background-color: var(--club-o-orange); }
+        .border-club-purple { border-color: var(--club-o-purple); }
+        .border-club-orange { border-color: var(--club-o-orange); }
+        
+        .card-hover {
+            transition: all 150ms ease-out;
+        }
+        
+        .card-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .card-particular:hover {
+            border-color: var(--club-o-purple);
+            box-shadow: 0 0 0 2px rgba(73, 40, 132, 0.1);
+        }
+        
+        .card-pro:hover {
+            border-color: var(--club-o-orange);
+            box-shadow: 0 0 0 2px rgba(236, 104, 31, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--club-o-purple);
+            transition: all 150ms ease-out;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--club-o-orange);
+            transform: scale(1.02);
+        }
+        
+        .btn-secondary {
+            background-color: var(--club-o-orange);
+            transition: all 150ms ease-out;
+        }
+        
+        .btn-secondary:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+        
+        .progress-dots {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #E5E7EB;
+        }
+        
+        .progress-dot.active {
+            background-color: var(--club-o-purple);
+        }
+        
+        .hero-icon {
+            width: 64px;
+            height: 64px;
+            stroke-width: 1.5;
+        }
+        
+        .benefit-icon {
+            width: 16px;
+            height: 16px;
+            stroke-width: 2;
+        }
+        
+        .geometric-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(73, 40, 132, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(236, 104, 31, 0.03) 0%, transparent 50%);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-icon {
+                width: 56px;
+                height: 56px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen geometric-pattern">
+    <!-- Progress Indicator -->
+    <div class="progress-dots pt-8">
+        <div class="progress-dot active"></div>
+        <div class="progress-dot active"></div>
+        <div class="progress-dot active"></div>
+        <div class="progress-dot active"></div>
+        <div class="progress-dot"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="min-h-screen flex items-center justify-center p-4 md:p-8">
+        <div class="w-full max-w-6xl">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="font-manrope font-bold text-3xl md:text-4xl lg:text-5xl text-gray-900 mb-4">
+                    Choisissez votre profil
+                </h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Sélectionnez le type de compte qui correspond le mieux à vos besoins pour une expérience personnalisée
+                </p>
+            </div>
+
+            <!-- Profile Cards -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Particulier Card -->
+                <div class="card-hover card-particular bg-white rounded-3xl border-2 border-gray-200 p-8 relative cursor-pointer">
+                    <!-- Icon -->
+                    <div class="flex justify-center mb-6">
+                        <div class="w-20 h-20 bg-purple-50 rounded-2xl flex items-center justify-center">
+                            <svg class="hero-icon text-club-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <h2 class="font-manrope font-semibold text-2xl text-gray-900 text-center mb-4">
+                        Particulier
+                    </h2>
+
+                    <!-- Description -->
+                    <p class="text-gray-600 text-center mb-6 leading-relaxed">
+                        Pour les individus et familles qui souhaitent optimiser leurs dépenses quotidiennes
+                    </p>
+
+                    <!-- Benefits -->
+                    <div class="space-y-3 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <svg class="benefit-icon text-club-purple flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-gray-700 text-sm">Cashback sur tous vos achats</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="benefit-icon text-club-purple flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-gray-700 text-sm">IA personnalisée pour économiser</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="benefit-icon text-club-purple flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-gray-700 text-sm">Protection famille intégrée</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="benefit-icon text-club-purple flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-gray-700 text-sm">Support client prioritaire</span>
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="text-center mb-6">
+                        <div class="text-2xl font-manrope font-bold text-club-purple mb-1">
+                            À partir de 5 000 FCFA
+                        </div>
+                        <div class="text-sm text-gray-500">par mois</div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <button class="btn-primary w-full py-4 px-6 text-white font-medium rounded-xl hover:shadow-lg transition-all">
+                        Choisir Particulier
+                    </button>
+                </div>
+
+                <!-- Professionnel Card -->
+                <div class="card-hover card-pro bg-white rounded-3xl border-2 border-gray-200 p-8 relative cursor-pointer">
+                    <!-- Pro Badge -->
+                    <div class="absolute -top-3 -right-3">
+                        <div class="bg-club-orange text-white px-3 py-1 rounded-full text-xs font-medium tracking-wider">
+                            PRO
+                        </div>
+                    </div>
+
+                    <!-- Icon -->
+                    <div class="flex justify-center mb-6">
+                        <div class="w-20 h-20 bg-orange-50 rounded-2xl flex items-center justify-center">
+                            <svg class="hero-icon text-club-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <h2 class="font-manrope font-semibold text-2xl text-gray-900 text-center mb-4">
+                        Professionnel
+                    </h2>
+
+                    <!-- Description -->
+                    <p class="text-gray-600 text-center mb-6 leading-relaxed">
+                        Pour les entreprises qui veulent optimiser leurs coûts et gérer leurs équipes
+                    </p>
+
+                    <!-- Benefits -->
+                    <div class="space-y-3 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <svg class="benefit-icon text-club-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-gray-700 text-sm">ROI jusqu'à 300% sur achats</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="benefit-icon text-club-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-gray-700 text-sm">Gestion équipe centralisée</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="benefit-icon text-club-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-gray-700 text-sm">Analytics business avancées</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="benefit-icon text-club-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-gray-700 text-sm">Account manager dédié</span>
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="text-center mb-6">
+                        <div class="text-2xl font-manrope font-bold text-club-orange mb-1">
+                            À partir de 25 000 FCFA
+                        </div>
+                        <div class="text-sm text-gray-500">par mois</div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <button class="btn-secondary w-full py-4 px-6 text-white font-medium rounded-xl hover:shadow-lg transition-all">
+                        Choisir Professionnel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Info -->
+            <div class="text-center mt-12">
+                <p class="text-sm text-gray-500">
+                    Vous pourrez changer de type de compte à tout moment depuis votre profil
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Card selection handling
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove selection from all cards
+                document.querySelectorAll('.card-hover').forEach(c => {
+                    c.classList.remove('ring-2');
+                });
+                
+                // Add selection to clicked card
+                this.classList.add('ring-2');
+                
+                if (this.classList.contains('card-particular')) {
+                    this.classList.add('ring-purple-500');
+                } else {
+                    this.classList.add('ring-orange-500');
+                }
+                
+                // Simulate button click
+                setTimeout(() => {
+                    const button = this.querySelector('button');
+                    if (button) {
+                        button.style.transform = 'scale(0.98)';
+                        setTimeout(() => {
+                            button.style.transform = 'scale(1.02)';
+                            setTimeout(() => {
+                                button.style.transform = 'scale(1)';
+                            }, 100);
+                        }, 100);
+                    }
+                }, 200);
+            });
+        });
+
+        // Button animations
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                // Create ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.3)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 600ms ease-out';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
