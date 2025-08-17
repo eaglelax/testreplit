@@ -190,7 +190,7 @@ const PromisesProScreen = () => {
                       }}
                     />
                     {/* Overlay blanc pour améliorer la lisibilité */}
-                    <div className="fixed inset-0 w-full h-full bg-white/60 z-10" />
+                    <div className="fixed inset-0 w-full h-full bg-white/70 z-10" />
                   </>
                 )}
 
