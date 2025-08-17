@@ -9,9 +9,6 @@ import {
   SparklesIcon
 } from "@heroicons/react/24/outline";
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
-import businessWomanMobile from '@assets/business_woman_mobile_optimized.png';
-import businessWomanTablet from '@assets/business_woman_tablet_optimized.png';
-import businessWomanDesktop from '@assets/business_woman_desktop_optimized.png';
 
 const PromisesProScreen = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -88,7 +85,7 @@ const PromisesProScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white relative overflow-hidden flex flex-col" data-testid="promises-pro-screen">
+    <div className="min-h-screen bg-gray-300 relative overflow-hidden flex flex-col" data-testid="promises-pro-screen">
       
       {/* Header avec logo */}
       <header className="text-center py-8 relative z-10">
@@ -159,40 +156,6 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
               >
-                {/* Image d'arrière-plan optimisée mobile-first pour la slide ROI */}
-                {slide.id === 'roi' && (
-                  <>
-                    {/* Mobile (414x896) - qualité 75% */}
-                    <div 
-                      className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat sm:hidden -z-50"
-                      style={{
-                        backgroundImage: `url(${businessWomanMobile})`,
-                        minHeight: '100vh',
-                        minWidth: '100vw'
-                      }}
-                    />
-                    {/* Tablet (768x1024) - qualité 80% */}
-                    <div 
-                      className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat hidden sm:block md:hidden -z-50"
-                      style={{
-                        backgroundImage: `url(${businessWomanTablet})`,
-                        minHeight: '100vh',
-                        minWidth: '100vw'
-                      }}
-                    />
-                    {/* Desktop (1920x1080) - qualité 85% */}
-                    <div 
-                      className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat hidden md:block -z-50"
-                      style={{
-                        backgroundImage: `url(${businessWomanDesktop})`,
-                        minHeight: '100vh',
-                        minWidth: '100vw'
-                      }}
-                    />
-
-                  </>
-                )}
-
                 {/* Icône principale - Position fixe */}
                 <div className="absolute top-0 left-1/2 transform -translate-x-1/2">
                   <motion.div 
@@ -217,10 +180,10 @@ const PromisesProScreen = () => {
                 {/* Contenu du slide - Position fixe */}
                 <div className="absolute top-36 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4">
                   <div className="space-y-6">
-                    <h2 className={`font-manrope font-bold text-3xl md:text-4xl ${slide.id === 'roi' ? 'text-white drop-shadow-lg' : 'text-club-o-purple'}`}>
+                    <h2 className="font-manrope font-bold text-3xl md:text-4xl text-club-o-purple">
                       {slide.title}
                     </h2>
-                    <p className={`font-inter text-lg max-w-lg mx-auto ${slide.id === 'roi' ? 'text-white drop-shadow-lg' : 'text-gray-700'}`}>
+                    <p className="font-inter text-lg text-gray-700 max-w-lg mx-auto">
                       {slide.id === 'roi' && (
                         <>
                           Réduisez vos coûts opérationnels de{' '}
