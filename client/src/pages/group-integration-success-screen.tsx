@@ -264,15 +264,16 @@ const GroupIntegrationSuccessScreen = () => {
           ))}
         </div>
 
-        {/* CTA Button */}
+        {/* Boutons côte à côte */}
         <motion.div
+          className="flex space-x-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 2, ease: "easeOut" }}
         >
           <motion.button 
             onClick={handleChooseSubscription}
-            className="w-full bg-club-o-purple text-white font-medium py-4 px-6 rounded-2xl hover:bg-club-o-orange transition-all duration-200"
+            className="flex-1 bg-club-o-purple text-white font-medium py-4 px-6 rounded-2xl hover:bg-club-o-orange transition-all duration-200"
             whileHover={{ 
               scale: 1.02,
               boxShadow: '0 8px 25px rgba(73, 40, 132, 0.3)'
@@ -282,18 +283,10 @@ const GroupIntegrationSuccessScreen = () => {
           >
             Choisir mon abonnement
           </motion.button>
-        </motion.div>
-
-        {/* Bouton Suivant */}
-        <motion.div 
-          className="text-center mt-6"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 3, ease: "easeOut" }}
-        >
+          
           <motion.button 
             onClick={handleNext}
-            className="w-full bg-club-o-orange text-white font-medium py-4 px-6 rounded-2xl hover:bg-club-o-purple transition-all duration-200"
+            className="flex-1 bg-club-o-orange text-white font-medium py-4 px-6 rounded-2xl hover:bg-club-o-purple transition-all duration-200"
             whileHover={{ 
               scale: 1.02,
               boxShadow: '0 8px 25px rgba(236, 104, 31, 0.3)'
