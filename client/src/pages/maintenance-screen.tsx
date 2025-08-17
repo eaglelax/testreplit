@@ -68,12 +68,7 @@ const MaintenanceScreen = () => {
           data-testid="maintenance-card"
         >
           
-          {/* Logo Club O */}
-          <div className="flex justify-center mb-6">
-            <div className="w-12 h-12 bg-gradient-to-br from-club-o-purple to-club-o-orange rounded-full flex items-center justify-center text-white font-bold text-xl">
-              O
-            </div>
-          </div>
+          
           
           {/* Icône maintenance avec animation orbitale */}
           <div className="flex justify-center mb-6">
