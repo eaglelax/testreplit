@@ -17,6 +17,7 @@ import PromisesParticularScreen from "@/pages/promises-particular-screen";
 import PromisesProScreen from "@/pages/promises-pro-screen";
 import NotificationPermissionScreen from "@/pages/notification-permission-screen";
 import SignUpScreen from "@/pages/sign-up-screen";
+import OTPVerificationScreen from "@/pages/otp-verification-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 // Composant pour gérer le scroll vers le haut lors des changements de route
@@ -70,6 +71,9 @@ function Router() {
       
       {/* PAGE 12 - SignUpScreen */}
       <Route path="/auth/register" component={SignUpScreen} />
+      
+      {/* PAGE 13 - OTPVerificationScreen */}
+      <Route path="/auth/verify-otp" component={OTPVerificationScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

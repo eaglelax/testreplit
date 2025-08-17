@@ -50,7 +50,7 @@ const SuperAdminMenu = () => {
     { path: "/onboarding/promesses-pro", name: "PAGE 10 - PromisesProScreen", description: "Promesses pour professionnels", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/permissions/notifications", name: "PAGE 11 - NotificationPermissionScreen", description: "Autorisation notifications", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/register", name: "PAGE 12 - SignUpScreen", description: "Création compte", status: 'created', phase: 'MVP', lot: "Onboarding" },
-    { path: "/auth/verify-otp", name: "PAGE 13 - OTPVerificationScreen", description: "Vérification code SMS", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/auth/verify-otp", name: "PAGE 13 - OTPVerificationScreen", description: "Vérification code SMS", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/success", name: "AuthSuccessScreen", description: "Confirmation authentification", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/services", name: "ServiceFamiliesScreen", description: "Présentation 10 familles", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/discovery", name: "AppDiscoveryScreen", description: "Navigation libre limitée", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
