@@ -126,7 +126,7 @@ const ConsentScreen = () => {
         </motion.div>
         
         <motion.h1 
-          className="font-manrope text-xl sm:text-2xl font-bold text-white text-center mb-2"
+          className="font-manrope text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center mb-3 sm:mb-4"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.5 }}
@@ -136,7 +136,7 @@ const ConsentScreen = () => {
         </motion.h1>
         
         <motion.p 
-          className="text-gray-300 text-center text-sm sm:text-base leading-5 sm:leading-6 max-w-xs sm:max-w-sm mx-auto px-2"
+          className="text-gray-300 text-center text-base sm:text-lg leading-6 sm:leading-7 max-w-md sm:max-w-lg mx-auto px-4"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.5 }}
@@ -190,7 +190,7 @@ const ConsentScreen = () => {
                 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start flex-wrap gap-1 mb-1">
-                    <h3 className="font-semibold text-gray-900 text-sm sm:text-base leading-tight">{category.name}</h3>
+                    <h3 className="font-semibold text-gray-900 text-base sm:text-lg leading-tight">{category.name}</h3>
                     {category.required && (
                       <span className="px-1.5 py-0.5 sm:px-2 sm:py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full whitespace-nowrap">Requis</span>
                     )}
@@ -206,16 +206,16 @@ const ConsentScreen = () => {
                       </span>
                     )}
                   </div>
-                  <p className="text-gray-600 text-xs sm:text-sm leading-4 sm:leading-5 mb-2 sm:mb-3">{category.description}</p>
+                  <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-3 sm:mb-4">{category.description}</p>
                   
                   {category.features.length > 0 && (
-                    <div className="space-y-1 sm:space-y-2">
+                    <div className="space-y-2 sm:space-y-3">
                       {category.features.map((feature, idx) => (
-                        <div key={idx} className="flex items-center text-xs text-gray-500">
-                          <svg className={`w-3 h-3 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 flex-shrink-0 ${getIconColor(category.color)}`} fill="currentColor" viewBox="0 0 20 20">
+                        <div key={idx} className="flex items-center text-sm text-gray-500">
+                          <svg className={`w-4 h-4 sm:w-5 sm:h-5 mr-2 sm:mr-3 flex-shrink-0 ${getIconColor(category.color)}`} fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
                           </svg>
-                          <span className="leading-tight">{feature}</span>
+                          <span className="leading-relaxed">{feature}</span>
                         </div>
                       ))}
                     </div>
@@ -257,8 +257,8 @@ const ConsentScreen = () => {
               <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd"></path>
             </svg>
             <div className="min-w-0">
-              <p className="text-blue-800 text-xs sm:text-sm font-medium mb-1">Vos données restent sécurisées</p>
-              <p className="text-blue-700 text-xs leading-relaxed">
+              <p className="text-blue-800 text-sm sm:text-base font-medium mb-2">Vos données restent sécurisées</p>
+              <p className="text-blue-700 text-sm sm:text-base leading-relaxed">
                 Vos préférences peuvent être modifiées à tout moment depuis les paramètres. Nous respectons le RGPD et vos droits numériques.
               </p>
             </div>
@@ -313,7 +313,7 @@ const ConsentScreen = () => {
           </motion.button>
           
           <motion.p 
-            className="text-center text-xs text-gray-400 leading-relaxed px-2"
+            className="text-center text-sm text-gray-400 leading-relaxed px-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.4, duration: 0.5 }}
