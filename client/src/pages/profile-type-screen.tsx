@@ -195,6 +195,18 @@ const ProfileTypeScreen: React.FC = () => {
               </motion.button>
             </motion.div>
           </div>
+
+          {/* Footer Note */}
+          <motion.div 
+            className="text-center mt-12"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.6 }}
+          >
+            <p className="text-gray-500 text-sm max-w-md mx-auto">
+              Vous pourrez changer de type de compte à tout moment depuis votre profil
+            </p>
+          </motion.div>
         </div>
       </div>
     </div>
