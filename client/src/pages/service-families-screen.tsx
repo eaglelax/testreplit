@@ -219,9 +219,7 @@ const ServiceFamiliesScreen: React.FC = () => {
                 </svg>
               </motion.div>
             </div>
-            <h3 className="font-semibold text-lg text-gray-900 mb-2">
-              Simulateur d'économies
-            </h3>
+            <h3 className="font-semibold text-lg text-gray-900 mb-2">Économies potentielles</h3>
             <motion.div 
               className="mb-4"
               initial={{ scale: 0 }}
