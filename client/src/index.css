@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Club O Brand Colors */
+  --club-o-bg: hsl(248, 51%, 16%);
+  --club-o-purple: hsl(256, 52%, 35%);
+  --club-o-orange: hsl(23, 86%, 53%);
+  
+  /* Service Family Colors */
+  --supermarket-primary: hsl(154, 28%, 25%);
+  --supermarket-accent: hsl(0, 66%, 41%);
+  --supermarket-highlight: hsl(50, 80%, 47%);
+  
+  --fastfood-primary: hsl(3, 71%, 44%);
+  --fastfood-accent: hsl(14, 73%, 53%);
+  --fastfood-bg: hsl(35, 50%, 97%);
+  
+  --restaurant-primary: hsl(347, 55%, 27%);
+  --restaurant-accent: hsl(24, 8%, 82%);
+  --restaurant-bg: hsl(240, 6%, 11%);
+  
+  --hotel-primary: hsl(214, 44%, 20%);
+  --hotel-accent: hsl(42, 35%, 58%);
+  --hotel-bg: hsl(45, 29%, 96%);
+  
+  --night-primary: hsl(0, 0%, 8%);
+  --night-accent: hsl(291, 100%, 36%);
+  --night-highlight: hsl(195, 100%, 46%);
+  
+  --events-primary: hsl(0, 0%, 4%);
+  --events-accent: hsl(51, 75%, 53%);
+  --events-highlight: hsl(228, 95%, 58%);
+  
+  --construction-primary: hsl(0, 0%, 46%);
+  --construction-accent: hsl(186, 43%, 31%);
+  --construction-highlight: hsl(32, 100%, 42%);
+  
+  --auto-primary: hsl(0, 0%, 11%);
+  --auto-accent: hsl(352, 69%, 40%);
+  --auto-highlight: hsl(0, 0%, 66%);
+  
+  --fashion-luxury-primary: hsl(0, 0%, 7%);
+  --fashion-luxury-accent: hsl(38, 30%, 66%);
+  --fashion-luxury-highlight: hsl(174, 52%, 27%);
+  
+  --fashion-street-primary: hsl(0, 0%, 7%);
+  --fashion-street-accent: hsl(320, 100%, 60%);
+  --fashion-street-highlight: hsl(0, 0%, 75%);
+  
+  --beauty-primary: hsl(0, 17%, 85%);
+  --beauty-accent: hsl(43, 44%, 78%);
+  --beauty-highlight: hsl(24, 12%, 71%);
+
+  /* Base System Colors */
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(248, 51%, 16%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(248, 51%, 16%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(248, 51%, 16%);
+  --primary: hsl(256, 52%, 35%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(23, 86%, 53%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215, 13%, 65%);
+  --accent: hsl(210, 40%, 96%);
+  --accent-foreground: hsl(222, 84%, 5%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --ring: hsl(256, 52%, 35%);
+  --chart-1: hsl(256, 52%, 35%);
+  --chart-2: hsl(23, 86%, 53%);
+  --chart-3: hsl(50, 80%, 47%);
+  --chart-4: hsl(154, 28%, 25%);
+  --chart-5: hsl(0, 66%, 41%);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: hsl(248, 51%, 16%);
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(248, 45%, 12%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --popover: hsl(248, 51%, 16%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --primary: hsl(256, 52%, 35%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(23, 86%, 53%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(248, 45%, 12%);
+  --muted-foreground: hsl(215, 13%, 65%);
+  --accent: hsl(248, 45%, 12%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62%, 30%);
+  --destructive-foreground: hsl(0, 85%, 97%);
+  --border: hsl(248, 40%, 18%);
+  --input: hsl(248, 40%, 18%);
+  --ring: hsl(256, 52%, 35%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-manrope {
+    font-family: 'Manrope', sans-serif;
+  }
+  
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+}

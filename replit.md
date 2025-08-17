@@ -1,0 +1,75 @@
+# Overview
+
+Club O is a premium services application that provides users with a unified platform for accessing various lifestyle services. The application features a sophisticated splash screen with animated branding and is designed to offer multiple service categories including supermarkets, fast food, restaurants, hotels, nightlife, events, construction, automotive, and fashion services. The project uses a modern web stack with React, TypeScript, and Tailwind CSS for the frontend, with an Express.js backend and PostgreSQL database.
+
+# User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+# System Architecture
+
+## Frontend Architecture
+- **Framework**: React 18 with TypeScript and Vite as the build tool
+- **Routing**: Wouter for lightweight client-side routing
+- **UI Components**: Radix UI primitives with shadcn/ui component library for consistent design
+- **Styling**: Tailwind CSS with custom CSS variables for brand theming
+- **Animations**: Framer Motion for sophisticated animations, particularly in the splash screen
+- **State Management**: TanStack Query (React Query) for server state management
+- **Forms**: React Hook Form with Zod validation via Hookform resolvers
+
+## Backend Architecture
+- **Runtime**: Node.js with Express.js framework
+- **Language**: TypeScript with ESM modules
+- **API Design**: RESTful API structure with `/api` prefix
+- **Development**: Hot reloading with tsx for development server
+- **Build Process**: esbuild for production builds with bundle optimization
+
+## Data Storage Solutions
+- **Database**: PostgreSQL with Neon serverless driver
+- **ORM**: Drizzle ORM for type-safe database operations
+- **Schema Management**: Drizzle Kit for migrations with schema-first approach
+- **Session Storage**: PostgreSQL-based sessions using connect-pg-simple
+
+## Styling and Theming
+- **Design System**: Custom color system with brand colors and service-specific palettes
+- **Typography**: Inter and Manrope font families loaded from Google Fonts
+- **Responsive Design**: Mobile-first approach with Tailwind breakpoints
+- **Theme Variants**: Dark mode support with CSS custom properties
+- **Component Variants**: Class Variance Authority (CVA) for component styling variations
+
+## External Dependencies
+
+### Database and Storage
+- **@neondatabase/serverless**: Neon PostgreSQL serverless driver for database connectivity
+- **drizzle-orm**: Type-safe ORM with PostgreSQL dialect
+- **drizzle-kit**: Migration and schema management tools
+- **connect-pg-simple**: PostgreSQL session store for Express sessions
+
+### UI and Design
+- **@radix-ui/**: Complete suite of unstyled, accessible UI primitives
+- **tailwindcss**: Utility-first CSS framework with custom configuration
+- **class-variance-authority**: Type-safe variant API for component styling
+- **cmdk**: Command palette component for search interfaces
+- **embla-carousel-react**: Touch-friendly carousel component
+
+### Animation and Interaction
+- **framer-motion**: Production-ready motion library for React animations
+- **lucide-react**: Feather-inspired icon library for consistent iconography
+
+### Development and Build Tools
+- **vite**: Fast build tool with React plugin and runtime error overlay
+- **@replit/vite-plugin-runtime-error-modal**: Development error handling
+- **@replit/vite-plugin-cartographer**: Development tool integration for Replit environment
+- **typescript**: Static type checking with strict configuration
+- **postcss**: CSS processing with Tailwind and Autoprefixer plugins
+
+### Form Handling and Validation
+- **react-hook-form**: Performant forms with minimal re-renders
+- **@hookform/resolvers**: Integration layer for validation libraries
+- **zod**: TypeScript-first schema validation
+- **drizzle-zod**: Automatic Zod schema generation from Drizzle schemas
+
+### Date and Utility Libraries
+- **date-fns**: Modern JavaScript date utility library
+- **clsx**: Conditional className utility
+- **tailwind-merge**: Utility for merging Tailwind CSS classes intelligently
