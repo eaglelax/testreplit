@@ -133,25 +133,6 @@ const ProfileSetupSuccessScreen: React.FC = () => {
 
       {/* Contenu principal */}
       <div className="relative z-10 max-w-md w-full text-center">
-        {/* Icône de succès avec glow */}
-        <motion.div 
-          className="mb-8 relative"
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ 
-            delay: 0,
-            type: "spring", 
-            stiffness: 200,
-            damping: 10
-          }}
-        >
-          <div className="w-32 h-32 mx-auto bg-purple-600 rounded-full flex items-center justify-center shadow-lg">
-            <CheckCircleIcon className="w-16 h-16 text-white" />
-          </div>
-          {/* Glow effect */}
-          <div className="absolute inset-0 w-32 h-32 mx-auto bg-purple-600 rounded-full opacity-30 blur-xl animate-pulse" />
-        </motion.div>
-
         {/* Avatar utilisateur */}
         <motion.div 
           className="mb-6"
