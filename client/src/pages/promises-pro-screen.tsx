@@ -9,6 +9,7 @@ import {
   SparklesIcon
 } from "@heroicons/react/24/outline";
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
+import businessWomanUrl from '@assets/10_1755426933733.png';
 
 const PromisesProScreen = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -156,7 +157,16 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
               >
-
+                {/* Image d'arrière-plan en filigrane pour la slide ROI */}
+                {slide.id === 'roi' && (
+                  <div 
+                    className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat"
+                    style={{
+                      backgroundImage: `url(${businessWomanUrl})`,
+                      filter: 'blur(1px)'
+                    }}
+                  />
+                )}
 
                 {/* Icône principale - Position fixe */}
                 <div className="absolute top-0 left-1/2 transform -translate-x-1/2">
