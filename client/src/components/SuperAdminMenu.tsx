@@ -80,8 +80,36 @@ const SuperAdminMenu = () => {
         { step: 4, name: "Préférences", path: "/profile/setup-particulier?step=4" }
       ]
     },
-    { path: "/profile/setup-pro", name: "PAGE 19 - ProfileFormProScreen", description: "Formulaire profil professionnel", status: 'created', phase: 'MVP', lot: "Onboarding" },
-    { path: "/auth/create-pin", name: "PAGE 20 - PinCreationScreen", description: "Création code PIN", status: 'created', phase: 'MVP', lot: "Auth" },
+    { 
+      path: "/profile/setup-pro", 
+      name: "PAGE 19 - ProfileFormProScreen", 
+      description: "Formulaire profil professionnel 7 étapes", 
+      status: 'created', 
+      phase: 'MVP', 
+      lot: "Onboarding",
+      slides: [
+        { step: 1, name: "Identité", path: "/profile/setup-pro?step=1" },
+        { step: 2, name: "Contact", path: "/profile/setup-pro?step=2" },
+        { step: 3, name: "Adresse", path: "/profile/setup-pro?step=3" },
+        { step: 4, name: "Localisation", path: "/profile/setup-pro?step=4" },
+        { step: 5, name: "Besoins", path: "/profile/setup-pro?step=5" },
+        { step: 6, name: "Équipe", path: "/profile/setup-pro?step=6" },
+        { step: 7, name: "Documents", path: "/profile/setup-pro?step=7" }
+      ]
+    },
+    { 
+      path: "/auth/create-pin", 
+      name: "PAGE 20 - PinCreationScreen", 
+      description: "Création code PIN sécurisé", 
+      status: 'created', 
+      phase: 'MVP', 
+      lot: "Auth",
+      slides: [
+        { step: 1, name: "Création PIN", path: "/auth/create-pin" },
+        { step: 2, name: "Confirmation", path: "/auth/create-pin" },
+        { step: 3, name: "Succès", path: "/auth/create-pin" }
+      ]
+    },
     { path: "/auth/create-pin-pro", name: "PinCreationProScreen", description: "PIN renforcé professionnel", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/profile/setup-success", name: "ProfileSetupSuccessScreen", description: "Confirmation création profil", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/groups/join", name: "JoinGroupScreen", description: "Rejoindre groupe", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
