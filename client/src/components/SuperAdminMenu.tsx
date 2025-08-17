@@ -147,7 +147,19 @@ const SuperAdminMenu = () => {
         { step: 2, name: "Confirmation", path: "/groups/join" }
       ]
     },
-    { path: "/groups/success", name: "GroupSuccessScreen", description: "Confirmation intégration groupe", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { 
+      path: "/groups/integration-success", 
+      name: "PAGE 24 - GroupIntegrationSuccessScreen", 
+      description: "Confirmation intégration groupe DIAMANT avec animations", 
+      status: 'created', 
+      phase: 'MVP', 
+      lot: "Onboarding",
+      slides: [
+        { step: 1, name: "Animation succès", path: "/groups/integration-success" },
+        { step: 2, name: "Avantages groupe", path: "/groups/integration-success" },
+        { step: 3, name: "Transition abonnement", path: "/groups/integration-success" }
+      ]
+    },
     { path: "/subscriptions/plans", name: "SubscriptionPlansScreen", description: "Choix formules abonnement", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/payments/subscription", name: "PaymentSubscriptionScreen", description: "Paiement abonnement", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/subscriptions/active", name: "SubscriptionActiveScreen", description: "Confirmation activation", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
