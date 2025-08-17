@@ -1,6 +1,10 @@
 # Overview
 
-Club O is a premium services application that provides users with a unified platform for accessing various lifestyle services. The application features a sophisticated splash screen with animated branding and is designed to offer multiple service categories including supermarkets, fast food, restaurants, hotels, nightlife, events, construction, automotive, and fashion services. The project uses a modern web stack with React, TypeScript, and Tailwind CSS for the frontend, with an Express.js backend and PostgreSQL database.
+Club O is a premium services application that provides users with a unified platform for accessing various lifestyle services. The application features a sophisticated splash screen with "Tennis Ball Genesis" animation using official Club O assets and is designed to offer multiple service categories including supermarkets, fast food, restaurants, hotels, nightlife, events, construction, automotive, and fashion services. The project uses a modern web stack with React, TypeScript, and Tailwind CSS for the frontend, with an Express.js backend and PostgreSQL database.
+
+## Recent Changes
+
+- **Page 1 - SplashScreen créé** (August 17, 2025): Animation "Tennis Ball Genesis" de 10 secondes utilisant les assets officiels Club O fournis par l'utilisateur. Animation de la balle de tennis qui rebondit depuis la gauche, tourne autour du logo O, puis se positionne dans sa position finale. Le texte "leclub" apparaît à la fin.
 
 # User Preferences
 
