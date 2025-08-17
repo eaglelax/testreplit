@@ -149,7 +149,7 @@ const ServiceFamiliesScreen: React.FC = () => {
               <img 
                 src={clubOLogo}
                 alt="Club O"
-                className="w-24 h-24 object-contain scale-150"
+                className="w-24 h-24 object-contain scale-150 mt-[-26px] mb-[-26px] ml-[15px] mr-[15px]"
               />
             </div>
             
@@ -184,7 +184,6 @@ const ServiceFamiliesScreen: React.FC = () => {
           </div>
         </div>
       </motion.header>
-
       {/* Main Content */}
       <main className="px-4 py-6 max-w-sm mx-auto sm:max-w-md md:max-w-lg lg:max-w-2xl">
         {/* Title Section enrichi */}
@@ -375,9 +374,6 @@ const ServiceFamiliesScreen: React.FC = () => {
           </p>
         </motion.div>
       </main>
-
-
-
       {/* FontAwesome CSS */}
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
     </div>
