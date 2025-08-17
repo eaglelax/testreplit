@@ -38,13 +38,13 @@ const SignUpScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white relative overflow-hidden font-inter" data-testid="sign-up-screen">
+    <div className="min-h-screen relative overflow-hidden font-inter" style={{ backgroundColor: "#1C1636" }} data-testid="sign-up-screen">
       {/* Particules décoratives */}
       <div className="absolute inset-0 pointer-events-none">
         {[...Array(5)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 bg-club-o-orange rounded-full opacity-30"
+            className="absolute w-1 h-1 bg-club-o-orange rounded-full opacity-60"
             style={{
               top: `${20 + i * 20}%`,
               left: `${10 + i * 20}%`,
@@ -76,10 +76,10 @@ const SignUpScreen = () => {
               className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48"
             />
           </div>
-          <h1 className="font-manrope font-bold text-2xl sm:text-3xl md:text-4xl text-gray-900 mb-2">
+          <h1 className="font-manrope font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-2">
             Rejoignez Club O
           </h1>
-          <p className="text-gray-600 text-sm sm:text-base max-w-sm mx-auto">
+          <p className="text-gray-200 text-sm sm:text-base max-w-sm mx-auto">
             Créez votre compte et découvrez des économies exceptionnelles
           </p>
         </motion.div>
@@ -214,9 +214,9 @@ const SignUpScreen = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-center"
         >
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-200">
             Déjà membre ?{" "}
-            <a href="#" className="text-club-o-purple font-semibold hover:underline">
+            <a href="#" className="text-club-o-orange font-semibold hover:underline">
               Se connecter
             </a>
           </p>
