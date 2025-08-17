@@ -21,7 +21,6 @@ const ProfileSetupSuccessScreen: React.FC = () => {
   const [confetti, setConfetti] = useState<Confetti[]>([]);
   const [showExplosion, setShowExplosion] = useState(false);
 
-
   // Génération des confettis depuis le centre avec explosion circulaire
   const generateConfetti = () => {
     const colors = ['#492884', '#EC681F', '#F59E0B', '#10B981', '#EF4444'];
@@ -187,8 +186,6 @@ const ProfileSetupSuccessScreen: React.FC = () => {
             Découvrez maintenant tous vos avantages exclusifs.
           </p>
         </motion.div>
-
-
       </div>
     </div>
   );
