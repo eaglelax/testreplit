@@ -228,10 +228,7 @@ const SubscriptionPlansScreen = () => {
                 </motion.div>
               )}
 
-              {/* Top Border for Recommended */}
-              {plan.recommended && (
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-club-o-orange to-club-o-purple rounded-t-3xl" />
-              )}
+              
               
               <div className="text-center mb-8">
                 <motion.div 
