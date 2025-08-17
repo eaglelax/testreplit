@@ -89,8 +89,8 @@ const SubscriptionPlansScreen = () => {
   const comparisonFeatures = [
     {
       name: "Familles de services",
-      essentiel: "5",
-      premium: "10",
+      essentiel: "3",
+      premium: "7",
       pro: "10"
     },
     {
