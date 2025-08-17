@@ -33,7 +33,7 @@ Club O is a premium services application that provides users with a unified plat
 Preferred communication style: Simple, everyday language.
 Development approach: Create pages only when user provides specific code and instructions - no preemptive development.
 Mobile optimization: Always prioritize mobile-first responsive design for all pages and future development.
-Image optimization: All images must be optimized with responsive variants (mobile 414x896, tablet 768x1024, desktop 1920x1080) with progressive quality (75%, 80%, 85%) and metadata stripped for fastest loading times.
+Image optimization: All images must be optimized with responsive variants (mobile 414x896, tablet 768x1024, desktop 1920x1080) with progressive quality (75%, 80%, 85%) and metadata stripped for fastest loading times. Images occupy full page area with proper mobile-first breakpoints.
 
 # System Architecture
 
