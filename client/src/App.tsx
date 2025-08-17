@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import SplashScreen from "@/pages/splash-screen";
+import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 function Router() {
   return (
@@ -38,6 +39,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <SuperAdminMenu />
       </TooltipProvider>
     </QueryClientProvider>
   );
