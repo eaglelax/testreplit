@@ -157,20 +157,40 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
               >
-                {/* Image d'arrière-plan avec overlay pour la slide ROI */}
+                {/* Arrière-plan avec image et overlay comme page 9 */}
                 {slide.id === 'roi' && (
                   <>
+                    {/* Image de fond responsive mobile-first */}
                     <div 
-                      className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
+                      className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat sm:hidden h-full"
                       style={{
                         backgroundImage: `url(${businessBackgroundUrl})`,
                         filter: 'blur(1px)',
                         backgroundSize: 'cover',
-                        backgroundPosition: 'center center'
+                        minHeight: '100vh'
                       }}
                     />
-                    <div className="fixed inset-0 w-full h-full bg-black/40" />
-                    <div className="fixed inset-0 w-full h-full bg-gradient-to-br from-purple-600/20 via-orange-500/15 to-blue-600/20" />
+                    <div 
+                      className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden h-full"
+                      style={{
+                        backgroundImage: `url(${businessBackgroundUrl})`,
+                        filter: 'blur(1px)',
+                        backgroundSize: 'cover',
+                        minHeight: '100vh'
+                      }}
+                    />
+                    <div 
+                      className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat hidden md:block h-full"
+                      style={{
+                        backgroundImage: `url(${businessBackgroundUrl})`,
+                        filter: 'blur(1px)',
+                        backgroundSize: 'cover',
+                        minHeight: '100vh'
+                      }}
+                    />
+                    
+                    {/* Gradient overlay pour ROI */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-purple-600 to-purple-800 opacity-90" />
                   </>
                 )}
 
