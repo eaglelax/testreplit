@@ -92,30 +92,7 @@ const GroupIntegrationSuccessScreen = () => {
 
         {/* Success Animation Container */}
         <div className="relative text-center mb-8">
-          {/* Success Icon */}
-          <motion.div 
-            className="inline-flex items-center justify-center w-24 h-24 bg-white rounded-full shadow-lg border-4 border-club-o-purple mb-6 relative"
-            initial={{ scale: 0, rotate: 0, opacity: 0 }}
-            animate={{ scale: 1, rotate: 360, opacity: 1 }}
-            transition={{ 
-              duration: 0.8, 
-              ease: [0.68, -0.55, 0.265, 1.55],
-              delay: 0.2 
-            }}
-          >
-            <motion.div
-              className="absolute inset-0 rounded-full"
-              animate={{
-                boxShadow: [
-                  '0 0 20px rgba(73, 40, 132, 0.3)',
-                  '0 0 30px rgba(236, 104, 31, 0.4)',
-                  '0 0 20px rgba(73, 40, 132, 0.3)'
-                ]
-              }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <UsersIcon className="w-12 h-12 text-club-o-purple" strokeWidth={1.5} />
-          </motion.div>
+
 
           {/* Group Avatar */}
           <motion.div 
