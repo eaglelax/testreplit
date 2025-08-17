@@ -1,20 +1,34 @@
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 
 // Import du nouveau logo Club O
 import logoClubO from "@assets/LOGO O 2025_Plan de travail 1 copie copy 6_1755414254711.png";
 
 const SplashScreen = () => {
+  const [loadingComplete, setLoadingComplete] = useState(false);
 
-  // Variantes d'animation pour le logo
+  // Timer pour le chargement complet (10 secondes)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoadingComplete(true);
+    }, 10000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Variantes d'animation pour le logo avec croissance lente
   const logoVariants = {
-    hidden: { opacity: 0, scale: 0.9 },
+    hidden: { opacity: 0, scale: 0.5 },
     visible: { 
       opacity: 1, 
-      scale: 1,
+      scale: [0.5, 1.2],
       transition: { 
-        duration: 3, 
-        ease: "easeOut",
-        delay: 1
+        opacity: { duration: 1, ease: "easeOut" },
+        scale: { 
+          duration: 10, 
+          ease: "easeOut",
+          times: [0, 1]
+        }
       }
     }
   };
@@ -33,6 +47,19 @@ const SplashScreen = () => {
     }
   };
 
+  // Variantes pour le bouton PASSER
+  const buttonVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: { 
+      opacity: 1, 
+      scale: 1,
+      transition: { 
+        duration: 0.5,
+        ease: "easeOut" 
+      }
+    }
+  };
+
   return (
     <div 
       className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-8 bg-club-o-bg"
@@ -40,19 +67,36 @@ const SplashScreen = () => {
     >
       {/* Container centré pour logo + texte */}
       <div className="flex flex-col items-center justify-center">
-        {/* Logo Club O avec animation de fondu - proportions doublées */}
+        {/* Logo Club O avec animation de croissance et pulse sur le cercle violet */}
         <motion.div
           initial="hidden"
           animate="visible"
           variants={logoVariants}
-          className="mb-6 flex items-center justify-center"
+          className="mb-6 flex items-center justify-center relative"
           data-testid="logo-container"
         >
-          <img 
-            src={logoClubO}
-            alt="Club O - leclub"
-            className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw] mt-[-75px] mb-[-75px] pt-[0px] pb-[0px]"
-          />
+          <div className="relative">
+            <img 
+              src={logoClubO}
+              alt="Club O - leclub"
+              className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw]"
+            />
+            {/* Effet pulse sur le cercle violet */}
+            <motion.div
+              className="absolute top-[20%] left-[20%] w-[60%] h-[60%] pointer-events-none"
+              animate={{
+                scale: [1, 1.1, 1],
+                opacity: [0.4, 0.8, 0.4]
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              <div className="w-full h-full bg-club-o-purple/30 rounded-full blur-sm" />
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* Message de bienvenue */}
@@ -63,12 +107,43 @@ const SplashScreen = () => {
           className="text-center space-y-3"
           data-testid="welcome-message"
         >
-          <h1 className="text-white text-2xl md:text-3xl font-manrope font-bold">Bienvenue dans Le Club O</h1>
-          <p className="text-white/80 text-lg md:text-xl font-inter mt-[3px] mb-[3px]">
+          <h1 className="text-white text-2xl md:text-3xl font-manrope font-bold">
+            Bienvenue dans Club O
+          </h1>
+          <p className="text-white/80 text-lg md:text-xl font-inter">
             Votre application de services premium
           </p>
         </motion.div>
       </div>
+
+      {/* Barre de progression */}
+      <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 w-80 max-w-[90vw]">
+        <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden mb-4">
+          <motion.div
+            className="h-full bg-gradient-to-r from-club-o-purple to-club-o-orange rounded-full"
+            initial={{ width: "0%" }}
+            animate={{ width: "100%" }}
+            transition={{ duration: 10, ease: "linear" }}
+            data-testid="progress-bar"
+          />
+        </div>
+        <div className="text-center text-white/60 text-sm font-inter">
+          Chargement en cours...
+        </div>
+      </div>
+
+      {/* Bouton PASSER (apparaît après 10 secondes) */}
+      {loadingComplete && (
+        <motion.button
+          initial="hidden"
+          animate="visible"
+          variants={buttonVariants}
+          className="absolute bottom-8 right-8 bg-club-o-orange hover:bg-club-o-orange/80 text-white px-6 py-3 rounded-full font-manrope font-semibold text-lg transition-colors shadow-lg"
+          data-testid="skip-button"
+        >
+          PASSER
+        </motion.button>
+      )}
     </div>
   );
 };
