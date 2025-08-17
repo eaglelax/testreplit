@@ -105,7 +105,7 @@ const WelcomeScreen = () => {
       <header className="py-6 relative z-10">
         <div className="container mx-auto px-6 text-center">
           <motion.div 
-            className="w-24 h-24 mx-auto relative"
+            className="w-36 h-36 mx-auto relative"
             animate={{
               y: [0, -6, 0]
             }}
