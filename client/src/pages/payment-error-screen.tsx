@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { CreditCard, X, CheckCircle, MessageCircle } from "lucide-react";
+import { CreditCard, X, CheckCircle, MessageCircle, ChevronDown, ChevronUp, AlertTriangle } from "lucide-react";
 import waveLogoUrl from "@assets/LOGO MOBILE MONEY-04_1755419086999.jpg";
 import orangeLogoUrl from "@assets/LOGO MOBILE MONEY-03_1755419163518.jpg";
 import mtnLogoUrl from "@assets/LOGO MOBILE MONEY-05_1755419241002.jpg";
@@ -9,6 +9,7 @@ import visaLogoUrl from "@assets/LOGO MOBILE MONEY-01_1755419300072.jpg";
 const PaymentErrorScreen = () => {
   const [screenSize, setScreenSize] = useState('large');
   const [isRetrying, setIsRetrying] = useState(false);
+  const [showErrorDetails, setShowErrorDetails] = useState(false);
 
   // Scroll vers le haut au chargement de la page
   useEffect(() => {
@@ -59,6 +60,19 @@ const PaymentErrorScreen = () => {
 
   const selectPaymentMethod = (methodId: string) => {
     console.log(`Méthode de paiement sélectionnée: ${methodId}`);
+  };
+
+  const toggleErrorDetails = () => {
+    setShowErrorDetails(!showErrorDetails);
+  };
+
+  // Simulated error details - in real app, this would come from the payment response
+  const errorDetails = {
+    code: "PAYMENT_DECLINED_001",
+    timestamp: new Date().toLocaleString('fr-FR'),
+    reference: "TXN_" + Math.random().toString(36).substr(2, 9).toUpperCase(),
+    reason: "Fonds insuffisants ou carte expirée",
+    provider: "Orange Money Gateway"
   };
 
   return (
@@ -230,6 +244,86 @@ const PaymentErrorScreen = () => {
             <MessageCircle size={16} className="mr-2" />
             Contacter le support
           </motion.button>
+        </motion.div>
+
+        {/* Error Details Toggle */}
+        <motion.div 
+          className="mt-4 sm:mt-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.9, duration: 0.5 }}
+        >
+          <motion.button
+            onClick={toggleErrorDetails}
+            className="w-full flex items-center justify-center text-gray-600 hover:text-gray-800 text-sm font-medium py-2 transition-colors"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            data-testid="error-details-toggle"
+          >
+            <AlertTriangle size={16} className="mr-2" />
+            Détails de l'erreur
+            {showErrorDetails ? (
+              <ChevronUp size={16} className="ml-1" />
+            ) : (
+              <ChevronDown size={16} className="ml-1" />
+            )}
+          </motion.button>
+
+          {/* Error Details Panel */}
+          <motion.div
+            initial={false}
+            animate={{
+              height: showErrorDetails ? "auto" : 0,
+              opacity: showErrorDetails ? 1 : 0
+            }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <motion.div 
+              className="bg-gray-50 rounded-xl p-4 mt-3 border border-gray-200"
+              initial={{ y: -10 }}
+              animate={{ y: 0 }}
+              transition={{ delay: 0.1 }}
+              data-testid="error-details-panel"
+            >
+              <div className="space-y-2 text-xs">
+                <div className="flex justify-between">
+                  <span className="font-medium text-gray-700">Code d'erreur:</span>
+                  <span className="text-gray-600 font-mono">{errorDetails.code}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="font-medium text-gray-700">Référence:</span>
+                  <span className="text-gray-600 font-mono">{errorDetails.reference}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="font-medium text-gray-700">Horodatage:</span>
+                  <span className="text-gray-600">{errorDetails.timestamp}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="font-medium text-gray-700">Raison:</span>
+                  <span className="text-gray-600">{errorDetails.reason}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="font-medium text-gray-700">Fournisseur:</span>
+                  <span className="text-gray-600">{errorDetails.provider}</span>
+                </div>
+              </div>
+              
+              {/* Copy Reference Button */}
+              <motion.button
+                onClick={() => {
+                  navigator.clipboard.writeText(errorDetails.reference);
+                  console.log('Référence copiée:', errorDetails.reference);
+                }}
+                className="w-full mt-3 py-2 bg-white border border-gray-300 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                data-testid="copy-reference-button"
+              >
+                Copier la référence
+              </motion.button>
+            </motion.div>
+          </motion.div>
         </motion.div>
 
         {/* Info */}
