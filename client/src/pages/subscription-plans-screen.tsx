@@ -11,7 +11,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { useLocation } from "wouter";
 import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 16_1755430926169.png";
-import leClubLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 18_1755465191732.png";
+import leClubLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 13_1755470124609.png";
 
 const SubscriptionPlansScreen = () => {
   const [, setLocation] = useLocation();
