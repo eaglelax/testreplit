@@ -192,23 +192,7 @@ const PromisesParticularScreen = () => {
                     )}
                   </div>
                   
-                  {/* Badge pour économies */}
-                  {slide.badge && slide.id !== 'ia' && (
-                    <motion.div 
-                      className={`absolute -top-2 -right-2 ${slide.badgeColor} text-white px-3 py-1 rounded-full font-bold text-sm`}
-                      animate={{
-                        scale: [1, 1.1, 1]
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity
-                      }}
-                    >
-                      {slide.badge}
-                    </motion.div>
-                  )}
 
-                  
                 </div>
                 
                 <h2 className="font-manrope font-bold text-3xl text-white mb-4">
