@@ -76,7 +76,7 @@ const SubscriptionActiveScreen = () => {
     <div 
       className="min-h-screen"
       style={{
-        background: `radial-gradient(circle at center, #492884, #1C1636)`
+        background: `radial-gradient(circle at center, #EC681F, #B8441A)`
       }}
     >
       {/* Conteneur des confettis */}
