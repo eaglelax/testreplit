@@ -12,6 +12,7 @@ import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_17
 import welcomeBackgroundMobileUrl from '@assets/welcome_background_mobile.png';
 import welcomeBackgroundTabletUrl from '@assets/welcome_background_tablet.png';
 import welcomeBackgroundDesktopUrl from '@assets/welcome_background_desktop.png';
+import roiSlideImageUrl from '@assets/10_1755428669863.png';
 
 const PromisesProScreen = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -190,24 +191,34 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
               >
-                {/* Icône principale */}
-                <motion.div 
-                  className="w-32 h-32 mx-auto mb-8 rounded-full bg-gray-50 flex items-center justify-center"
-                  animate={{
-                    boxShadow: [
-                      '0 0 0 0 rgba(236, 104, 31, 0.4)',
-                      '0 0 0 20px rgba(236, 104, 31, 0)',
-                      '0 0 0 0 rgba(236, 104, 31, 0.4)'
-                    ]
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                >
-                  <slide.icon className="w-16 h-16 text-club-o-orange" strokeWidth={1.5} />
-                </motion.div>
+                {/* Image ou Icône principale */}
+                {slide.id === 'roi' ? (
+                  <div className="w-32 h-32 mx-auto mb-8 rounded-full overflow-hidden shadow-lg">
+                    <img 
+                      src={roiSlideImageUrl} 
+                      alt="Femme professionnelle travaillant" 
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <motion.div 
+                    className="w-32 h-32 mx-auto mb-8 rounded-full bg-gray-50 flex items-center justify-center"
+                    animate={{
+                      boxShadow: [
+                        '0 0 0 0 rgba(236, 104, 31, 0.4)',
+                        '0 0 0 20px rgba(236, 104, 31, 0)',
+                        '0 0 0 0 rgba(236, 104, 31, 0.4)'
+                      ]
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <slide.icon className="w-16 h-16 text-club-o-orange" strokeWidth={1.5} />
+                  </motion.div>
+                )}
 
                 {/* Contenu du slide */}
                 <div className="max-w-2xl px-4">
