@@ -145,31 +145,12 @@ const ServiceFamiliesScreen: React.FC = () => {
       >
         <div className="px-4 py-4 max-w-7xl mx-auto">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              {/* Logo Club O avec point orbital */}
-              <div className="relative">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg" style={{ backgroundColor: '#492884' }}>
-                  O
-                </div>
-                <motion.div 
-                  className="absolute top-0 right-0 w-2 h-2 rounded-full"
-                  style={{ backgroundColor: '#EC681F' }}
-                  animate={{ 
-                    rotate: 360,
-                    x: [8, 8 * Math.cos(Math.PI / 4), 8, 8 * Math.cos(3 * Math.PI / 4), 8],
-                    y: [0, -8 * Math.sin(Math.PI / 4), -8, -8 * Math.sin(3 * Math.PI / 4), 0]
-                  }}
-                  transition={{ 
-                    duration: 4, 
-                    repeat: Infinity, 
-                    ease: "linear" 
-                  }}
-                />
-              </div>
-              <div>
-                <h1 className="font-bold text-xl" style={{ color: '#492884' }}>leclub</h1>
-                <p className="text-sm text-gray-500">Découvrez nos services</p>
-              </div>
+            <div className="flex items-center space-x-3">
+              <img 
+                src={clubOLogo}
+                alt="Club O"
+                className="w-24 h-24 object-contain scale-150"
+              />
             </div>
             
             {/* Simulateur preview */}
@@ -395,24 +376,7 @@ const ServiceFamiliesScreen: React.FC = () => {
         </motion.div>
       </main>
 
-      {/* CTA flottant */}
-      <motion.div 
-        className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50"
-        initial={{ opacity: 0, y: 100 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2, duration: 0.8 }}
-        whileHover={{ y: -6 }}
-      >
-        <motion.button 
-          onClick={handleJoinClub}
-          className="text-white px-8 py-4 rounded-2xl font-semibold shadow-lg hover:shadow-2xl transition-all"
-          style={{ backgroundColor: '#492884' }}
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        >
-          Rejoindre le Club
-        </motion.button>
-      </motion.div>
+
 
       {/* FontAwesome CSS */}
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
