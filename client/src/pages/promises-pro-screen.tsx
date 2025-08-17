@@ -169,7 +169,8 @@ const PromisesProScreen = () => {
                         backgroundPosition: 'center center'
                       }}
                     />
-                    <div className="fixed inset-0 w-full h-full bg-gradient-to-br from-purple-600/30 via-orange-500/20 to-blue-600/25" />
+                    <div className="fixed inset-0 w-full h-full bg-black/40" />
+                    <div className="fixed inset-0 w-full h-full bg-gradient-to-br from-purple-600/20 via-orange-500/15 to-blue-600/20" />
                   </>
                 )}
 
