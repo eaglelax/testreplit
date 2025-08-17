@@ -11,17 +11,55 @@ import {
 import { useLocation } from "wouter";
 import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 16_1755430926169.png";
 
+// Composant Confetti animé
+const ConfettiParticle = ({ delay, color, startX }: { delay: number; color: string; startX: number }) => (
+  <motion.div
+    className="absolute w-3 h-3 rounded-sm"
+    style={{
+      backgroundColor: color,
+      left: `${startX}%`,
+      top: '-20px'
+    }}
+    initial={{ 
+      y: -20, 
+      x: 0, 
+      rotate: 0,
+      opacity: 1,
+      scale: 1
+    }}
+    animate={{ 
+      y: window.innerHeight + 100,
+      x: (Math.random() - 0.5) * 300,
+      rotate: 720 + Math.random() * 360,
+      opacity: [1, 1, 0.8, 0],
+      scale: [1, 1.2, 0.8, 0.5]
+    }}
+    transition={{
+      duration: Math.random() * 4 + 3,
+      delay: delay,
+      ease: "easeOut"
+    }}
+  />
+);
+
 const GroupIntegrationSuccessScreen = () => {
   const [, setLocation] = useLocation();
   const [showConfetti, setShowConfetti] = useState(false);
 
-  // Animation de confetti
+  // Animation de confetti avec vagues
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowConfetti(true);
-    }, 800);
+    // Première vague de confetti immédiate
+    setShowConfetti(true);
+    
+    // Vagues supplémentaires de confetti
+    const timers = [
+      setTimeout(() => setShowConfetti(prev => !prev), 2000),
+      setTimeout(() => setShowConfetti(prev => !prev), 2100),
+      setTimeout(() => setShowConfetti(prev => !prev), 4000),
+      setTimeout(() => setShowConfetti(prev => !prev), 4100),
+    ];
 
-    return () => clearTimeout(timer);
+    return () => timers.forEach(timer => clearTimeout(timer));
   }, []);
 
   const handleChooseSubscription = () => {
@@ -32,45 +70,93 @@ const GroupIntegrationSuccessScreen = () => {
     setLocation("/subscriptions/plans");
   };
 
-  // Configuration des particules de confetti
-  const confettiParticles = Array.from({ length: 50 }, (_, i) => i);
-  const confettiColors = ['#492884', '#EC681F', '#10B981', '#F59E0B', '#EF4444'];
+  // Configuration des particules de confetti avec plus d'éléments festifs
+  const confettiParticles = Array.from({ length: 80 }, (_, i) => i);
+  const confettiColors = ['#492884', '#EC681F', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4', '#F97316'];
+  const confettiShapes = ['circle', 'square', 'triangle', 'star'];
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Animation de confetti */}
-      {showConfetti && (
-        <div className="absolute inset-0 pointer-events-none z-30">
-          {confettiParticles.map((particle) => (
-            <motion.div
-              key={particle}
-              className="absolute w-2 h-2 rounded-sm"
-              style={{
-                backgroundColor: confettiColors[Math.floor(Math.random() * confettiColors.length)],
-                left: `${Math.random() * 100}%`,
-                top: '-10px'
-              }}
-              initial={{ 
-                y: -10, 
-                x: 0, 
-                rotate: 0,
-                opacity: 1 
-              }}
-              animate={{ 
-                y: window.innerHeight + 100,
-                x: (Math.random() - 0.5) * 200,
-                rotate: 720,
-                opacity: 0 
-              }}
-              transition={{
-                duration: Math.random() * 3 + 2,
-                delay: Math.random() * 2,
-                ease: "easeOut"
-              }}
+      {/* Animation de confetti festive améliorée */}
+      <div className="absolute inset-0 pointer-events-none z-30">
+        {confettiParticles.map((particle) => {
+          const shape = confettiShapes[Math.floor(Math.random() * confettiShapes.length)];
+          const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+          const size = Math.random() * 8 + 4; // Tailles variées 4-12px
+          
+          return (
+            <ConfettiParticle
+              key={`${particle}-${showConfetti}`}
+              delay={Math.random() * 3}
+              color={color}
+              startX={Math.random() * 100}
             />
-          ))}
-        </div>
-      )}
+          );
+        })}
+        
+        {/* Particules d'étoiles spéciales */}
+        {Array.from({ length: 15 }, (_, i) => (
+          <motion.div
+            key={`star-${i}-${showConfetti}`}
+            className="absolute"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: '-30px'
+            }}
+            initial={{ 
+              y: -30, 
+              scale: 0,
+              rotate: 0,
+              opacity: 1
+            }}
+            animate={{ 
+              y: window.innerHeight + 50,
+              scale: [0, 1.5, 1, 0.5, 0],
+              rotate: 1440,
+              opacity: [0, 1, 1, 0.5, 0]
+            }}
+            transition={{
+              duration: Math.random() * 5 + 4,
+              delay: Math.random() * 2.5,
+              ease: "easeOut"
+            }}
+          >
+            <StarIcon className="w-4 h-4 text-yellow-400" strokeWidth={2} />
+          </motion.div>
+        ))}
+        
+        {/* Particules en forme de cœur pour la célébration */}
+        {Array.from({ length: 10 }, (_, i) => (
+          <motion.div
+            key={`heart-${i}-${showConfetti}`}
+            className="absolute text-red-400"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: '-25px',
+              fontSize: `${Math.random() * 8 + 12}px`
+            }}
+            initial={{ 
+              y: -25, 
+              scale: 0,
+              rotate: 0,
+              opacity: 1
+            }}
+            animate={{ 
+              y: window.innerHeight + 30,
+              scale: [0, 1.2, 1, 0.6, 0],
+              rotate: Math.random() * 720,
+              opacity: [0, 1, 0.8, 0.3, 0]
+            }}
+            transition={{
+              duration: Math.random() * 4 + 3.5,
+              delay: Math.random() * 1.5,
+              ease: "easeOut"
+            }}
+          >
+            ♥
+          </motion.div>
+        ))}
+      </div>
 
       <div className="w-full max-w-md mx-auto relative z-10">
 
