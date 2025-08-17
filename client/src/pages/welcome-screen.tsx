@@ -121,7 +121,7 @@ const WelcomeScreen = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             data-testid="welcome-title"
           >
-            Bienvenue dans le{" "}
+            Bienvenue dans le<br />
             <span className="text-club-o-orange">Club</span>
           </motion.h1>
           
