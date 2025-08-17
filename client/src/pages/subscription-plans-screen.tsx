@@ -90,7 +90,7 @@ const SubscriptionPlansScreen = () => {
     {
       name: "Familles de services",
       essentiel: "5",
-      premium: "7",
+      premium: "10",
       pro: "10"
     },
     {
