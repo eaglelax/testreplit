@@ -85,7 +85,7 @@ const PromisesProScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-200 relative overflow-hidden flex flex-col" data-testid="promises-pro-screen">
+    <div className="min-h-screen bg-gray-300 relative overflow-hidden flex flex-col" data-testid="promises-pro-screen">
       
       {/* Header avec logo */}
       <header className="text-center py-8 relative z-10">
