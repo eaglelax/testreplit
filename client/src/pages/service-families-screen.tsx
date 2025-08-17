@@ -11,6 +11,8 @@ interface ServiceFamily {
   color: string;
   savings: string;
   icon: string;
+  partners: number;
+  detailedDescription: string;
 }
 
 const ServiceFamiliesScreen: React.FC = () => {
@@ -23,79 +25,99 @@ const ServiceFamiliesScreen: React.FC = () => {
       description: 'Réservez dans les meilleurs restaurants d\'Abidjan avec des tarifs préférentiels',
       color: '#E94B0D', // Pantone 7625 C
       savings: '-50%',
-      icon: 'utensils'
+      icon: 'utensils',
+      partners: 1234,
+      detailedDescription: 'Restaurants, maquis, brasseries et services de livraison'
     },
     {
       id: 'supermarche',
       title: 'Supermarché & Marché',
       description: 'Vos courses quotidiennes optimisées avec livraison et prix négociés',
       color: '#00B04F', // Pantone 361 C
-      savings: '-50%',
-      icon: 'shopping-cart'
+      savings: '-35%',
+      icon: 'shopping-cart',
+      partners: 567,
+      detailedDescription: 'Courses, produits frais et livraison à domicile'
     },
     {
       id: 'hebergement',
-      title: 'Hôtels & Hébergement',
+      title: 'Hébergement',
       description: 'Séjours premium dans les meilleurs établissements de la région',
       color: '#00A3E0', // Pantone 2995 C
-      savings: '-30%',
-      icon: 'bed'
+      savings: '-45%',
+      icon: 'bed',
+      partners: 289,
+      detailedDescription: 'Hôtels, résidences et locations courte durée'
     },
     {
       id: 'beaute',
-      title: 'Beauté & Bien-être',
+      title: 'Bien-être',
       description: 'Salons, spas et centres de bien-être avec forfaits privilégiés',
       color: '#8B5CF6', // Pantone 2572 C
-      savings: '-35%',
-      icon: 'spa'
+      savings: '-45%',
+      icon: 'spa',
+      partners: 123,
+      detailedDescription: 'Spa, fitness, soins et détente'
     },
     {
       id: 'bynight',
       title: 'By Night',
       description: 'Bars, cafés et clubs avec réservations VIP et tarifs négociés',
       color: '#003F7F', // Pantone 2746 C
-      savings: '-35%',
-      icon: 'cocktail'
+      savings: '-40%',
+      icon: 'cocktail',
+      partners: 156,
+      detailedDescription: 'Bars, boîtes de nuit et divertissement nocturne'
     },
     {
       id: 'construction',
-      title: 'Construction & Matériaux',
+      title: 'Construction',
       description: 'Matériaux de construction et services BTP avec tarifs professionnels',
       color: '#FF8C00', // Pantone 1375 C
-      savings: '-20%',
-      icon: 'hammer'
+      savings: '-25%',
+      icon: 'hammer',
+      partners: 345,
+      detailedDescription: 'Matériaux, outils et services BTP'
     },
     {
       id: 'automobile',
       title: 'Automobile',
       description: 'Pièces détachées, entretien et services automobiles à prix négociés',
       color: '#6C757D', // Pantone 430 C
-      savings: '-25%',
-      icon: 'car'
+      savings: '-35%',
+      icon: 'car',
+      partners: 234,
+      detailedDescription: 'Entretien, pièces détachées et carburant'
     },
     {
       id: 'electromenager',
       title: 'Électroménager',
       description: 'Appareils électroménagers neufs et reconditionnés avec garantie',
       color: '#5A7C8A', // Pantone 7546 C
-      savings: '-30%',
-      icon: 'plug'
+      savings: '-40%',
+      icon: 'plug',
+      partners: 167,
+      detailedDescription: 'Appareils électriques et réparation'
     },
     {
       id: 'mode',
-      title: 'Mode & Vêtements',
+      title: 'Vêtement',
       description: 'Collections tendance et basiques mode avec personal shopping',
       color: '#E91E63', // Pantone 213 C
-      savings: '-40%',
-      icon: 'tshirt'
+      savings: '-55%',
+      icon: 'tshirt',
+      partners: 678,
+      detailedDescription: 'Mode, accessoires et couture'
     },
     {
       id: 'events',
       title: 'Events & Cinéma',
       description: 'Spectacles, concerts et séances cinéma avec billets préférentiels',
       color: '#FFC107', // Pantone 1235 C
-      savings: '-25%',
-      icon: 'calendar-alt'
+      savings: '-30%',
+      icon: 'calendar-alt',
+      partners: 98,
+      detailedDescription: 'Événements, spectacles et salles de cinéma'
     }
   ];
 
@@ -114,24 +136,66 @@ const ServiceFamiliesScreen: React.FC = () => {
 
   return (
     <div className="bg-white min-h-screen">
-      {/* Header */}
+      {/* Header enrichi */}
       <motion.header 
-        className="sticky top-0 bg-white z-20 border-b border-gray-100"
+        className="sticky top-0 bg-white z-20 border-b border-gray-100 shadow-sm"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <div className="px-4 py-4 max-w-sm mx-auto sm:max-w-md md:max-w-lg">
+        <div className="px-4 py-4 max-w-7xl mx-auto">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <img 
-                src={clubOLogo}
-                alt="Club O"
-                className="w-24 h-24 object-contain scale-150"
-              />
+            <div className="flex items-center space-x-4">
+              {/* Logo Club O avec point orbital */}
+              <div className="relative">
+                <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg" style={{ backgroundColor: '#492884' }}>
+                  O
+                </div>
+                <motion.div 
+                  className="absolute top-0 right-0 w-2 h-2 rounded-full"
+                  style={{ backgroundColor: '#EC681F' }}
+                  animate={{ 
+                    rotate: 360,
+                    x: [8, 8 * Math.cos(Math.PI / 4), 8, 8 * Math.cos(3 * Math.PI / 4), 8],
+                    y: [0, -8 * Math.sin(Math.PI / 4), -8, -8 * Math.sin(3 * Math.PI / 4), 0]
+                  }}
+                  transition={{ 
+                    duration: 4, 
+                    repeat: Infinity, 
+                    ease: "linear" 
+                  }}
+                />
+              </div>
+              <div>
+                <h1 className="font-bold text-xl" style={{ color: '#492884' }}>leclub</h1>
+                <p className="text-sm text-gray-500">Découvrez nos services</p>
+              </div>
             </div>
-            {/* Progress indicator */}
-            <div className="flex space-x-1">
+            
+            {/* Simulateur preview */}
+            <div className="hidden md:flex items-center space-x-4">
+              <div className="bg-gray-50 rounded-xl px-4 py-2">
+                <div className="text-xs text-gray-500 mb-1">Économies potentielles</div>
+                <motion.div 
+                  className="font-bold text-lg"
+                  style={{ color: '#EC681F' }}
+                  animate={{ scale: [1, 1.05, 1] }}
+                  transition={{ duration: 3, repeat: Infinity }}
+                >
+                  125,000 FCFA/mois
+                </motion.div>
+              </div>
+              <button 
+                onClick={handleSimulatorClick}
+                className="text-white px-4 py-2 rounded-lg font-medium text-sm hover:scale-105 transition-transform"
+                style={{ backgroundColor: '#EC681F' }}
+              >
+                Simuler
+              </button>
+            </div>
+            
+            {/* Progress indicator mobile */}
+            <div className="flex md:hidden space-x-1">
               <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#492884' }}></div>
               <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#EC681F' }}></div>
               <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
@@ -142,18 +206,18 @@ const ServiceFamiliesScreen: React.FC = () => {
 
       {/* Main Content */}
       <main className="px-4 py-6 max-w-sm mx-auto sm:max-w-md md:max-w-lg lg:max-w-2xl">
-        {/* Title Section */}
+        {/* Title Section enrichi */}
         <motion.div 
-          className="text-center mb-8"
+          className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
         >
-          <h1 className="font-bold text-2xl text-gray-900 mb-3">
-            Découvrez nos services
+          <h1 className="font-bold text-3xl md:text-4xl mb-4" style={{ color: '#492884' }}>
+            10 Familles de Services
           </h1>
-          <p className="text-gray-600 text-base leading-relaxed">
-            10 familles de services pour répondre à tous vos besoins quotidiens
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            Découvrez l'écosystème complet Club O et les économies extraordinaires qui vous attendent dans chaque famille de services.
           </p>
         </motion.div>
 
@@ -249,11 +313,56 @@ const ServiceFamiliesScreen: React.FC = () => {
                   </div>
                 </div>
                 <h3 className="font-medium text-gray-900 text-sm mb-1 leading-tight">{service.title}</h3>
-                <p className="text-gray-500 text-xs leading-tight">{service.description}</p>
+                <p className="text-gray-500 text-xs leading-tight mb-2">{service.detailedDescription}</p>
+                <div className="text-xs text-gray-400">{service.partners.toLocaleString()} partenaires</div>
               </motion.div>
             ))}
           </div>
         </div>
+
+        {/* Statistiques d'économies */}
+        <motion.div 
+          className="bg-gray-50 rounded-3xl p-8 text-center mb-8"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 0.6 }}
+        >
+          <h3 className="font-bold text-2xl mb-4" style={{ color: '#492884' }}>Économies Cumulées</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+              <motion.div 
+                className="font-bold text-3xl mb-2"
+                style={{ color: '#EC681F' }}
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 3, repeat: Infinity, delay: 0 }}
+              >
+                2.8M FCFA
+              </motion.div>
+              <div className="text-sm text-gray-600">Économies moyennes/an</div>
+            </div>
+            <div>
+              <motion.div 
+                className="font-bold text-3xl mb-2"
+                style={{ color: '#492884' }}
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 3, repeat: Infinity, delay: 1 }}
+              >
+                42%
+              </motion.div>
+              <div className="text-sm text-gray-600">Réduction moyenne</div>
+            </div>
+            <div>
+              <motion.div 
+                className="font-bold text-3xl text-gray-700 mb-2"
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 3, repeat: Infinity, delay: 2 }}
+              >
+                3,891
+              </motion.div>
+              <div className="text-sm text-gray-600">Partenaires actifs</div>
+            </div>
+          </div>
+        </motion.div>
 
         {/* Bottom CTA */}
         <motion.div
@@ -285,6 +394,25 @@ const ServiceFamiliesScreen: React.FC = () => {
           </p>
         </motion.div>
       </main>
+
+      {/* CTA flottant */}
+      <motion.div 
+        className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50"
+        initial={{ opacity: 0, y: 100 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 2, duration: 0.8 }}
+        whileHover={{ y: -6 }}
+      >
+        <motion.button 
+          onClick={handleJoinClub}
+          className="text-white px-8 py-4 rounded-2xl font-semibold shadow-lg hover:shadow-2xl transition-all"
+          style={{ backgroundColor: '#492884' }}
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        >
+          Rejoindre le Club
+        </motion.button>
+      </motion.div>
 
       {/* FontAwesome CSS */}
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
