@@ -191,15 +191,21 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
                 style={{
-                  backgroundImage: slide.id === 'roi' ? `url(${businessWomanUrl})` : 'none',
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat'
+                  backgroundImage: 'none'
                 }}
               >
-                {/* Overlay pour améliorer la lisibilité du texte sur l'image */}
+                {/* Image d'arrière-plan spécifique pour le slide ROI */}
                 {slide.id === 'roi' && (
-                  <div className="absolute inset-0 bg-gray-300/80 backdrop-blur-sm z-0"></div>
+                  <>
+                    <div 
+                      className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat"
+                      style={{
+                        backgroundImage: `url(${businessWomanUrl})`,
+                        filter: 'blur(1px)'
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-purple-800/20 z-0"></div>
+                  </>
                 )}
                 {/* Icône principale */}
                 <motion.div 
