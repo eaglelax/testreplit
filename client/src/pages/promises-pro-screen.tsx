@@ -91,14 +91,30 @@ const PromisesProScreen = () => {
       <header className="text-center py-8 relative z-10">
         <motion.div 
           className="relative inline-block mb-6"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ 
+            duration: 1.2, 
+            ease: "easeOut",
+            type: "spring",
+            stiffness: 100,
+            damping: 10
+          }}
         >
-          <img 
+          <motion.img 
             src={clubOLogoUrl} 
-            alt="Logo Club O" 
-            className="h-16 object-contain mx-auto"
+            alt="Logo Club O 2025 Business" 
+            className="h-24 object-contain mx-auto transform" 
+            style={{ scale: 1.5 }}
+            animate={{
+              scale: [1.5, 1.6, 1.5]
+            }}
+            transition={{
+              duration: 3,
+              ease: "easeInOut",
+              repeat: Infinity,
+              repeatType: "reverse"
+            }}
           />
         </motion.div>
         
