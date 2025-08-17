@@ -208,14 +208,7 @@ const PromisesParticularScreen = () => {
                     </motion.div>
                   )}
 
-                  {/* Shield pour famille */}
-                  {slide.id === 'famille' && (
-                    <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2">
-                      <div className="w-8 h-8 bg-club-o-purple rounded-md flex items-center justify-center">
-                        <ShieldCheckIcon className="w-5 h-5 text-white" />
-                      </div>
-                    </div>
-                  )}
+                  
                 </div>
                 
                 <h2 className="font-manrope font-bold text-3xl text-white mb-4">
