@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
@@ -17,6 +17,12 @@ interface ServiceFamily {
 
 const ServiceFamiliesScreen: React.FC = () => {
   const [, setLocation] = useLocation();
+  const [dynamicSavings, setDynamicSavings] = useState({
+    monthly: 125000,
+    yearly: 2800000,
+    percentage: 42,
+    totalPartners: 3891
+  });
 
   const serviceFamilies: ServiceFamily[] = [
     {
@@ -134,6 +140,50 @@ const ServiceFamiliesScreen: React.FC = () => {
     // Navigation future vers les pages spécifiques des services
   };
 
+  // Simulation de mise à jour des économies basée sur les prix du marché
+  const updateMarketBasedSavings = () => {
+    // Simulation de fluctuations basées sur les prix du marché
+    const marketVariation = (Math.random() - 0.5) * 0.2; // ±10% de variation
+    const baseMonthly = 125000;
+    const newMonthly = Math.round(baseMonthly * (1 + marketVariation));
+    
+    setDynamicSavings(prev => ({
+      monthly: newMonthly,
+      yearly: newMonthly * 12,
+      percentage: Math.round(42 + (marketVariation * 10)), // Variation du pourcentage
+      totalPartners: prev.totalPartners + Math.floor(Math.random() * 5) // Nouveaux partenaires
+    }));
+  };
+
+  // Calcul des économies basé sur les services sélectionnés
+  const calculateSavingsFromServices = () => {
+    const totalSavings = serviceFamilies.reduce((total, service) => {
+      const savingPercent = parseInt(service.savings.replace('-', '').replace('%', ''));
+      const averageSpending = service.partners * 50; // Estimation de dépense moyenne par partenaire
+      return total + (averageSpending * savingPercent / 100);
+    }, 0);
+    
+    return Math.round(totalSavings);
+  };
+
+  // Mise à jour automatique des économies
+  useEffect(() => {
+    // Mise à jour initiale basée sur les services
+    const calculatedSavings = calculateSavingsFromServices();
+    setDynamicSavings(prev => ({
+      ...prev,
+      monthly: calculatedSavings,
+      yearly: calculatedSavings * 12
+    }));
+
+    // Mise à jour périodique pour simuler les fluctuations du marché
+    const interval = setInterval(() => {
+      updateMarketBasedSavings();
+    }, 5000); // Mise à jour toutes les 5 secondes
+
+    return () => clearInterval(interval);
+  }, [serviceFamilies]);
+
   return (
     <div className="bg-white min-h-screen">
       {/* Header enrichi */}
@@ -162,8 +212,9 @@ const ServiceFamiliesScreen: React.FC = () => {
                   style={{ color: '#EC681F' }}
                   animate={{ scale: [1, 1.05, 1] }}
                   transition={{ duration: 3, repeat: Infinity }}
+                  key={dynamicSavings.monthly} // Force re-render on change
                 >
-                  125,000 FCFA/mois
+                  {dynamicSavings.monthly.toLocaleString()} FCFA/mois
                 </motion.div>
               </div>
               <button 
@@ -227,11 +278,12 @@ const ServiceFamiliesScreen: React.FC = () => {
               transition={{ delay: 0.8, duration: 0.6 }}
             >
               <motion.span 
-                className="text-3xl font-bold text-[#ec681f]"
+                className="text-3xl font-bold"
                 style={{ color: '#EC681F' }}
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-              >125,000 FCFA/mois</motion.span>
+                key={dynamicSavings.monthly} // Force re-render on change
+              >{dynamicSavings.monthly.toLocaleString()} FCFA/mois</motion.span>
               <p className="text-gray-600 text-sm">d'économies moyennes</p>
             </motion.div>
             <button 
@@ -309,8 +361,9 @@ const ServiceFamiliesScreen: React.FC = () => {
                 style={{ color: '#EC681F' }}
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 3, repeat: Infinity, delay: 0 }}
+                key={dynamicSavings.yearly}
               >
-                2.8M FCFA
+                {(dynamicSavings.yearly / 1000000).toFixed(1)}M FCFA
               </motion.div>
               <div className="text-sm text-gray-600">Économies moyennes/an</div>
             </div>
@@ -320,8 +373,9 @@ const ServiceFamiliesScreen: React.FC = () => {
                 style={{ color: '#492884' }}
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 3, repeat: Infinity, delay: 1 }}
+                key={dynamicSavings.percentage}
               >
-                42%
+                {dynamicSavings.percentage}%
               </motion.div>
               <div className="text-sm text-gray-600">Réduction moyenne</div>
             </div>
@@ -330,8 +384,9 @@ const ServiceFamiliesScreen: React.FC = () => {
                 className="font-bold text-3xl text-gray-700 mb-2"
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 3, repeat: Infinity, delay: 2 }}
+                key={dynamicSavings.totalPartners}
               >
-                3,891
+                {dynamicSavings.totalPartners.toLocaleString()}
               </motion.div>
               <div className="text-sm text-gray-600">Partenaires actifs</div>
             </div>
