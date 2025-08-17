@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -45,6 +45,26 @@ const ProfileFormParticularScreen: React.FC = () => {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  // Écouter les changements d'URL pour mettre à jour l'étape
+  useEffect(() => {
+    const handleUrlChange = () => {
+      const newStep = getStepFromURL();
+      if (newStep !== currentStep && newStep >= 1 && newStep <= 4) {
+        setCurrentStep(newStep);
+      }
+    };
+
+    // Écouter les changements d'URL
+    window.addEventListener('popstate', handleUrlChange);
+    
+    // Vérifier l'URL au montage du composant
+    handleUrlChange();
+
+    return () => {
+      window.removeEventListener('popstate', handleUrlChange);
+    };
+  }, [currentStep]);
 
   const validateStep = (step: number): boolean => {
     const newErrors: Record<string, string> = {};

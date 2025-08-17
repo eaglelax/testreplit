@@ -465,7 +465,7 @@ const SuperAdminMenu = () => {
                                       {page.slides.map((slide) => (
                                         <div
                                           key={slide.step}
-                                          onClick={() => navigateTo(slide.path || page.path)}
+                                          onClick={() => navigateTo(`${page.path}?step=${slide.step}`)}
                                           className="px-1 py-0.5 bg-gray-600 hover:bg-purple-600 rounded text-white text-xs transition-colors cursor-pointer"
                                         >
                                           {slide.step}
