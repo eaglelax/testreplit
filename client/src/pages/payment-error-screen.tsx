@@ -30,7 +30,7 @@ const PaymentErrorScreen = () => {
 
   const paymentMethods = [
     { id: 'wave', name: 'Wave', color: 'bg-blue-500', letter: 'W', logo: 'wave' },
-    { id: 'orange', name: 'Orange', color: 'bg-orange-500', letter: 'O', logo: null },
+    { id: 'orange', name: 'Orange', color: 'bg-white', letter: 'O', logo: 'orange' },
     { id: 'mtn', name: 'MTN', color: 'bg-yellow-500', letter: 'M', logo: null },
     { id: 'visa', name: 'Visa', color: 'bg-blue-700', letter: 'V', logo: null }
   ];
@@ -75,6 +75,15 @@ const PaymentErrorScreen = () => {
       <ellipse cx="56" cy="88" rx="4" ry="2" fill="#FF8C00"/>
       {/* Aile */}
       <ellipse cx="40" cy="65" rx="6" ry="12" fill="black"/>
+    </svg>
+  );
+
+  const OrangeLogo = () => (
+    <svg width="22" height="22" viewBox="0 0 100 60" className="text-orange-500">
+      {/* Flèche noire */}
+      <path d="M15 45 L45 15 L35 15 L35 5 L55 5 L55 25 L45 25 L15 55 Z" fill="black"/>
+      {/* Flèche orange */}
+      <path d="M45 15 L75 15 L75 5 L85 20 L75 35 L75 25 L45 25 Z" fill="#FF6600"/>
     </svg>
   );
 
@@ -182,9 +191,11 @@ const PaymentErrorScreen = () => {
                 data-testid={`payment-method-${method.id}`}
               >
                 <div className="text-center">
-                  <div className={`w-8 h-8 ${method.color} rounded mx-auto mb-2 flex items-center justify-center`}>
+                  <div className={`w-8 h-8 ${method.color} rounded mx-auto mb-2 flex items-center justify-center ${method.id === 'orange' ? 'border border-gray-200' : ''}`}>
                     {method.logo === 'wave' ? (
                       <WaveLogo />
+                    ) : method.logo === 'orange' ? (
+                      <OrangeLogo />
                     ) : (
                       <span className="text-white text-xs font-bold">{method.letter}</span>
                     )}
