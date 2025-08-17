@@ -10,9 +10,7 @@ import {
 } from "@heroicons/react/24/outline";
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
 
-import welcomeBackgroundMobileUrl from '@assets/welcome_background_mobile.png';
-import welcomeBackgroundTabletUrl from '@assets/welcome_background_tablet.png';
-import welcomeBackgroundDesktopUrl from '@assets/welcome_background_desktop.png';
+
 
 const PromisesProScreen = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -90,37 +88,7 @@ const PromisesProScreen = () => {
 
   return (
     <div className="min-h-screen bg-gray-300 relative overflow-hidden flex flex-col" data-testid="promises-pro-screen">
-      {/* Images d'arrière-plan adaptées aux proportions de la page pro */}
-      <div 
-        className="absolute inset-0 opacity-15 bg-cover bg-center bg-no-repeat sm:hidden"
-        style={{
-          backgroundImage: `url(${welcomeBackgroundMobileUrl})`,
-          filter: 'blur(2px)',
-          backgroundSize: 'cover',
-          height: '100%',
-          width: '100%'
-        }}
-      />
-      <div 
-        className="absolute inset-0 opacity-15 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden"
-        style={{
-          backgroundImage: `url(${welcomeBackgroundTabletUrl})`,
-          filter: 'blur(2px)',
-          backgroundSize: 'cover',
-          height: '100%',
-          width: '100%'
-        }}
-      />
-      <div 
-        className="absolute inset-0 opacity-15 bg-cover bg-center bg-no-repeat hidden md:block"
-        style={{
-          backgroundImage: `url(${welcomeBackgroundDesktopUrl})`,
-          filter: 'blur(2px)',
-          backgroundSize: 'cover',
-          height: '100%',
-          width: '100%'
-        }}
-      />
+
       
       {/* Header avec logo */}
       <header className="text-center py-8 relative z-10">
