@@ -146,7 +146,7 @@ const PromisesProScreen = () => {
             {slides.map((slide, index) => (
               <motion.div
                 key={slide.id}
-                className={`absolute inset-0 flex flex-col items-center text-center justify-center space-y-8 ${
+                className={`absolute inset-0 flex flex-col items-center text-center ${
                   index === currentSlide ? 'block' : 'hidden'
                 }`}
                 initial={{ opacity: 0, x: 50 }}
@@ -156,10 +156,10 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
               >
-                {/* Icône principale */}
-                <div className="relative">
+                {/* Icône principale - Position fixe */}
+                <div className="absolute top-0 left-1/2 transform -translate-x-1/2">
                   <motion.div 
-                    className="w-32 h-32 mx-auto rounded-full bg-gray-50 flex items-center justify-center mb-6"
+                    className="w-32 h-32 mx-auto rounded-full bg-gray-50 flex items-center justify-center"
                     animate={{
                       boxShadow: [
                         '0 0 0 0 rgba(236, 104, 31, 0.4)',
@@ -177,104 +177,109 @@ const PromisesProScreen = () => {
                   </motion.div>
                 </div>
 
-                {/* Contenu du slide */}
-                <div className="space-y-6">
-                  <h2 className="font-manrope font-bold text-3xl md:text-4xl text-club-o-purple">
-                    {slide.title}
-                  </h2>
-                  <p className="font-inter text-lg text-gray-700 max-w-lg mx-auto">
-                    {slide.id === 'roi' && (
-                      <>
-                        Réduisez vos coûts opérationnels de{' '}
-                        <span className="text-club-o-orange font-bold">jusqu'à 40%</span>{' '}
-                        dès le premier mois d'utilisation
-                      </>
-                    )}
-                    {slide.id === 'equipe' && (
-                      <>
-                        Gérez les accès, budgets et permissions de votre équipe avec{' '}
-                        <span className="text-club-o-orange font-bold">simplicité et contrôle</span>
-                      </>
-                    )}
-                    {slide.id === 'ia' && (
-                      <>
-                        L'intelligence artificielle analyse vos habitudes d'achat et{' '}
-                        <span className="text-club-o-orange font-bold">optimise automatiquement</span>{' '}
-                        vos dépenses
-                      </>
-                    )}
-                  </p>
+                {/* Contenu du slide - Position fixe */}
+                <div className="absolute top-36 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4">
+                  <div className="space-y-6">
+                    <h2 className="font-manrope font-bold text-3xl md:text-4xl text-club-o-purple">
+                      {slide.title}
+                    </h2>
+                    <p className="font-inter text-lg text-gray-700 max-w-lg mx-auto">
+                      {slide.id === 'roi' && (
+                        <>
+                          Réduisez vos coûts opérationnels de{' '}
+                          <span className="text-club-o-orange font-bold">jusqu'à 40%</span>{' '}
+                          dès le premier mois d'utilisation
+                        </>
+                      )}
+                      {slide.id === 'equipe' && (
+                        <>
+                          Gérez les accès, budgets et permissions de votre équipe avec{' '}
+                          <span className="text-club-o-orange font-bold">simplicité et contrôle</span>
+                        </>
+                      )}
+                      {slide.id === 'ia' && (
+                        <>
+                          L'intelligence artificielle analyse vos habitudes d'achat et{' '}
+                          <span className="text-club-o-orange font-bold">optimise automatiquement</span>{' '}
+                          vos dépenses
+                        </>
+                      )}
+                    </p>
 
-                  {/* Métriques pour ROI */}
-                  {slide.id === 'roi' && slide.metrics && (
-                    <div className="grid grid-cols-3 gap-4 mt-8">
-                      {slide.metrics.map((metric, i) => (
-                        <motion.div
-                          key={i}
-                          className="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-club-o-purple hover:shadow-lg transition-all duration-300"
-                          whileHover={{ scale: 1.02 }}
-                        >
-                          <div className="text-2xl md:text-3xl font-bold text-club-o-orange">
-                            {metric.value}
-                          </div>
-                          <div className="text-sm text-gray-600 mt-1">
-                            {metric.label}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-                  )}
+                    {/* Zone de contenu spécifique - hauteur fixe */}
+                    <div className="h-48 mt-8 flex items-start justify-center">
+                      {/* Métriques pour ROI */}
+                      {slide.id === 'roi' && slide.metrics && (
+                        <div className="grid grid-cols-3 gap-4 w-full">
+                          {slide.metrics.map((metric, i) => (
+                            <motion.div
+                              key={i}
+                              className="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-club-o-purple hover:shadow-lg transition-all duration-300"
+                              whileHover={{ scale: 1.02 }}
+                            >
+                              <div className="text-2xl md:text-3xl font-bold text-club-o-orange">
+                                {metric.value}
+                              </div>
+                              <div className="text-sm text-gray-600 mt-1">
+                                {metric.label}
+                              </div>
+                            </motion.div>
+                          ))}
+                        </div>
+                      )}
 
-                  {/* Features pour Équipe */}
-                  {slide.id === 'equipe' && slide.features && (
-                    <div className="space-y-4 mt-8">
-                      {slide.features.map((feature, i) => (
-                        <motion.div
-                          key={i}
-                          className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:border-club-o-purple hover:shadow-lg transition-all duration-300"
-                          whileHover={{ scale: 1.02 }}
-                        >
-                          <div className="flex items-center space-x-4">
-                            <feature.icon className="w-8 h-8 text-club-o-purple" strokeWidth={1.5} />
-                            <div>
-                              <h3 className="font-semibold text-club-o-purple">
-                                {feature.title}
-                              </h3>
-                              <p className="text-sm text-gray-600">
-                                {feature.description}
-                              </p>
+                      {/* Features pour Équipe */}
+                      {slide.id === 'equipe' && slide.features && (
+                        <div className="space-y-4 w-full">
+                          {slide.features.map((feature, i) => (
+                            <motion.div
+                              key={i}
+                              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:border-club-o-purple hover:shadow-lg transition-all duration-300"
+                              whileHover={{ scale: 1.02 }}
+                            >
+                              <div className="flex items-center space-x-4">
+                                <feature.icon className="w-8 h-8 text-club-o-purple" strokeWidth={1.5} />
+                                <div>
+                                  <h3 className="font-semibold text-club-o-purple">
+                                    {feature.title}
+                                  </h3>
+                                  <p className="text-sm text-gray-600">
+                                    {feature.description}
+                                  </p>
+                                </div>
+                              </div>
+                            </motion.div>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Stats pour IA */}
+                      {slide.id === 'ia' && slide.stats && (
+                        <div className="w-full">
+                          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6">
+                            <div className="grid grid-cols-2 gap-6">
+                              {slide.stats.map((stat, i) => (
+                                <div key={i} className="text-center">
+                                  <div className="text-3xl font-bold text-club-o-orange">
+                                    {stat.value}
+                                  </div>
+                                  <div className="text-sm text-gray-600 mt-1">
+                                    {stat.label}
+                                  </div>
+                                </div>
+                              ))}
                             </div>
                           </div>
-                        </motion.div>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Stats pour IA */}
-                  {slide.id === 'ia' && slide.stats && (
-                    <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 mt-8">
-                      <div className="grid grid-cols-2 gap-6">
-                        {slide.stats.map((stat, i) => (
-                          <div key={i} className="text-center">
-                            <div className="text-3xl font-bold text-club-o-orange">
-                              {stat.value}
-                            </div>
-                            <div className="text-sm text-gray-600 mt-1">
-                              {stat.label}
-                            </div>
+                          
+                          {/* Message IA adaptive */}
+                          <div className="flex items-center justify-center space-x-4 text-sm text-gray-600 mt-6">
+                            <SparklesIcon className="w-5 h-5 text-club-o-orange" strokeWidth={1.5} />
+                            <span>IA adaptive qui apprend de vos préférences</span>
                           </div>
-                        ))}
-                      </div>
+                        </div>
+                      )}
                     </div>
-                  )}
-
-                  {/* Message IA adaptive */}
-                  {slide.id === 'ia' && (
-                    <div className="flex items-center justify-center space-x-4 text-sm text-gray-600 mt-6">
-                      <SparklesIcon className="w-5 h-5 text-club-o-orange" strokeWidth={1.5} />
-                      <span>IA adaptive qui apprend de vos préférences</span>
-                    </div>
-                  )}
+                  </div>
                 </div>
               </motion.div>
             ))}
