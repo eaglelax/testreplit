@@ -71,8 +71,6 @@ const AuthSuccessScreen = () => {
       tabIndex={0}
       data-testid="auth-success-screen"
     >
-
-
       {/* Container principal */}
       <div className="text-center relative z-10">
         
@@ -159,9 +157,6 @@ const AuthSuccessScreen = () => {
           </>
         )}
       </div>
-
-
-
       {/* Skip hint */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -169,12 +164,11 @@ const AuthSuccessScreen = () => {
         transition={{ delay: 1.5, duration: 0.8 }}
         className="absolute bottom-12 left-1/2 transform -translate-x-1/2"
       >
-        <p className="text-white opacity-60 text-sm flex items-center justify-center">
+        <p className="text-white opacity-60 text-sm flex items-center justify-center pl-[0px] pr-[0px] ml-[-90px] mr-[-90px]">
           <HandRaisedIcon className="w-4 h-4 mr-2" />
           Touchez pour continuer
         </p>
       </motion.div>
-
       {/* Keyframe styles in CSS */}
       <style jsx>{`
         @keyframes checkmarkPulse {
