@@ -76,9 +76,7 @@ const SignUpScreen = () => {
               className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48"
             />
           </div>
-          <h1 className="font-manrope font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-2">
-            Rejoignez Club O
-          </h1>
+          <h1 className="font-manrope font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-2">Rejoignez-nous</h1>
           <p className="text-gray-200 text-sm sm:text-base max-w-sm mx-auto">
             Créez votre compte et découvrez des économies exceptionnelles
           </p>
