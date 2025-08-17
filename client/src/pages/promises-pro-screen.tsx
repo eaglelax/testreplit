@@ -9,7 +9,7 @@ import {
   SparklesIcon
 } from "@heroicons/react/24/outline";
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
-import businessWomanUrl from '@assets/10_1755428827005.png';
+import businessWomanUrl from '@assets/10_1755429513919.png';
 import welcomeBackgroundMobileUrl from '@assets/welcome_background_mobile.png';
 import welcomeBackgroundTabletUrl from '@assets/welcome_background_tablet.png';
 import welcomeBackgroundDesktopUrl from '@assets/welcome_background_desktop.png';
@@ -191,9 +191,16 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
                 style={{
-                  backgroundImage: 'none'
+                  backgroundImage: slide.id === 'roi' ? `url(${businessWomanUrl})` : 'none',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat'
                 }}
               >
+                {/* Overlay pour améliorer la lisibilité du texte sur l'image */}
+                {slide.id === 'roi' && (
+                  <div className="absolute inset-0 bg-gray-300/80 backdrop-blur-sm z-0"></div>
+                )}
                 
                 {/* Icône principale */}
                 <motion.div 
@@ -215,7 +222,7 @@ const PromisesProScreen = () => {
                 </motion.div>
 
                 {/* Contenu du slide */}
-                <div className="max-w-2xl px-4">
+                <div className="max-w-2xl px-4 relative z-10">
                   <h2 className="font-manrope font-bold text-3xl md:text-4xl text-club-o-purple mb-6">
                     {slide.title}
                   </h2>
