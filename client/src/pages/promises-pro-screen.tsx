@@ -47,8 +47,8 @@ const PromisesProScreen = () => {
     },
     {
       id: 'equipe',
-      title: 'Gestion d\'Équipe',
-      description: 'Gérez les accès, budgets et permissions de votre équipe avec simplicité et contrôle',
+      title: 'Gestion Équipe',
+      description: 'Contrôlez les dépenses par département avec habilitations intelligentes',
       icon: UsersIcon,
       gradient: 'from-blue-600 to-blue-800',
       features: [
@@ -62,6 +62,11 @@ const PromisesProScreen = () => {
           title: 'Budgets Intelligents',
           description: 'Allocation et suivi automatisés'
         }
+      ],
+      metrics: [
+        { value: '10', label: 'Sous-comptes' },
+        { value: 'Budgets', label: 'Départements' },
+        { value: 'Contrôle', label: 'Total' }
       ]
     },
     {
@@ -225,28 +230,54 @@ const PromisesProScreen = () => {
                     </div>
                   )}
 
-                  {/* Features pour Équipe */}
-                  {slide.id === 'equipe' && slide.features && (
-                    <div className="space-y-4">
-                      {slide.features.map((feature, i) => (
-                        <motion.div
-                          key={i}
-                          className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:border-club-o-orange hover:shadow-lg transition-all duration-300"
-                          whileHover={{ scale: 1.02 }}
-                        >
-                          <div className="flex items-center space-x-4">
-                            <feature.icon className="w-8 h-8 text-club-o-orange" strokeWidth={1.5} />
-                            <div>
-                              <h3 className="font-semibold text-club-o-orange">
-                                {feature.title}
-                              </h3>
-                              <p className="text-sm text-gray-700">
-                                {feature.description}
-                              </p>
-                            </div>
-                          </div>
-                        </motion.div>
-                      ))}
+                  {/* Content pour Équipe */}
+                  {slide.id === 'equipe' && (
+                    <div className="space-y-6">
+                      
+                      {/* Métriques pour Équipe */}
+                      {slide.metrics && (
+                        <div className="grid grid-cols-3 gap-4">
+                          {slide.metrics.map((metric, i) => (
+                            <motion.div
+                              key={i}
+                              className="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-club-o-orange hover:shadow-lg transition-all duration-300"
+                              whileHover={{ scale: 1.02 }}
+                            >
+                              <div className="text-2xl md:text-3xl font-bold text-club-o-orange">
+                                {metric.value}
+                              </div>
+                              <div className="text-sm text-gray-700 mt-1">
+                                {metric.label}
+                              </div>
+                            </motion.div>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Features pour Équipe */}
+                      {slide.features && (
+                        <div className="space-y-4">
+                          {slide.features.map((feature, i) => (
+                            <motion.div
+                              key={i}
+                              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:border-club-o-orange hover:shadow-lg transition-all duration-300"
+                              whileHover={{ scale: 1.02 }}
+                            >
+                              <div className="flex items-center space-x-4">
+                                <feature.icon className="w-8 h-8 text-club-o-orange" strokeWidth={1.5} />
+                                <div>
+                                  <h3 className="font-semibold text-club-o-orange">
+                                    {feature.title}
+                                  </h3>
+                                  <p className="text-sm text-gray-700">
+                                    {feature.description}
+                                  </p>
+                                </div>
+                              </div>
+                            </motion.div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
 
