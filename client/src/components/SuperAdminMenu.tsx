@@ -428,55 +428,53 @@ const SuperAdminMenu = () => {
                           {pages
                             .filter(page => page.phase === phase && page.lot === lot)
                             .map((page) => (
-                              <motion.button
-                                key={page.path}
-                                onClick={() => navigateTo(page.path)}
-                                className={`w-full text-left p-1 rounded transition-colors group ${
-                                  isActivePage(page.path) 
-                                    ? 'bg-club-o-orange border-l-2 border-club-o-orange shadow-lg' 
-                                    : 'bg-gray-800 hover:bg-gray-700'
-                                }`}
-                                whileHover={{ x: 2 }}
-                                data-testid={`admin-nav-${page.path.replace(/\//g, '-')}`}
-                              >
-                                <div className="flex items-center gap-1">
-                                  <span className={`text-xs ${
-                                    isActivePage(page.path) ? 'text-white' : getStatusColor(page.status)
+                              <div key={page.path} className="space-y-1">
+                                <motion.button
+                                  onClick={() => navigateTo(page.path)}
+                                  className={`w-full text-left p-1 rounded transition-colors group ${
+                                    isActivePage(page.path) 
+                                      ? 'bg-club-o-orange border-l-2 border-club-o-orange shadow-lg' 
+                                      : 'bg-gray-800 hover:bg-gray-700'
+                                  }`}
+                                  whileHover={{ x: 2 }}
+                                  data-testid={`admin-nav-${page.path.replace(/\//g, '-')}`}
+                                >
+                                  <div className="flex items-center gap-1">
+                                    <span className={`text-xs ${
+                                      isActivePage(page.path) ? 'text-white' : getStatusColor(page.status)
+                                    }`}>
+                                      {getStatusBadge(page.status)}
+                                    </span>
+                                    <span className={`font-medium text-xs truncate ${
+                                      isActivePage(page.path) ? 'text-white font-bold' : 'group-hover:text-white'
+                                    }`}>
+                                      {page.name.replace('Screen', '')}
+                                    </span>
+                                  </div>
+                                  <p className={`text-xs truncate ${
+                                    isActivePage(page.path) ? 'text-orange-100' : 'text-gray-400 group-hover:text-gray-300'
                                   }`}>
-                                    {getStatusBadge(page.status)}
-                                  </span>
-                                  <span className={`font-medium text-xs truncate ${
-                                    isActivePage(page.path) ? 'text-white font-bold' : 'group-hover:text-white'
-                                  }`}>
-                                    {page.name.replace('Screen', '')}
-                                  </span>
-                                </div>
-                                <p className={`text-xs truncate ${
-                                  isActivePage(page.path) ? 'text-orange-100' : 'text-gray-400 group-hover:text-gray-300'
-                                }`}>
-                                  {page.description.substring(0, 20)}...
-                                </p>
+                                    {page.description.substring(0, 20)}...
+                                  </p>
+                                </motion.button>
                                 
                                 {/* Étapes pour ProfileFormParticularScreen */}
                                 {page.slides && page.slides.length > 1 && (
-                                  <div className="mt-1 text-xs">
+                                  <div className="pl-2 text-xs">
                                     <div className="flex flex-wrap gap-1">
                                       {page.slides.map((slide) => (
-                                        <button
+                                        <div
                                           key={slide.step}
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            navigateTo(slide.path || page.path);
-                                          }}
-                                          className="px-1 py-0.5 bg-gray-600 hover:bg-purple-600 rounded text-white text-xs transition-colors"
+                                          onClick={() => navigateTo(slide.path || page.path)}
+                                          className="px-1 py-0.5 bg-gray-600 hover:bg-purple-600 rounded text-white text-xs transition-colors cursor-pointer"
                                         >
                                           {slide.step}
-                                        </button>
+                                        </div>
                                       ))}
                                     </div>
                                   </div>
                                 )}
-                              </motion.button>
+                              </div>
 
                             ))}
                         </div>

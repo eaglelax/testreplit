@@ -176,12 +176,7 @@ const ProfileFormParticularScreen: React.FC = () => {
       </div>
       {/* Formulaire principal */}
       <div className="max-w-md mx-auto px-4 py-8">
-        <motion.div 
-          className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 mt-[119px] mb-[119px]"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-        >
+        <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 min-h-[520px] flex flex-col">
           <AnimatePresence mode="wait">
             {/* Section 1: Identité */}
             {currentStep === 1 && (
@@ -436,7 +431,7 @@ const ProfileFormParticularScreen: React.FC = () => {
           </AnimatePresence>
 
           {/* Navigation buttons */}
-          <div className={`flex ${currentStep === 1 ? 'justify-center' : 'justify-between'} mt-8`}>
+          <div className={`flex ${currentStep === 1 ? 'justify-center' : 'justify-between'} mt-auto pt-8`}>
             {currentStep > 1 && (
               <motion.button 
                 onClick={prevStep}
@@ -459,7 +454,7 @@ const ProfileFormParticularScreen: React.FC = () => {
               {currentStep === 4 ? 'Finaliser' : 'Continuer'}
             </motion.button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
