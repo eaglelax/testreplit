@@ -69,17 +69,13 @@ const SignUpScreen = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-8"
         >
-          <motion.div
-            className="inline-flex items-center justify-center mb-4"
-            animate={{ scale: [1, 1.05, 1] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          >
+          <div className="inline-flex items-center justify-center mb-4">
             <img 
               src={clubOLogo} 
               alt="Club O Logo" 
-              className="w-20 h-20 sm:w-24 sm:h-24"
+              className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48"
             />
-          </motion.div>
+          </div>
           <h1 className="font-manrope font-bold text-2xl sm:text-3xl md:text-4xl text-gray-900 mb-2">
             Rejoignez Club O
           </h1>
