@@ -117,6 +117,16 @@ const ServiceFamiliesScreen = () => {
       savings: '-35%',
       partners: '30+ centres',
       category: 'sensoriel'
+    },
+    {
+      id: 'sport',
+      title: 'Sport & Fitness',
+      description: 'Salles de sport, coaching personnel et équipements fitness',
+      icon: 'fas fa-dumbbell',
+      color: '#2A4059',
+      savings: '-30%',
+      partners: '25+ salles',
+      category: 'utilitaire'
     }
   ];
 
