@@ -205,17 +205,17 @@ const ProfileFormProScreen: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen" style={{ background: 'radial-gradient(circle at center, #EC681F, #B8460F)' }}>
       {/* Header avec Badge PRO */}
-      <div className="sticky top-0 z-50 bg-white shadow-sm">
+      <div className="bg-white/10 backdrop-blur-sm border-b border-white/20">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <button 
               onClick={() => setLocation('/profile/type')}
-              className="p-2 hover:bg-gray-50 rounded-lg transition-colors"
+              className="p-2 hover:bg-white/10 rounded-lg transition-colors"
               data-testid="button-back"
             >
-              <ArrowLeftIcon className="w-6 h-6 text-gray-600" />
+              <ArrowLeftIcon className="w-6 h-6 text-white" />
             </button>
             
             <div className="flex items-center space-x-3">
@@ -224,7 +224,7 @@ const ProfileFormProScreen: React.FC = () => {
                 alt="Club O Logo" 
                 className="w-10 h-10 object-contain"
               />
-              <span className="font-bold text-lg" style={{ color: '#492884' }}>leclub</span>
+              <span className="font-bold text-lg text-white">leclub</span>
             </div>
             
             <div 
@@ -237,7 +237,7 @@ const ProfileFormProScreen: React.FC = () => {
         </div>
         
         {/* Progress Bar */}
-        <div className="h-1 bg-gradient-to-r from-orange-500 to-orange-300"></div>
+        <div className="h-1 bg-gradient-to-r from-white to-white/50"></div>
       </div>
 
       <div className="max-w-2xl mx-auto p-6 space-y-8">
@@ -248,14 +248,11 @@ const ProfileFormProScreen: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div 
-            className="inline-flex items-center justify-center w-16 h-16 rounded-full"
-            style={{ backgroundColor: '#FEF3E2' }}
-          >
-            <BuildingOfficeIcon className="w-8 h-8" style={{ color: '#EC681F' }} />
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm">
+            <BuildingOfficeIcon className="w-8 h-8 text-white" />
           </div>
-          <h1 className="font-bold text-2xl text-gray-900">Configuration de votre profil Pro</h1>
-          <p className="text-gray-600 max-w-md mx-auto">
+          <h1 className="font-bold text-2xl text-white">Configuration de votre profil Pro</h1>
+          <p className="text-white/80 max-w-md mx-auto">
             Complétez vos informations d'entreprise pour bénéficier de tous les avantages Club O Business
           </p>
         </motion.div>
