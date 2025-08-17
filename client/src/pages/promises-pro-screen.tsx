@@ -145,7 +145,7 @@ const PromisesProScreen = () => {
         </motion.div>
         
         <motion.h1 
-          className="font-manrope font-bold text-2xl md:text-3xl text-club-o-purple mb-2"
+          className="font-manrope font-bold text-2xl md:text-3xl text-white mb-2"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -154,7 +154,7 @@ const PromisesProScreen = () => {
         </motion.h1>
         
         <motion.p 
-          className="font-inter text-gray-600 text-sm md:text-base"
+          className="font-inter text-white text-sm md:text-base"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
@@ -205,10 +205,10 @@ const PromisesProScreen = () => {
 
                 {/* Contenu du slide */}
                 <div className="max-w-2xl px-4 relative z-10">
-                  <h2 className="font-manrope font-bold text-3xl md:text-4xl text-club-o-purple mb-6">
+                  <h2 className="font-manrope font-bold text-3xl md:text-4xl text-white mb-6">
                     {slide.title}
                   </h2>
-                  <p className="font-inter text-lg text-gray-700 mb-8 max-w-lg mx-auto">
+                  <p className="font-inter text-lg text-white mb-8 max-w-lg mx-auto">
                     {slide.description}
                   </p>
 
@@ -276,7 +276,7 @@ const PromisesProScreen = () => {
                       </div>
                       
                       {/* Message IA adaptive */}
-                      <div className="flex items-center justify-center space-x-4 text-sm text-gray-600">
+                      <div className="flex items-center justify-center space-x-4 text-sm text-white">
                         <SparklesIcon className="w-5 h-5 text-club-o-orange" strokeWidth={1.5} />
                         <span>IA adaptive qui apprend de vos préférences</span>
                       </div>
@@ -334,7 +334,7 @@ const PromisesProScreen = () => {
         </motion.div>
         
         <motion.p 
-          className="font-inter text-sm text-gray-500 mt-6"
+          className="font-inter text-sm text-white mt-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.8 }}
