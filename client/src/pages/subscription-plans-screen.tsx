@@ -143,7 +143,7 @@ const SubscriptionPlansScreen = () => {
                   alt="Le Club Logo" 
                   className="h-16 object-contain mb-1"
                 />
-                <p className="text-sm text-gray-500 mt-[-17px] mb-[-17px] ml-[10px] mr-[10px]">Choisissez votre plan</p>
+                <p className="text-sm text-gray-500 mt-[-17px] mb-[-17px] ml-[12px] mr-[12px]">Choisissez votre plan</p>
               </div>
             </div>
             
