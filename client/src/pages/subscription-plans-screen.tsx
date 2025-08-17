@@ -40,8 +40,8 @@ const SubscriptionPlansScreen = () => {
       buttonText: "Commencer",
       buttonStyle: "secondary",
       features: [
-        "Accès à 3 familles de services",
-        "Économies jusqu'à 15%",
+        "Accès à 5 familles de services",
+        "Économies jusqu'à 35%",
         "Support standard",
         "Application mobile"
       ]
@@ -59,8 +59,8 @@ const SubscriptionPlansScreen = () => {
       buttonStyle: "primary",
       recommended: true,
       features: [
-        "Accès à 7 familles de services",
-        "Économies jusqu'à 35%",
+        "Accès à 10 familles de services",
+        "Économies jusqu'à 50%",
         "IA personnalisée",
         "Support prioritaire 24/7",
         "Groupes exclusifs"
@@ -90,14 +90,14 @@ const SubscriptionPlansScreen = () => {
   const comparisonFeatures = [
     {
       name: "Familles de services",
-      essentiel: "3",
-      premium: "7",
+      essentiel: "5",
+      premium: "10",
       pro: "10"
     },
     {
       name: "Économies maximales",
-      essentiel: "15%",
-      premium: "35%",
+      essentiel: "35%",
+      premium: "50%",
       pro: "50%"
     },
     {
