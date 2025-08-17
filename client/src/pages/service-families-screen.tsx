@@ -123,21 +123,11 @@ const ServiceFamiliesScreen: React.FC = () => {
         <div className="px-4 py-4 max-w-sm mx-auto sm:max-w-md md:max-w-lg">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <motion.div 
-                className="relative w-8 h-8 flex items-center justify-center rounded-full"
-                style={{ backgroundColor: '#492884' }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-              >
-                <span className="text-white font-bold text-sm">O</span>
-                <div 
-                  className="absolute w-2 h-2 rounded-full -bottom-0.5 -left-0.5"
-                  style={{ backgroundColor: '#EC681F' }}
-                ></div>
-              </motion.div>
-              <div>
-                <span className="font-bold text-lg" style={{ color: '#492884' }}>leclub</span>
-              </div>
+              <img 
+                src="/attached_assets/LOGO O 2025_Plan de travail 1 copie copy 13_1755438533013.png"
+                alt="Club O"
+                className="h-8 sm:h-10 w-auto"
+              />
             </div>
             {/* Progress indicator */}
             <div className="flex space-x-1">
