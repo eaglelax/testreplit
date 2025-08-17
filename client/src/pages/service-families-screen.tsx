@@ -34,8 +34,8 @@ const ServiceFamiliesScreen = () => {
       description: 'Réservez dans les meilleurs restaurants d\'Abidjan avec des tarifs préférentiels',
       icon: 'fas fa-utensils',
       color: '#701C28',
-      savings: '-40%',
-      partners: '45+ restaurants',
+      savings: '-50%',
+      partners: '120+ restaurants',
       category: 'sensoriel'
     },
     {
@@ -45,7 +45,7 @@ const ServiceFamiliesScreen = () => {
       icon: 'fas fa-shopping-cart',
       color: '#2E5E4E',
       savings: '-30%',
-      partners: '20+ enseignes',
+      partners: '85+ enseignes',
       category: 'utilitaire'
     },
     {
@@ -54,8 +54,8 @@ const ServiceFamiliesScreen = () => {
       description: 'Séjours premium dans les meilleurs établissements de la région',
       icon: 'fas fa-bed',
       color: '#1A2B4C',
-      savings: '-25%',
-      partners: '15+ hôtels',
+      savings: '-40%',
+      partners: '60+ hôtels',
       category: 'premium'
     },
     {
@@ -65,7 +65,7 @@ const ServiceFamiliesScreen = () => {
       icon: 'fas fa-cocktail',
       color: '#8B00B7',
       savings: '-35%',
-      partners: '25+ établissements',
+      partners: '45+ établissements',
       category: 'sensoriel'
     },
     {
@@ -74,58 +74,48 @@ const ServiceFamiliesScreen = () => {
       description: 'Spectacles, concerts et séances cinéma avec billets préférentiels',
       icon: 'fas fa-film',
       color: '#D4AF37',
-      savings: '-45%',
-      partners: '50+ événements/mois',
+      savings: '-25%',
+      partners: '35+ événements',
       category: 'premium'
     },
     {
       id: 'construction',
-      title: 'Construction & Matériaux',
-      description: 'Matériaux de construction et services BTP avec tarifs professionnels',
+      title: 'Construction',
+      description: 'Travaux, rénovation, matériaux de construction',
       icon: 'fas fa-hammer',
-      color: '#264653',
+      color: '#B8860B',
       savings: '-20%',
-      partners: '12+ fournisseurs',
+      partners: '25+ fournisseurs',
       category: 'utilitaire'
     },
     {
       id: 'automobile',
       title: 'Automobile',
-      description: 'Pièces détachées, entretien et services automobiles à prix négociés',
+      description: 'Entretien, réparations, pièces détachées',
       icon: 'fas fa-car',
-      color: '#AF1E2D',
-      savings: '-25%',
-      partners: '18+ garages',
-      category: 'utilitaire'
-    },
-    {
-      id: 'electromenager',
-      title: 'Électroménager',
-      description: 'Appareils électroménagers neufs et reconditionnés avec garantie',
-      icon: 'fas fa-bolt',
-      color: '#264653',
-      savings: '-30%',
-      partners: '8+ magasins',
+      color: '#2F4F4F',
+      savings: '-15%',
+      partners: '40+ garages',
       category: 'utilitaire'
     },
     {
       id: 'mode',
       title: 'Mode & Vêtements',
-      description: 'Collections tendance et basiques mode avec personal shopping',
+      description: 'Collections tendance et vêtements de qualité à prix membres',
       icon: 'fas fa-tshirt',
-      color: '#185B57',
+      color: '#121212',
       savings: '-40%',
-      partners: '22+ boutiques',
-      category: 'sensoriel'
+      partners: '50+ boutiques',
+      category: 'utilitaire'
     },
     {
       id: 'beaute',
       title: 'Beauté & Bien-être',
       description: 'Salons, spas et centres de bien-être avec forfaits privilégiés',
       icon: 'fas fa-spa',
-      color: '#EC4899',
+      color: '#EAC8C8',
       savings: '-35%',
-      partners: '16+ centres',
+      partners: '30+ centres',
       category: 'sensoriel'
     }
   ];
@@ -148,7 +138,9 @@ const ServiceFamiliesScreen = () => {
   return (
     <div 
       className="min-h-screen"
-      style={{ backgroundColor: '#1C1636' }}
+      style={{
+        background: `radial-gradient(circle at center, #492884, #1C1636)`
+      }}
       data-testid="service-families-screen"
     >
       {/* Header Mobile-First avec Hero Section */}
