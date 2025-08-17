@@ -32,7 +32,7 @@ const PaymentErrorScreen = () => {
     { id: 'wave', name: 'Wave', color: 'bg-blue-500', letter: 'W', logo: 'wave' },
     { id: 'orange', name: 'Orange', color: 'bg-white', letter: 'O', logo: 'orange' },
     { id: 'mtn', name: 'MTN', color: 'bg-yellow-400', letter: 'M', logo: 'mtn' },
-    { id: 'visa', name: 'Visa', color: 'bg-blue-700', letter: 'V', logo: null }
+    { id: 'visa', name: 'Visa', color: 'bg-white', letter: 'V', logo: 'visa' }
   ];
 
   const closeModal = () => {
@@ -103,6 +103,23 @@ const PaymentErrorScreen = () => {
       <rect x="50" y="10" width="20" height="30" rx="2" fill="black" opacity="0.6"/>
       {/* Section rouge */}
       <rect x="32" y="50" width="21" height="8" fill="#E53E3E"/>
+    </svg>
+  );
+
+  const VisaLogo = () => (
+    <svg width="22" height="14" viewBox="0 0 100 30" className="text-blue-600">
+      {/* V - avec orange */}
+      <path d="M5 5 L15 25 L20 25 L30 5 L25 5 L17.5 20 L10 5 Z" fill="#1A5296"/>
+      <path d="M5 5 L10 5 L17.5 20 L15 25 L5 5" fill="#F79100"/>
+      
+      {/* I */}
+      <rect x="32" y="5" width="5" height="20" fill="#1A5296"/>
+      
+      {/* S */}
+      <path d="M40 5 L55 5 L55 10 L45 10 L45 12.5 L53 12.5 L53 17.5 L45 17.5 L45 20 L55 20 L55 25 L40 25 L40 20 L50 20 L50 17.5 L42 17.5 L42 12.5 L50 12.5 L50 10 L40 10 Z" fill="#1A5296"/>
+      
+      {/* A */}
+      <path d="M58 25 L60 20 L70 20 L72 25 L77 25 L68 5 L62 5 L53 25 Z M62 15 L65 8 L68 15 Z" fill="#1A5296"/>
     </svg>
   );
 
@@ -210,13 +227,15 @@ const PaymentErrorScreen = () => {
                 data-testid={`payment-method-${method.id}`}
               >
                 <div className="text-center">
-                  <div className={`w-8 h-8 ${method.color} rounded mx-auto mb-2 flex items-center justify-center ${method.id === 'orange' ? 'border border-gray-200' : ''}`}>
+                  <div className={`w-8 h-8 ${method.color} rounded mx-auto mb-2 flex items-center justify-center ${(method.id === 'orange' || method.id === 'visa') ? 'border border-gray-200' : ''}`}>
                     {method.logo === 'wave' ? (
                       <WaveLogo />
                     ) : method.logo === 'orange' ? (
                       <OrangeLogo />
                     ) : method.logo === 'mtn' ? (
                       <MtnLogo />
+                    ) : method.logo === 'visa' ? (
+                      <VisaLogo />
                     ) : (
                       <span className="text-white text-xs font-bold">{method.letter}</span>
                     )}
