@@ -103,7 +103,7 @@ const SuperAdminMenu = () => {
       description: "Création code PIN sécurisé", 
       status: 'created', 
       phase: 'MVP', 
-      lot: "Auth",
+      lot: "Onboarding",
       slides: [
         { step: 1, name: "Création PIN", path: "/auth/create-pin" },
         { step: 2, name: "Confirmation", path: "/auth/create-pin" },
