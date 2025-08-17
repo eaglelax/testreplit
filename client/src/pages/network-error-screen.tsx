@@ -123,23 +123,7 @@ const NetworkErrorScreen = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           data-testid="error-card"
         >
-          {/* Logo Club O */}
-          <motion.div 
-            className="flex justify-center mb-4 sm:mb-6"
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.5, type: "spring", bounce: 0.4 }}
-          >
-            <div 
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center"
-              style={{ background: 'rgba(73, 40, 132, 0.1)' }}
-            >
-              <WifiOff 
-                size={screenSize === 'small' ? 20 : 24} 
-                className="text-club-o-purple"
-              />
-            </div>
-          </motion.div>
+          
 
           {/* Icône WiFi avec animation */}
           <motion.div 
