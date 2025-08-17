@@ -11,6 +11,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { useLocation } from "wouter";
 import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 16_1755430926169.png";
+import leClubLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 18_1755465191732.png";
 
 const SubscriptionPlansScreen = () => {
   const [, setLocation] = useLocation();
@@ -137,7 +138,11 @@ const SubscriptionPlansScreen = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div>
-                <h1 className="font-manrope font-bold text-xl text-gray-900">leclub</h1>
+                <img 
+                  src={leClubLogoUrl} 
+                  alt="Le Club Logo" 
+                  className="h-8 object-contain mb-1"
+                />
                 <p className="text-sm text-gray-500">Choisissez votre plan</p>
               </div>
             </div>
