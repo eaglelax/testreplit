@@ -111,8 +111,6 @@ const PromisesProScreen = () => {
           <div className="absolute inset-0 bg-gray-900/90 backdrop-blur-[1px]"></div>
         </div>
       ))}
-
-      
       {/* Header avec logo */}
       <header className="text-center py-4 relative z-20">
         <motion.div 
@@ -149,9 +147,7 @@ const PromisesProScreen = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          Club O Business
-        </motion.h1>
+        >Business</motion.h1>
         
         <motion.p 
           className="font-inter text-white text-sm md:text-base"
@@ -162,7 +158,6 @@ const PromisesProScreen = () => {
           Solutions intelligentes pour votre entreprise
         </motion.p>
       </header>
-
       {/* Slider Container */}
       <main className="flex-1 flex items-center justify-center px-4 relative z-20">
         <div className="w-full max-w-2xl">
@@ -304,7 +299,6 @@ const PromisesProScreen = () => {
           </div>
         </div>
       </main>
-
       {/* Footer Actions */}
       <footer className="text-center space-y-3 py-6 relative z-20">
         <motion.div 
