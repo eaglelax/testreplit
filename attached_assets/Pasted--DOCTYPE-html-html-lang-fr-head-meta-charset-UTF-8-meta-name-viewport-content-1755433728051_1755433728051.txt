@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 13 - OTPVerificationScreen (/auth/verify-otp)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+        
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .bg-club-purple { background-color: var(--club-o-purple); }
+        .bg-club-orange { background-color: var(--club-o-orange); }
+        .text-club-purple { color: var(--club-o-purple); }
+        .text-club-orange { color: var(--club-o-orange); }
+        .border-club-purple { border-color: var(--club-o-purple); }
+        .border-club-orange { border-color: var(--club-o-orange); }
+        
+        .otp-input {
+            width: 48px;
+            height: 48px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid #E5E7EB;
+            background: #F9FAFB;
+            font-size: 20px;
+            font-weight: 600;
+            transition: all 150ms ease-out;
+        }
+        
+        .otp-input:focus {
+            outline: none;
+            border: 2px solid var(--club-o-purple);
+            background: #F8F4FF;
+            box-shadow: 0 0 0 4px rgba(73, 40, 132, 0.1);
+        }
+        
+        .otp-input.filled {
+            border: 2px solid var(--club-o-purple);
+            background: var(--club-o-purple);
+            color: white;
+        }
+        
+        .otp-input.error {
+            border: 2px solid #EF4444;
+            background: #FEF2F2;
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        
+        @keyframes pulse-orange {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .pulse-orange {
+            animation: pulse-orange 2s infinite;
+        }
+        
+        .rotate-animation {
+            animation: rotate 1s linear infinite;
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-circle {
+            transition: stroke-dasharray 0.3s ease;
+        }
+        
+        @keyframes scale-in {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .scale-in {
+            animation: scale-in 0.6s ease-out;
+        }
+        
+        .btn-primary {
+            background: var(--club-o-purple);
+            transition: all 150ms ease-out;
+        }
+        
+        .btn-primary:hover {
+            background: var(--club-o-orange);
+            transform: scale(1.02);
+        }
+        
+        .btn-secondary {
+            border: 2px solid var(--club-o-purple);
+            color: var(--club-o-purple);
+            transition: all 150ms ease-out;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--club-o-purple);
+            color: white;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen">
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-sm scale-in">
+            <!-- Card Container -->
+            <div class="bg-white rounded-3xl p-8 shadow-2xl border border-gray-100">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <!-- Icon -->
+                    <div class="mx-auto w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-club-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Title -->
+                    <h1 class="font-manrope text-2xl font-bold text-gray-900 mb-2">
+                        Vérification de sécurité
+                    </h1>
+                    
+                    <!-- Subtitle -->
+                    <p class="font-inter text-base text-gray-600 leading-relaxed">
+                        Saisissez le code à 6 chiffres envoyé au<br>
+                        <span class="font-semibold text-club-purple">+225 07 XX XX XX 89</span>
+                    </p>
+                </div>
+                
+                <!-- OTP Input Container -->
+                <div class="mb-8">
+                    <div class="flex justify-center space-x-3 mb-6">
+                        <input type="text" maxlength="1" class="otp-input" id="otp-1" data-index="0">
+                        <input type="text" maxlength="1" class="otp-input" id="otp-2" data-index="1">
+                        <input type="text" maxlength="1" class="otp-input" id="otp-3" data-index="2">
+                        <input type="text" maxlength="1" class="otp-input" id="otp-4" data-index="3">
+                        <input type="text" maxlength="1" class="otp-input" id="otp-5" data-index="4">
+                        <input type="text" maxlength="1" class="otp-input" id="otp-6" data-index="5">
+                    </div>
+                    
+                    <!-- Error Message -->
+                    <div id="error-message" class="text-red-500 text-sm text-center hidden">
+                        Code incorrect. Veuillez réessayer.
+                    </div>
+                </div>
+                
+                <!-- Timer Section -->
+                <div class="text-center mb-8">
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="relative">
+                            <svg class="w-12 h-12 progress-ring">
+                                <circle cx="24" cy="24" r="18" stroke="#E5E7EB" stroke-width="4" fill="none"/>
+                                <circle id="progress-circle" cx="24" cy="24" r="18" stroke="#EC681F" stroke-width="4" fill="none" 
+                                        stroke-dasharray="113.097" stroke-dashoffset="0" class="progress-circle"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span id="timer-count" class="text-club-orange font-inter font-semibold text-sm">30</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="font-inter text-sm text-gray-500 mb-2">
+                        Nouveau code dans <span id="timer-text" class="text-club-orange font-medium">30 secondes</span>
+                    </p>
+                    
+                    <button id="resend-btn" class="font-inter text-sm text-club-purple font-medium hover:text-club-orange transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Renvoyer le code
+                    </button>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="space-y-4">
+                    <button id="verify-btn" class="w-full h-12 btn-primary text-white font-inter font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        <span id="verify-text">Vérifier le code</span>
+                        <svg id="verify-spinner" class="w-5 h-5 ml-2 rotate-animation hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="w-full h-12 btn-secondary font-inter font-semibold rounded-xl">
+                        Modifier le numéro
+                    </button>
+                </div>
+                
+                <!-- Security Info -->
+                <div class="mt-8 p-4 bg-purple-50 rounded-2xl">
+                    <div class="flex items-start space-x-3">
+                        <svg class="w-5 h-5 text-club-purple mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <div>
+                            <p class="font-inter text-sm text-gray-700 leading-relaxed">
+                                Ce code expire dans <span class="font-semibold text-club-purple">5 minutes</span>. Ne le partagez avec personne pour votre sécurité.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // OTP Management
+        const otpInputs = document.querySelectorAll('.otp-input');
+        const verifyBtn = document.getElementById('verify-btn');
+        const errorMessage = document.getElementById('error-message');
+        let otpCode = '';
+
+        // Timer Management
+        let countdown = 30;
+        const timerCount = document.getElementById('timer-count');
+        const timerText = document.getElementById('timer-text');
+        const resendBtn = document.getElementById('resend-btn');
+        const progressCircle = document.getElementById('progress-circle');
+        const circumference = 113.097;
+
+        // Auto-focus and input handling
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                
+                if (value.length === 1 && /^\d$/.test(value)) {
+                    input.classList.add('filled');
+                    input.classList.remove('error');
+                    
+                    // Auto-focus next input
+                    if (index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                    
+                    // Check if all inputs are filled
+                    updateOtpCode();
+                } else if (value.length === 0) {
+                    input.classList.remove('filled', 'error');
+                    updateOtpCode();
+                }
+            });
+            
+            input.addEventListener('keydown', (e) => {
+                // Backspace handling
+                if (e.key === 'Backspace' && input.value === '' && index > 0) {
+                    otpInputs[index - 1].focus();
+                    otpInputs[index - 1].value = '';
+                    otpInputs[index - 1].classList.remove('filled', 'error');
+                    updateOtpCode();
+                }
+                
+                // Only allow numbers
+                if (!/^\d$/.test(e.key) && !['Backspace', 'Delete', 'Tab', 'Enter'].includes(e.key)) {
+                    e.preventDefault();
+                }
+            });
+            
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const paste = e.clipboardData.getData('text');
+                if (/^\d{6}$/.test(paste)) {
+                    [...paste].forEach((digit, i) => {
+                        if (otpInputs[i]) {
+                            otpInputs[i].value = digit;
+                            otpInputs[i].classList.add('filled');
+                        }
+                    });
+                    updateOtpCode();
+                }
+            });
+        });
+
+        function updateOtpCode() {
+            otpCode = Array.from(otpInputs).map(input => input.value).join('');
+            verifyBtn.disabled = otpCode.length !== 6;
+            errorMessage.classList.add('hidden');
+        }
+
+        // Timer functionality
+        function updateTimer() {
+            timerCount.textContent = countdown;
+            timerText.textContent = countdown === 1 ? '1 seconde' : `${countdown} secondes`;
+            
+            const progress = ((30 - countdown) / 30) * circumference;
+            progressCircle.style.strokeDashoffset = progress;
+            
+            if (countdown === 0) {
+                resendBtn.disabled = false;
+                resendBtn.textContent = 'Renvoyer le code';
+                return;
+            }
+            
+            countdown--;
+            setTimeout(updateTimer, 1000);
+        }
+
+        // Start timer
+        updateTimer();
+
+        // Verify button functionality
+        verifyBtn.addEventListener('click', () => {
+            if (otpCode.length === 6) {
+                verifyBtn.disabled = true;
+                document.getElementById('verify-text').textContent = 'Vérification...';
+                document.getElementById('verify-spinner').classList.remove('hidden');
+                
+                // Simulate API call
+                setTimeout(() => {
+                    if (otpCode === '123456') {
+                        // Success
+                        document.getElementById('verify-text').textContent = 'Vérifié';
+                        document.getElementById('verify-spinner').classList.add('hidden');
+                        verifyBtn.classList.remove('btn-primary');
+                        verifyBtn.classList.add('bg-green-500');
+                        
+                        // Success animation
+                        setTimeout(() => {
+                            // Redirect or next step
+                            console.log('OTP Verified Successfully');
+                        }, 1000);
+                    } else {
+                        // Error
+                        showError();
+                    }
+                }, 2000);
+            }
+        });
+
+        function showError() {
+            errorMessage.classList.remove('hidden');
+            otpInputs.forEach(input => {
+                input.classList.add('error');
+                input.classList.remove('filled');
+                input.value = '';
+            });
+            
+            verifyBtn.disabled = true;
+            document.getElementById('verify-text').textContent = 'Vérifier le code';
+            document.getElementById('verify-spinner').classList.add('hidden');
+            
+            // Reset error state after animation
+            setTimeout(() => {
+                otpInputs.forEach(input => {
+                    input.classList.remove('error');
+                });
+                otpInputs[0].focus();
+            }, 500);
+        }
+
+        // Resend functionality
+        resendBtn.addEventListener('click', () => {
+            if (!resendBtn.disabled) {
+                countdown = 30;
+                resendBtn.disabled = true;
+                resendBtn.textContent = 'Code envoyé';
+                
+                // Reset inputs
+                otpInputs.forEach(input => {
+                    input.value = '';
+                    input.classList.remove('filled', 'error');
+                });
+                
+                errorMessage.classList.add('hidden');
+                otpInputs[0].focus();
+                
+                setTimeout(() => {
+                    resendBtn.textContent = 'Renvoyer le code';
+                    updateTimer();
+                }, 2000);
+            }
+        });
+
+        // Focus first input on load
+        otpInputs[0].focus();
+    </script>
+</body>
+</html>
