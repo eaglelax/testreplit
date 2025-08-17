@@ -116,7 +116,7 @@ const PromisesProScreen = () => {
       {/* Header avec logo */}
       <header className="text-center py-4 relative z-20">
         <motion.div 
-          className="relative inline-block mb-3"
+          className="relative inline-block mb-4"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ 
@@ -130,10 +130,10 @@ const PromisesProScreen = () => {
           <motion.img 
             src={clubOLogoUrl} 
             alt="Logo Club O 2025 Business" 
-            className="h-16 object-contain mx-auto transform" 
-            style={{ scale: 1.2 }}
+            className="h-24 object-contain mx-auto transform" 
+            style={{ scale: 1.5 }}
             animate={{
-              scale: [1.2, 1.3, 1.2]
+              scale: [1.5, 1.6, 1.5]
             }}
             transition={{
               duration: 3,
@@ -145,7 +145,7 @@ const PromisesProScreen = () => {
         </motion.div>
         
         <motion.h1 
-          className="font-manrope font-bold text-xl md:text-2xl text-white mb-1"
+          className="font-manrope font-bold text-2xl md:text-3xl text-white mb-1"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -154,7 +154,7 @@ const PromisesProScreen = () => {
         </motion.h1>
         
         <motion.p 
-          className="font-inter text-white text-xs md:text-sm"
+          className="font-inter text-white text-sm md:text-base"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
@@ -168,7 +168,7 @@ const PromisesProScreen = () => {
         <div className="w-full max-w-2xl">
           
           {/* Slides */}
-          <div className="relative h-[420px] md:h-[480px]">
+          <div className="relative h-[500px] md:h-[600px]">
             {slides.map((slide, index) => (
               <motion.div
                 key={slide.id}
@@ -186,7 +186,7 @@ const PromisesProScreen = () => {
                 
                 {/* Icône principale */}
                 <motion.div 
-                  className="w-24 h-24 mx-auto mb-6 rounded-full bg-gray-50 flex items-center justify-center relative z-10"
+                  className="w-32 h-32 mx-auto mb-6 rounded-full bg-gray-50 flex items-center justify-center relative z-10"
                   animate={{
                     boxShadow: [
                       '0 0 0 0 rgba(236, 104, 31, 0.4)',
@@ -200,15 +200,15 @@ const PromisesProScreen = () => {
                     ease: "easeInOut"
                   }}
                 >
-                  <slide.icon className="w-12 h-12 text-club-o-orange" strokeWidth={1.5} />
+                  <slide.icon className="w-16 h-16 text-club-o-orange" strokeWidth={1.5} />
                 </motion.div>
 
                 {/* Contenu du slide */}
                 <div className="max-w-2xl px-4 relative z-10">
-                  <h2 className="font-manrope font-bold text-2xl md:text-3xl text-white mb-4">
+                  <h2 className="font-manrope font-bold text-3xl md:text-4xl text-white mb-4">
                     {slide.title}
                   </h2>
-                  <p className="font-inter text-base text-white mb-6 max-w-lg mx-auto">
+                  <p className="font-inter text-lg text-white mb-6 max-w-lg mx-auto">
                     {slide.description}
                   </p>
 
@@ -288,7 +288,7 @@ const PromisesProScreen = () => {
           </div>
 
           {/* Pagination */}
-          <div className="flex justify-center space-x-3 mt-8">
+          <div className="flex justify-center space-x-3 mt-6">
             {slides.map((_, index) => (
               <button
                 key={index}
@@ -306,7 +306,7 @@ const PromisesProScreen = () => {
       </main>
 
       {/* Footer Actions */}
-      <footer className="text-center space-y-3 py-4 relative z-20">
+      <footer className="text-center space-y-3 py-6 relative z-20">
         <motion.div 
           className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto px-4"
           initial={{ opacity: 0, y: 20 }}
@@ -334,7 +334,7 @@ const PromisesProScreen = () => {
         </motion.div>
         
         <motion.p 
-          className="font-inter text-sm text-white mt-3"
+          className="font-inter text-sm text-white mt-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.8 }}
