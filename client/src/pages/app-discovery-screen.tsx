@@ -207,7 +207,6 @@ const AppDiscoveryScreen: React.FC = () => {
           </div>
         </div>
       </motion.div>
-
       {/* Timer Progress */}
       <div className="bg-gray-50 px-4 py-2">
         <div className="max-w-md mx-auto">
@@ -227,7 +226,6 @@ const AppDiscoveryScreen: React.FC = () => {
           </div>
         </div>
       </div>
-
       {/* Main Content */}
       <div className="px-4 py-6 space-y-6">
         
@@ -245,7 +243,7 @@ const AppDiscoveryScreen: React.FC = () => {
               className="w-full h-full object-contain scale-150"
             />
           </div>
-          <h1 className="font-bold text-2xl text-gray-900 mb-2">Découvrez Club O</h1>
+          <h1 className="font-bold text-2xl text-gray-900 mb-2">Découvrez Le Club</h1>
           <p className="text-gray-600 text-sm leading-relaxed">
             Explorez nos services premium et découvrez les économies qui vous attendent
           </p>
@@ -361,7 +359,6 @@ const AppDiscoveryScreen: React.FC = () => {
         </motion.div>
 
       </div>
-
       {/* Modal d'inscription */}
       <AnimatePresence>
         {showModal && (
