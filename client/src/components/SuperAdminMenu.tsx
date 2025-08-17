@@ -45,7 +45,7 @@ const SuperAdminMenu = () => {
     { path: "/errors/payment", name: "PaymentErrorScreen", description: "Échec paiement avec alternatives", status: 'created', phase: 'MVP', lot: "Fondations" },
 
     // Lot 2 — Onboarding Complet
-    { path: "/welcome", name: "WelcomeScreen", description: "Page d'accueil première visite", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/welcome", name: "WelcomeScreen", description: "Page d'accueil première visite", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/promesses-particulier", name: "PromisesParticularScreen", description: "Promesses pour particuliers", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/promesses-pro", name: "PromisesProScreen", description: "Promesses pour professionnels", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/permissions/notifications", name: "NotificationPermissionScreen", description: "Autorisation notifications", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
