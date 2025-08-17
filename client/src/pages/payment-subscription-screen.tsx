@@ -43,9 +43,9 @@ const PaymentSubscriptionScreen = () => {
       name: "Wave",
       description: "Paiement mobile sécurisé",
       recommended: true,
-      color: "text-emerald-500",
-      bgColor: "bg-gray-100",
-      borderColor: "border-emerald-400"
+      color: "text-cyan-500",
+      bgColor: "bg-cyan-50",
+      borderColor: "border-cyan-400"
     },
     {
       id: "orange",
@@ -209,7 +209,7 @@ const PaymentSubscriptionScreen = () => {
                 <div className="flex items-center space-x-2">
                   {method.recommended && (
                     <motion.span 
-                      className="bg-emerald-500 text-white text-xs px-2 py-1 rounded-full font-medium"
+                      className={`${method.id === 'wave' ? 'bg-cyan-500' : 'bg-emerald-500'} text-white text-xs px-2 py-1 rounded-full font-medium`}
                       animate={{ opacity: [1, 0.8, 1] }}
                       transition={{ duration: 2, repeat: Infinity }}
                     >
