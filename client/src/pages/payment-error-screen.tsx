@@ -29,10 +29,10 @@ const PaymentErrorScreen = () => {
   }, []);
 
   const paymentMethods = [
-    { id: 'wave', name: 'Wave', color: 'bg-blue-600', letter: 'W' },
-    { id: 'orange', name: 'Orange', color: 'bg-orange-500', letter: 'O' },
-    { id: 'mtn', name: 'MTN', color: 'bg-yellow-500', letter: 'M' },
-    { id: 'visa', name: 'Visa', color: 'bg-blue-700', letter: 'V' }
+    { id: 'wave', name: 'Wave', color: 'bg-blue-500', letter: 'W', logo: 'wave' },
+    { id: 'orange', name: 'Orange', color: 'bg-orange-500', letter: 'O', logo: null },
+    { id: 'mtn', name: 'MTN', color: 'bg-yellow-500', letter: 'M', logo: null },
+    { id: 'visa', name: 'Visa', color: 'bg-blue-700', letter: 'V', logo: null }
   ];
 
   const closeModal = () => {
@@ -56,6 +56,27 @@ const PaymentErrorScreen = () => {
   const selectPaymentMethod = (methodId: string) => {
     console.log(`Méthode de paiement sélectionnée: ${methodId}`);
   };
+
+  const WaveLogo = () => (
+    <svg width="20" height="20" viewBox="0 0 100 100" className="text-white">
+      {/* Pingouin Wave simplifié */}
+      <ellipse cx="50" cy="70" rx="18" ry="22" fill="black"/>
+      {/* Ventre blanc */}
+      <ellipse cx="50" cy="72" rx="10" ry="14" fill="white"/>
+      {/* Tête */}
+      <circle cx="50" cy="35" r="15" fill="black"/>
+      {/* Yeux */}
+      <circle cx="46" cy="32" r="2.5" fill="white"/>
+      <circle cx="54" cy="32" r="2.5" fill="white"/>
+      {/* Bec orange */}
+      <polygon points="50,38 47,42 53,42" fill="#FF8C00"/>
+      {/* Pattes oranges */}
+      <ellipse cx="44" cy="88" rx="4" ry="2" fill="#FF8C00"/>
+      <ellipse cx="56" cy="88" rx="4" ry="2" fill="#FF8C00"/>
+      {/* Aile */}
+      <ellipse cx="40" cy="65" rx="6" ry="12" fill="black"/>
+    </svg>
+  );
 
   return (
     <div className="min-h-screen bg-club-o-bg bg-opacity-50 backdrop-blur-md flex items-center justify-center p-4 z-50" data-testid="payment-error-backdrop">
@@ -162,7 +183,11 @@ const PaymentErrorScreen = () => {
               >
                 <div className="text-center">
                   <div className={`w-8 h-8 ${method.color} rounded mx-auto mb-2 flex items-center justify-center`}>
-                    <span className="text-white text-xs font-bold">{method.letter}</span>
+                    {method.logo === 'wave' ? (
+                      <WaveLogo />
+                    ) : (
+                      <span className="text-white text-xs font-bold">{method.letter}</span>
+                    )}
                   </div>
                   <span className="text-xs text-gray-600">{method.name}</span>
                 </div>
