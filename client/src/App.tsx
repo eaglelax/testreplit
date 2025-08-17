@@ -10,6 +10,7 @@ import MaintenanceScreen from "@/pages/maintenance-screen";
 import ErrorBoundaryScreen from "@/pages/error-boundary-screen";
 import ConsentScreen from "@/pages/consent-screen";
 import PermissionsScreen from "@/pages/permissions-screen";
+import NetworkErrorScreen from "@/pages/network-error-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 // Composant pour gérer le scroll vers le haut lors des changements de route
@@ -42,6 +43,9 @@ function Router() {
       
       {/* PAGE 5 - PermissionsScreen */}
       <Route path="/permissions" component={PermissionsScreen} />
+      
+      {/* PAGE 6 - NetworkErrorScreen */}
+      <Route path="/errors/network" component={NetworkErrorScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

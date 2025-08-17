@@ -16,7 +16,9 @@ Club O is a premium services application that provides users with a unified plat
 
 - **PAGE 5 - PermissionsScreen** (August 17, 2025): Page d'autorisations système convertie depuis HTML vers React TypeScript. Interface avec 3 permissions (Notifications, Appareil Photo, Localisation), toggles animés fonctionnels, statuts "Recommandé" et "Optionnel", bénéfices détaillés par permission. Section confidentialité et boutons d'action avec animations Framer Motion. Scroll automatique vers le haut intégré.
 
-- **Optimisation Mobile Globale** (August 17, 2025): Toutes les pages (1-5) optimisées pour mobile avec approche mobile-first. Ajustements responsifs des tailles de police, espacement, icônes et boutons. Utilisation des breakpoints Tailwind (sm:, md:, lg:) pour adaptabilité cross-device. Interface tactile améliorée avec zones de touch optimisées.
+- **PAGE 6 - NetworkErrorScreen** (August 17, 2025): Page d'erreur réseau convertie depuis HTML vers React TypeScript. Interface avec icône WifiOff animée, point orbital en mouvement, barres de signal colorées, système de retry automatique avec limite (5 tentatives), timer de dernière tentative, statuts de connexion animés, boutons "Réessayer" et "Paramètres réseau", alternatives hors-ligne. Utilise icônes Lucide React cohérentes.
+
+- **Optimisation Mobile Globale** (August 17, 2025): Toutes les pages (1-6) optimisées pour mobile avec approche mobile-first. Ajustements responsifs des tailles de police, espacement, icônes et boutons. Utilisation des breakpoints Tailwind (sm:, md:, lg:) pour adaptabilité cross-device. Interface tactile améliorée avec zones de touch optimisées.
 
 # User Preferences
 

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 6 - NetworkErrorScreen (/errors/network)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--club-o-bg);
+        }
+
+        .manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .wifi-slash-icon {
+            width: 96px;
+            height: 96px;
+            color: #9CA3AF;
+        }
+
+        .signal-bar {
+            width: 6px;
+            border-radius: 3px;
+            margin: 0 2px;
+        }
+
+        .signal-bar-1 {
+            height: 12px;
+            background: #EF4444;
+        }
+
+        .signal-bar-2 {
+            height: 18px;
+            background: #EF4444;
+        }
+
+        .signal-bar-3 {
+            height: 24px;
+            background: var(--club-o-orange);
+        }
+
+        .signal-bar-4 {
+            height: 30px;
+            background: var(--club-o-purple);
+        }
+
+        .pulse-animation {
+            animation: clubOPulse 2s infinite;
+        }
+
+        .orbital-point {
+            width: 8px;
+            height: 8px;
+            background: var(--club-o-orange);
+            border-radius: 50%;
+            position: absolute;
+            animation: orbitalMotion 3s infinite linear;
+        }
+
+        .icon-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        @keyframes clubOPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        @keyframes orbitalMotion {
+            0% { transform: translate(60px, 0px) rotate(0deg) translate(-60px, 0px); }
+            100% { transform: translate(60px, 0px) rotate(360deg) translate(-60px, 0px); }
+        }
+
+        .btn-primary {
+            background: var(--club-o-purple);
+            transition: all 150ms ease-out;
+        }
+
+        .btn-primary:hover {
+            background: var(--club-o-orange);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--club-o-purple);
+            color: var(--club-o-purple);
+            transition: all 150ms ease-out;
+        }
+
+        .btn-secondary:hover {
+            background: var(--club-o-purple);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .card {
+            animation: cardEntrance 600ms ease-out;
+        }
+
+        @keyframes cardEntrance {
+            from { 
+                opacity: 0; 
+                transform: scale(0.9); 
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1); 
+            }
+        }
+
+        .reconnecting {
+            animation: reconnectPulse 1.5s infinite;
+        }
+
+        @keyframes reconnectPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @media (max-width: 768px) {
+            .container-mobile {
+                padding: 16px;
+            }
+            .card-mobile {
+                padding: 24px;
+            }
+            .wifi-slash-icon {
+                width: 72px;
+                height: 72px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center">
+    <!-- Container principal -->
+    <div class="w-full max-w-md mx-auto container-mobile px-8">
+        <!-- Card principale -->
+        <div class="card bg-white rounded-3xl shadow-2xl card-mobile p-8 text-center relative overflow-hidden">
+            
+            <!-- Logo Club O -->
+            <div class="flex justify-center mb-6">
+                <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center relative">
+                    <div class="w-8 h-8 border-2 border-white rounded-full flex items-center justify-center">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Icône WiFi avec animation orbitale -->
+            <div class="icon-container flex justify-center mb-8 pulse-animation">
+                <div class="relative">
+                    <!-- Icône WiFi Slash -->
+                    <svg class="wifi-slash-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3l18 18M9.17 9.17a4 4 0 015.66 5.66L12 17.5l-2.83-2.67zM21 12a9 9 0 00-9-9c-1.31 0-2.58.28-3.72.78L12 7.28c.7 0 1.4.12 2.08.34"/>
+                    </svg>
+                    <!-- Point orbital -->
+                    <div class="orbital-point"></div>
+                </div>
+            </div>
+
+            <!-- Titre -->
+            <h1 class="manrope text-2xl font-bold text-gray-900 mb-4">
+                Problème de connexion
+            </h1>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-base leading-6 mb-8 max-w-xs mx-auto">
+                Impossible de se connecter à Club O. Vérifiez votre connexion internet et réessayez.
+            </p>
+
+            <!-- Barres de signal -->
+            <div class="flex justify-center items-end mb-8">
+                <div class="signal-bar signal-bar-1"></div>
+                <div class="signal-bar signal-bar-2"></div>
+                <div class="signal-bar signal-bar-3"></div>
+                <div class="signal-bar signal-bar-4"></div>
+            </div>
+
+            <!-- État de reconnexion -->
+            <div class="mb-6">
+                <div id="connection-status" class="text-sm text-gray-500">
+                    <span class="reconnecting">● Vérification de la connexion...</span>
+                </div>
+                <div class="text-xs text-gray-400 mt-1">
+                    Dernière tentative : <span id="last-attempt">il y a 5s</span>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="space-y-3">
+                <button onclick="retryConnection()" class="btn-primary w-full h-12 rounded-xl text-white font-semibold focus:outline-none focus:ring-2 focus:ring-purple-600 focus:ring-offset-2">
+                    <span class="flex items-center justify-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        Réessayer
+                    </span>
+                </button>
+
+                <button onclick="openSettings()" class="btn-secondary w-full h-12 rounded-xl font-semibold bg-transparent focus:outline-none focus:ring-2 focus:ring-purple-600 focus:ring-offset-2">
+                    Paramètres réseau
+                </button>
+            </div>
+
+            <!-- Footer informatif -->
+            <div class="mt-8 pt-6 border-t border-gray-100">
+                <div class="flex items-center justify-center text-xs text-gray-400">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Support disponible 24/7
+                </div>
+            </div>
+        </div>
+
+        <!-- Alternatives hors-ligne -->
+        <div class="mt-6 text-center">
+            <p class="text-white text-sm opacity-75 mb-4">
+                Alternatives disponibles :
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button onclick="openCache()" class="flex items-center text-white text-sm opacity-75 hover:opacity-100 transition-opacity">
+                    <svg class="w-4 h4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                    Mode hors-ligne
+                </button>
+                <button onclick="contactSupport()" class="flex items-center text-white text-sm opacity-75 hover:opacity-100 transition-opacity">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    Nous contacter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let retryCount = 0;
+        let maxRetries = 5;
+        let retryInterval = 30; // secondes
+
+        function retryConnection() {
+            if (retryCount >= maxRetries) {
+                document.getElementById('connection-status').innerHTML = 
+                    '<span style="color: #EF4444;">● Impossible de se reconnecter</span>';
+                document.querySelector('.btn-primary').disabled = true;
+                document.querySelector('.btn-primary').style.opacity = '0.5';
+                return;
+            }
+
+            retryCount++;
+            document.getElementById('connection-status').innerHTML = 
+                '<span class="reconnecting">● Tentative de reconnexion...</span>';
+            
+            // Simulation de tentative de reconnexion
+            setTimeout(() => {
+                // Simule un échec (en production, ici on ferait un vrai check réseau)
+                document.getElementById('connection-status').innerHTML = 
+                    '<span style="color: #EF4444;">● Connexion échouée</span>';
+                
+                setTimeout(() => {
+                    document.getElementById('connection-status').innerHTML = 
+                        '<span class="reconnecting">● Vérification de la connexion...</span>';
+                }, 2000);
+            }, 1500);
+
+            updateLastAttempt();
+        }
+
+        function updateLastAttempt() {
+            let seconds = 0;
+            const interval = setInterval(() => {
+                seconds += 5;
+                document.getElementById('last-attempt').textContent = `il y a ${seconds}s`;
+            }, 5000);
+        }
+
+        function openSettings() {
+            alert('Ouverture des paramètres réseau...');
+        }
+
+        function openCache() {
+            alert('Chargement du mode hors-ligne...');
+        }
+
+        function contactSupport() {
+            alert('Redirection vers le support...');
+        }
+
+        // Auto-retry toutes les 30 secondes
+        setTimeout(() => {
+            if (retryCount < maxRetries) {
+                retryConnection();
+            }
+        }, retryInterval * 1000);
+
+        // Mise à jour du timer
+        updateLastAttempt();
+    </script>
+</body>
+</html>
