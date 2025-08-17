@@ -39,28 +39,6 @@ const SignUpScreen = () => {
 
   return (
     <div className="min-h-screen relative overflow-hidden font-inter" style={{ backgroundColor: "#1C1636" }} data-testid="sign-up-screen">
-      {/* Particules décoratives */}
-      <div className="absolute inset-0 pointer-events-none">
-        {[...Array(5)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-club-o-orange rounded-full opacity-60"
-            style={{
-              top: `${20 + i * 20}%`,
-              left: `${10 + i * 20}%`,
-            }}
-            animate={{
-              y: [0, -10, 0],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              delay: i * 0.5,
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-      </div>
       <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8 max-w-md mt-[87px] mb-[87px]">
         {/* Header avec logo */}
         <motion.div
