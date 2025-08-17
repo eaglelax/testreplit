@@ -37,7 +37,7 @@ const NotificationPermissionScreen = () => {
   ];
 
   return (
-    <div className="bg-white min-h-screen flex items-center justify-center font-inter p-4" data-testid="notification-permission-screen">
+    <div className="bg-club-o-bg min-h-screen flex items-center justify-center font-inter p-4" data-testid="notification-permission-screen">
       
       {/* Main Container */}
       <div className="w-full max-w-md mx-auto">
