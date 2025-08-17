@@ -29,19 +29,9 @@ const ServiceFamiliesScreen = () => {
 
   const serviceFamilies: ServiceFamily[] = [
     {
-      id: 'restauration',
-      title: 'Restauration',
-      description: 'Réservez dans les meilleurs restaurants d\'Abidjan avec des tarifs préférentiels',
-      icon: 'fas fa-utensils',
-      color: '#701C28',
-      savings: '-50%',
-      partners: '120+ restaurants',
-      category: 'sensoriel'
-    },
-    {
       id: 'supermarche',
-      title: 'Supermarché & Marché',
-      description: 'Vos courses quotidiennes optimisées avec livraison et prix négociés',
+      title: 'Supermarché / Marché',
+      description: 'Courses quotidiennes avec livraison et prix négociés',
       icon: 'fas fa-shopping-cart',
       color: '#2E5E4E',
       savings: '-30%',
@@ -49,83 +39,93 @@ const ServiceFamiliesScreen = () => {
       category: 'utilitaire'
     },
     {
+      id: 'fastfood',
+      title: 'Fast-Food',
+      description: 'Livraison rapide des meilleures chaînes de restauration',
+      icon: 'fas fa-hamburger',
+      color: '#C4241B',
+      savings: '-25%',
+      partners: '60+ restaurants',
+      category: 'utilitaire'
+    },
+    {
+      id: 'restauration',
+      title: 'Restauration classique',
+      description: 'Réservations dans les meilleurs restaurants d\'Abidjan',
+      icon: 'fas fa-utensils',
+      color: '#701C28',
+      savings: '-40%',
+      partners: '45+ restaurants',
+      category: 'sensoriel'
+    },
+    {
       id: 'hebergement',
-      title: 'Hôtels & Hébergement',
-      description: 'Séjours premium dans les meilleurs établissements de la région',
+      title: 'Hôtellerie / Hébergement',
+      description: 'Séjours premium dans les meilleurs établissements',
       icon: 'fas fa-bed',
       color: '#1A2B4C',
-      savings: '-40%',
-      partners: '60+ hôtels',
+      savings: '-35%',
+      partners: '30+ hôtels',
       category: 'premium'
     },
     {
       id: 'bynight',
-      title: 'By Night',
-      description: 'Bars, cafés et clubs avec réservations VIP et tarifs négociés',
+      title: 'Bars / Cafés / Nightclubs',
+      description: 'Réservations VIP et tarifs négociés',
       icon: 'fas fa-cocktail',
       color: '#8B00B7',
-      savings: '-35%',
-      partners: '45+ établissements',
-      category: 'sensoriel'
-    },
-    {
-      id: 'events',
-      title: 'Events & Cinéma',
-      description: 'Spectacles, concerts et séances cinéma avec billets préférentiels',
-      icon: 'fas fa-film',
-      color: '#D4AF37',
-      savings: '-25%',
-      partners: '35+ événements',
+      savings: '-30%',
+      partners: '25+ établissements',
       category: 'premium'
     },
     {
-      id: 'construction',
-      title: 'Construction',
-      description: 'Travaux, rénovation, matériaux de construction',
-      icon: 'fas fa-hammer',
-      color: '#B8860B',
-      savings: '-20%',
-      partners: '25+ fournisseurs',
-      category: 'utilitaire'
-    },
-    {
-      id: 'automobile',
-      title: 'Automobile',
-      description: 'Entretien, réparations, pièces détachées',
-      icon: 'fas fa-car',
-      color: '#2F4F4F',
-      savings: '-15%',
-      partners: '40+ garages',
-      category: 'utilitaire'
-    },
-    {
-      id: 'mode',
-      title: 'Mode & Vêtements',
-      description: 'Collections tendance et vêtements de qualité à prix membres',
-      icon: 'fas fa-tshirt',
-      color: '#121212',
-      savings: '-40%',
-      partners: '50+ boutiques',
+      id: 'sport',
+      title: 'Salles de sport',
+      description: 'Coaching personnel et équipements fitness',
+      icon: 'fas fa-dumbbell',
+      color: '#2A4059',
+      savings: '-35%',
+      partners: '20+ salles',
       category: 'utilitaire'
     },
     {
       id: 'beaute',
-      title: 'Beauté & Bien-être',
-      description: 'Salons, spas et centres de bien-être avec forfaits privilégiés',
+      title: 'Salons de beauté / Spa',
+      description: 'Soins beauté et bien-être avec forfaits privilégiés',
       icon: 'fas fa-spa',
       color: '#EAC8C8',
-      savings: '-35%',
-      partners: '30+ centres',
+      savings: '-40%',
+      partners: '35+ centres',
       category: 'sensoriel'
     },
     {
-      id: 'sport',
-      title: 'Sport & Fitness',
-      description: 'Salles de sport, coaching personnel et équipements fitness',
-      icon: 'fas fa-dumbbell',
-      color: '#2A4059',
-      savings: '-30%',
-      partners: '25+ salles',
+      id: 'events',
+      title: 'Événements / Cinéma',
+      description: 'Spectacles, concerts et séances cinéma',
+      icon: 'fas fa-film',
+      color: '#D4AF37',
+      savings: '-25%',
+      partners: '50+ événements',
+      category: 'premium'
+    },
+    {
+      id: 'construction',
+      title: 'Construction / Matériaux',
+      description: 'Matériaux de construction et services BTP',
+      icon: 'fas fa-hammer',
+      color: '#264653',
+      savings: '-20%',
+      partners: '15+ fournisseurs',
+      category: 'utilitaire'
+    },
+    {
+      id: 'automobile',
+      title: 'Pièces automobiles',
+      description: 'Pièces détachées et services automobiles',
+      icon: 'fas fa-car',
+      color: '#AF1E2D',
+      savings: '-15%',
+      partners: '18+ garages',
       category: 'utilitaire'
     }
   ];
