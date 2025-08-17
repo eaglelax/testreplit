@@ -105,7 +105,7 @@ const WelcomeScreen = () => {
       <header className="py-6 relative z-10">
         <div className="container mx-auto px-6 text-center">
           <motion.div 
-            className="w-36 h-36 mx-auto relative"
+            className="w-24 h-24 mx-auto relative"
             animate={{
               y: [0, -6, 0]
             }}
@@ -119,7 +119,7 @@ const WelcomeScreen = () => {
             <img 
               src={clubOLogoUrl} 
               alt="Logo Club O 2025" 
-              className="w-full h-full object-contain"
+              className="w-full h-full object-contain scale-150"
             />
           </motion.div>
         </div>
