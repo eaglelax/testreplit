@@ -12,6 +12,8 @@ Club O is a premium services application that provides users with a unified plat
 
 - **Page 3 - ErrorBoundaryScreen** (August 17, 2025): Page de gestion d'erreurs critiques convertie depuis HTML vers React TypeScript. Interface avec icône triangle d'alerte animée, panel de débogage extensible, copie des informations techniques, boutons de rechargement et retour avec animations Framer Motion. Feedback haptique intégré et support technique accessible.
 
+- **Page 4 - ConsentScreen** (August 17, 2025): Page de consentement RGPD/cookies convertie depuis HTML vers React TypeScript. Interface avec 4 catégories de données (Essentielles, Analytics, Marketing, IA), toggles animés fonctionnels, badges "Requis" et "Premium", état de sauvegarde avec spinner et confirmation. Respect des contraintes RGPD avec gestion granulaire des préférences.
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.

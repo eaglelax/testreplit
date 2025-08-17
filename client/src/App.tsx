@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import SplashScreen from "@/pages/splash-screen";
 import MaintenanceScreen from "@/pages/maintenance-screen";
 import ErrorBoundaryScreen from "@/pages/error-boundary-screen";
+import ConsentScreen from "@/pages/consent-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 function Router() {
@@ -20,6 +21,9 @@ function Router() {
       
       {/* PAGE 3 - ErrorBoundaryScreen */}
       <Route path="/error" component={ErrorBoundaryScreen} />
+      
+      {/* PAGE 4 - ConsentScreen */}
+      <Route path="/consent" component={ConsentScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
