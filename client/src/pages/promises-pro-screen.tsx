@@ -9,6 +9,7 @@ import {
   SparklesIcon
 } from "@heroicons/react/24/outline";
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
+import businessBackgroundUrl from '@assets/10_1755426367363.png';
 
 const PromisesProScreen = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -156,9 +157,18 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
               >
-                {/* Arrière-plan gradient pour la slide ROI */}
+                {/* Image d'arrière-plan avec overlay pour la slide ROI */}
                 {slide.id === 'roi' && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-orange-50 via-purple-50 to-blue-50 opacity-30" />
+                  <>
+                    <div 
+                      className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                      style={{
+                        backgroundImage: `url(${businessBackgroundUrl})`,
+                        filter: 'blur(1px)'
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-br from-purple-600/30 via-orange-500/20 to-blue-600/25" />
+                  </>
                 )}
 
                 {/* Icône principale - Position fixe */}
