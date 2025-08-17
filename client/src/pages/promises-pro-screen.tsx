@@ -108,7 +108,7 @@ const PromisesProScreen = () => {
             zIndex: 1
           }}
         >
-          <div className="absolute inset-0 bg-gray-300/80 backdrop-blur-[1px]"></div>
+          <div className="absolute inset-0 bg-gray-300/90 backdrop-blur-[1px]"></div>
         </div>
       ))}
 
