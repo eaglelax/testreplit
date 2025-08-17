@@ -375,30 +375,34 @@ const ServiceFamiliesScreen = () => {
         </button>
       </motion.div>
 
-      {/* Preview économies Mobile - Repositionné */}
+      {/* Preview économies Mobile - Cercle orange */}
       <motion.div 
-        className="fixed top-4 right-4 sm:top-20 sm:right-6 bg-white rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-xl border border-orange-200 z-40"
+        className="fixed top-4 right-4 sm:top-20 sm:right-6 rounded-full shadow-xl z-40 w-20 h-20 sm:w-24 sm:h-24 flex flex-col items-center justify-center"
+        style={{ 
+          background: 'linear-gradient(135deg, #EC681F, #FF8A4C)',
+          boxShadow: '0 8px 25px rgba(236, 104, 31, 0.4)'
+        }}
         initial={{ opacity: 0, x: 100 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.2, duration: 0.6 }}
       >
-        <div className="text-xs sm:text-sm text-gray-600 mb-1">Économies simulées</div>
+        <div className="text-xs text-white text-center opacity-80 leading-tight mb-1">Économies</div>
         <motion.div 
-          className="text-lg sm:text-2xl font-bold"
-          style={{ color: '#EC681F' }}
+          className="text-sm sm:text-base font-bold text-white text-center leading-tight"
           animate={{ scale: [1, 1.1, 1] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          2,500 FCFA
+          2.5k FCFA
         </motion.div>
-        <div className="text-xs text-gray-500">ce mois-ci</div>
+        <div className="text-xs text-white opacity-60 text-center leading-tight">/mois</div>
       </motion.div>
 
       {/* FontAwesome CSS */}
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
       
       {/* Custom Mobile Styles */}
-      <style jsx>{`
+      <style dangerouslySetInnerHTML={{
+        __html: `
         .scrollbar-hide {
           -ms-overflow-style: none;
           scrollbar-width: none;
@@ -420,7 +424,8 @@ const ServiceFamiliesScreen = () => {
             min-height: 80px;
           }
         }
-      `}</style>
+        `
+      }} />
     </div>
   );
 };
