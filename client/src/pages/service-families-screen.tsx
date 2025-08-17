@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
+import clubOLogo from '@assets/1_1755438778412.png';
 
 interface ServiceFamily {
   id: string;
@@ -124,7 +125,7 @@ const ServiceFamiliesScreen: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <img 
-                src="/attached_assets/1_1755438778412.png"
+                src={clubOLogo}
                 alt="Club O"
                 className="h-8 sm:h-10 w-auto"
               />
