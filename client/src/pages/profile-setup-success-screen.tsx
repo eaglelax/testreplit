@@ -196,23 +196,6 @@ const ProfileSetupSuccessScreen: React.FC = () => {
           transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
         >
           <div className="relative w-30 h-30 bg-white rounded-full border-3 border-purple-600 flex items-center justify-center shadow-lg">
-            {/* Bordure orbitale */}
-            <motion.div
-              className="absolute -inset-1.5 rounded-full"
-              style={{
-                background: 'conic-gradient(from 0deg, #EC681F, #492884, #EC681F)'
-              }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.3 }}
-              transition={{ delay: 0.8 }}
-            >
-              <motion.div
-                className="w-full h-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear", delay: 1.2 }}
-              />
-            </motion.div>
-            
             {/* Checkmark */}
             <motion.div
               initial={{ opacity: 0 }}
