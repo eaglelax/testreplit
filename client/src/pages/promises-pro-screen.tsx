@@ -161,13 +161,15 @@ const PromisesProScreen = () => {
                 {slide.id === 'roi' && (
                   <>
                     <div 
-                      className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                      className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
                       style={{
                         backgroundImage: `url(${businessBackgroundUrl})`,
-                        filter: 'blur(1px)'
+                        filter: 'blur(1px)',
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center center'
                       }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-br from-purple-600/30 via-orange-500/20 to-blue-600/25" />
+                    <div className="fixed inset-0 w-full h-full bg-gradient-to-br from-purple-600/30 via-orange-500/20 to-blue-600/25" />
                   </>
                 )}
 
