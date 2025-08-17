@@ -174,11 +174,10 @@ const ProfileFormParticularScreen: React.FC = () => {
           </motion.div>
         </div>
       </div>
-      
       {/* Formulaire principal */}
       <div className="max-w-md mx-auto px-4 py-8">
         <motion.div 
-          className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8"
+          className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 mt-[119px] mb-[119px]"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
