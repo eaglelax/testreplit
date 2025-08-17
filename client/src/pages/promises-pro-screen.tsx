@@ -8,7 +8,7 @@ import {
   CurrencyDollarIcon,
   SparklesIcon
 } from "@heroicons/react/24/outline";
-import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 15_1755424395837.png';
+import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
 
 const PromisesProScreen = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -95,27 +95,11 @@ const PromisesProScreen = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="w-16 h-16 mx-auto rounded-full bg-club-o-purple flex items-center justify-center relative">
-            <img 
-              src={clubOLogoUrl} 
-              alt="Logo Club O" 
-              className="w-8 h-8 object-contain filter brightness-0 invert"
-            />
-            <motion.div 
-              className="absolute w-1 h-1 bg-club-o-orange rounded-full"
-              animate={{
-                rotate: [0, 360]
-              }}
-              transition={{
-                duration: 4,
-                ease: "linear",
-                repeat: Infinity
-              }}
-              style={{
-                transformOrigin: '50% 30px'
-              }}
-            />
-          </div>
+          <img 
+            src={clubOLogoUrl} 
+            alt="Logo Club O" 
+            className="h-16 object-contain mx-auto"
+          />
         </motion.div>
         
         <motion.h1 
