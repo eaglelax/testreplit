@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Bell, Camera, MapPin, CheckCircle, Shield } from "lucide-react";
+import { Bell, Camera, MapPin, CheckCircle, Shield, Settings } from "lucide-react";
 
 interface Permission {
   id: string;
@@ -112,25 +112,27 @@ const PermissionsScreen = () => {
         {/* Club O Logo */}
         <div className="text-center mb-6 sm:mb-8">
           <motion.div 
-            className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full mb-3 sm:mb-4 bg-club-o-purple relative"
+            className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full mb-3 sm:mb-4"
+            style={{ background: 'rgba(73, 40, 132, 0.1)' }}
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, duration: 0.5, type: "spring", bounce: 0.4 }}
           >
-            <span className="text-white font-bold text-lg sm:text-xl">O</span>
-            <motion.div 
-              className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full absolute ml-4 sm:ml-6 mt-4 sm:mt-6 bg-club-o-orange"
+            <motion.div
               animate={{ 
-                rotate: [0, 180, 360],
-                x: [0, 2, 0, -2, 0]
+                rotate: [0, 360],
               }}
               transition={{ 
-                duration: 3, 
-                ease: "easeInOut", 
+                duration: 8, 
+                ease: "linear", 
                 repeat: Infinity 
               }}
-              data-testid="orbital-dot"
-            />
+            >
+              <Settings 
+                size={screenSize === 'small' ? 24 : 32} 
+                className="text-club-o-purple"
+              />
+            </motion.div>
           </motion.div>
           
           <motion.h1 
