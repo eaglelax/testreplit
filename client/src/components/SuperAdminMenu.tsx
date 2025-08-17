@@ -23,6 +23,7 @@ interface Page {
   status: 'created' | 'placeholder' | 'coming-soon';
   phase: 'MVP' | 'Extension' | 'Optimisation';
   lot: string;
+  slides?: { step: number; name: string; path?: string }[];
 }
 
 const SuperAdminMenu = () => {
@@ -54,8 +55,31 @@ const SuperAdminMenu = () => {
     { path: "/auth/success", name: "PAGE 14 - AuthSuccessScreen", description: "Confirmation authentification", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/services", name: "PAGE 15 - ServiceFamiliesScreen", description: "Présentation 10 familles", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/discovery", name: "PAGE 16 - AppDiscoveryScreen", description: "Navigation libre limitée", status: 'created', phase: 'MVP', lot: "Onboarding" },
-    { path: "/profile/type", name: "PAGE 17 - ProfileTypeScreen", description: "Choix Particulier/Professionnel", status: 'created', phase: 'MVP', lot: "Onboarding" },
-    { path: "/profile/setup-particulier", name: "PAGE 18 - ProfileFormParticularScreen", description: "Formulaire profil particulier 4 étapes", status: 'created', phase: 'MVP', lot: "Onboarding" },
+    { 
+      path: "/profile/type", 
+      name: "PAGE 17 - ProfileTypeScreen", 
+      description: "Choix Particulier/Professionnel", 
+      status: 'created', 
+      phase: 'MVP', 
+      lot: "Onboarding",
+      slides: [
+        { step: 1, name: "Sélection profil", path: "/profile/type" }
+      ]
+    },
+    { 
+      path: "/profile/setup-particulier", 
+      name: "PAGE 18 - ProfileFormParticularScreen", 
+      description: "Formulaire profil particulier 4 étapes", 
+      status: 'created', 
+      phase: 'MVP', 
+      lot: "Onboarding",
+      slides: [
+        { step: 1, name: "Identité", path: "/profile/setup-particulier?step=1" },
+        { step: 2, name: "Contact", path: "/profile/setup-particulier?step=2" },
+        { step: 3, name: "Adresse", path: "/profile/setup-particulier?step=3" },
+        { step: 4, name: "Préférences", path: "/profile/setup-particulier?step=4" }
+      ]
+    },
     { path: "/profile/setup-pro", name: "ProfileFormProScreen", description: "Formulaire profil professionnel", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/create-pin", name: "PinCreationScreen", description: "Création PIN 4 chiffres", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/create-pin-pro", name: "PinCreationProScreen", description: "PIN renforcé professionnel", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
@@ -432,7 +456,28 @@ const SuperAdminMenu = () => {
                                 }`}>
                                   {page.description.substring(0, 20)}...
                                 </p>
+                                
+                                {/* Étapes pour ProfileFormParticularScreen */}
+                                {page.slides && page.slides.length > 1 && (
+                                  <div className="mt-1 text-xs">
+                                    <div className="flex flex-wrap gap-1">
+                                      {page.slides.map((slide) => (
+                                        <button
+                                          key={slide.step}
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            navigateTo(slide.path || page.path);
+                                          }}
+                                          className="px-1 py-0.5 bg-gray-600 hover:bg-purple-600 rounded text-white text-xs transition-colors"
+                                        >
+                                          {slide.step}
+                                        </button>
+                                      ))}
+                                    </div>
+                                  </div>
+                                )}
                               </motion.button>
+
                             ))}
                         </div>
                       </div>

@@ -23,7 +23,15 @@ interface FormData {
 
 const ProfileFormParticularScreen: React.FC = () => {
   const [, setLocation] = useLocation();
-  const [currentStep, setCurrentStep] = useState(1);
+  
+  // Récupérer l'étape depuis l'URL
+  const getStepFromURL = () => {
+    const params = new URLSearchParams(window.location.search);
+    const stepParam = params.get('step');
+    return stepParam ? parseInt(stepParam, 10) : 1;
+  };
+  
+  const [currentStep, setCurrentStep] = useState(getStepFromURL());
   const [formData, setFormData] = useState<FormData>({
     firstName: '',
     lastName: '',
@@ -64,7 +72,10 @@ const ProfileFormParticularScreen: React.FC = () => {
   const nextStep = () => {
     if (validateStep(currentStep)) {
       if (currentStep < 4) {
-        setCurrentStep(currentStep + 1);
+        const newStep = currentStep + 1;
+        setCurrentStep(newStep);
+        // Mettre à jour l'URL pour refléter l'étape
+        window.history.pushState({}, '', `/profile/setup-particulier?step=${newStep}`);
       } else {
         handleSubmit();
       }
@@ -73,9 +84,22 @@ const ProfileFormParticularScreen: React.FC = () => {
 
   const prevStep = () => {
     if (currentStep > 1) {
-      setCurrentStep(currentStep - 1);
+      const newStep = currentStep - 1;
+      setCurrentStep(newStep);
+      // Mettre à jour l'URL pour refléter l'étape
+      window.history.pushState({}, '', `/profile/setup-particulier?step=${newStep}`);
     }
   };
+
+  // Écouter les changements d'URL pour synchroniser l'étape
+  React.useEffect(() => {
+    const handlePopState = () => {
+      setCurrentStep(getStepFromURL());
+    };
+    
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const handleInputChange = (field: keyof FormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
