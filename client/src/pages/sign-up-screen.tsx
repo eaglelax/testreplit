@@ -60,8 +60,7 @@ const SignUpScreen = () => {
           />
         ))}
       </div>
-
-      <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8 max-w-md">
+      <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8 max-w-md mt-[87px] mb-[87px]">
         {/* Header avec logo */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
