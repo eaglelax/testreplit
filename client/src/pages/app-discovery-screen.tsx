@@ -5,6 +5,7 @@ import {
   InformationCircleIcon
 } from '@heroicons/react/24/outline';
 import { FireIcon } from '@heroicons/react/24/solid';
+import clubOLogo from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755442663888.png';
 
 const AppDiscoveryScreen: React.FC = () => {
   const [, setLocation] = useLocation();
@@ -237,12 +238,11 @@ const AppDiscoveryScreen: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
         >
-          <div className="relative w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center"
-               style={{ backgroundColor: '#492884' }}>
-            <span className="text-white font-bold text-lg">O</span>
-            <div 
-              className="absolute w-3 h-3 rounded-full transform translate-x-6 -translate-y-6"
-              style={{ backgroundColor: '#EC681F' }}
+          <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+            <img 
+              src={clubOLogo}
+              alt="Club O"
+              className="h-16 w-auto"
             />
           </div>
           <h1 className="font-bold text-2xl text-gray-900 mb-2">Découvrez Club O</h1>
