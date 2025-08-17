@@ -265,7 +265,7 @@ const AppDiscoveryScreen: React.FC = () => {
               >
               {/* Badge "Premium requis" pour les services verrouillés */}
               {!service.accessible && (
-                <div className="absolute top-1 left-1 bg-gray-500 text-white text-xs px-1.5 py-0.5 rounded text-xs z-10">
+                <div className="absolute top-1 left-1 text-white text-xs px-1.5 py-0.5 rounded text-xs z-10" style={{ backgroundColor: '#EC681F' }}>
                   Premium
                 </div>
               )}
