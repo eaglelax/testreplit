@@ -10,6 +10,7 @@ import {
   StarIcon
 } from "@heroicons/react/24/outline";
 import { useLocation } from "wouter";
+import clubOLogoUrl from '@assets/1_1755464693910.png';
 
 
 const SubscriptionPlansScreen = () => {
@@ -135,7 +136,13 @@ const SubscriptionPlansScreen = () => {
       >
         <div className="max-w-6xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center">
+            <div className="flex items-center space-x-3">
+              {/* Logo Club O standardized */}
+              <img 
+                src={clubOLogoUrl} 
+                alt="Club O Logo" 
+                className="w-24 h-24 object-contain scale-150"
+              />
               <div>
                 <p className="text-lg font-inter font-medium text-gray-700">Choisissez votre plan</p>
               </div>
