@@ -7,7 +7,7 @@ import {
   ShieldCheckIcon
 } from '@heroicons/react/24/outline';
 import { CheckIcon } from '@heroicons/react/24/solid';
-import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755421580168.png';
+import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 15_1755424395837.png';
 import economiesBackgroundMobileUrl from '@assets/economies_mobile_optimized.png';
 import economiesBackgroundTabletUrl from '@assets/economies_tablet_optimized.png';
 import economiesBackgroundDesktopUrl from '@assets/economies_desktop_optimized.png';
@@ -89,26 +89,12 @@ const PromisesParticularScreen = () => {
       {/* Header avec logo Club O */}
       <header className="absolute top-0 left-0 right-0 z-10 p-6">
         <div className="flex justify-between items-center">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 relative">
-              <img 
-                src={clubOLogoUrl} 
-                alt="Logo Club O" 
-                className="w-full h-full object-contain"
-              />
-              <motion.div 
-                className="absolute -bottom-1 -right-1 w-3 h-3 bg-club-o-orange rounded-full"
-                animate={{
-                  rotate: [0, 360]
-                }}
-                transition={{
-                  duration: 4,
-                  ease: "linear",
-                  repeat: Infinity
-                }}
-              />
-            </div>
-            <span className="font-manrope font-bold text-lg text-club-o-purple">leclub</span>
+          <div className="flex items-center">
+            <img 
+              src={clubOLogoUrl} 
+              alt="Logo Club O" 
+              className="h-8 object-contain"
+            />
           </div>
           <div className="text-gray-500 font-inter text-sm">1/3</div>
         </div>
