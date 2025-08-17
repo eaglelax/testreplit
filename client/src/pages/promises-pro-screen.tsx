@@ -9,7 +9,6 @@ import {
   SparklesIcon
 } from "@heroicons/react/24/outline";
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
-import businessBackgroundUrl from '@assets/10_1755426367363.png';
 
 const PromisesProScreen = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -157,41 +156,7 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
               >
-                {/* Arrière-plan avec image et overlay comme page 9 */}
-                {slide.id === 'roi' && (
-                  <>
-                    {/* Image de fond responsive mobile-first */}
-                    <div 
-                      className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat sm:hidden h-full"
-                      style={{
-                        backgroundImage: `url(${businessBackgroundUrl})`,
-                        filter: 'blur(1px)',
-                        backgroundSize: 'cover',
-                        minHeight: '100vh'
-                      }}
-                    />
-                    <div 
-                      className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden h-full"
-                      style={{
-                        backgroundImage: `url(${businessBackgroundUrl})`,
-                        filter: 'blur(1px)',
-                        backgroundSize: 'cover',
-                        minHeight: '100vh'
-                      }}
-                    />
-                    <div 
-                      className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat hidden md:block h-full"
-                      style={{
-                        backgroundImage: `url(${businessBackgroundUrl})`,
-                        filter: 'blur(1px)',
-                        backgroundSize: 'cover',
-                        minHeight: '100vh'
-                      }}
-                    />
-                    
 
-                  </>
-                )}
 
                 {/* Icône principale - Position fixe */}
                 <div className="absolute top-0 left-1/2 transform -translate-x-1/2">
