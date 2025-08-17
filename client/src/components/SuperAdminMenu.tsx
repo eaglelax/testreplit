@@ -138,21 +138,14 @@ const SuperAdminMenu = () => {
 
   return (
     <>
-      {/* Zone de contraintes pour le drag */}
-      <div ref={constraintsRef} className="fixed inset-0 pointer-events-none z-40" />
-      
       {/* Bouton flottant SUPER ADMIN déplaçable */}
       <motion.button
         drag
-        dragConstraints={constraintsRef}
         dragElastic={0.1}
         dragMomentum={false}
-        initial={{ x: position.x, y: position.y }}
-        onDragEnd={(event, info) => {
-          setPosition({ x: info.offset.x, y: info.offset.y });
-        }}
+        initial={{ x: 16, y: 16 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed z-50 bg-red-600 hover:bg-red-700 text-white p-3 rounded-full shadow-lg transition-colors cursor-move pointer-events-auto"
+        className="fixed top-4 left-4 z-50 bg-red-600 hover:bg-red-700 text-white p-3 rounded-full shadow-lg transition-colors cursor-move"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         whileDrag={{ scale: 1.05 }}
