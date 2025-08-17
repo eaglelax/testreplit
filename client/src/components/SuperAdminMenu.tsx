@@ -27,7 +27,7 @@ interface Page {
 
 const SuperAdminMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [, setLocation] = useLocation();
+  const [currentLocation, setLocation] = useLocation();
   const [position, setPosition] = useState({ x: 16, y: 16 });
   const dragControls = useDragControls();
   const constraintsRef = useRef(null);
@@ -48,7 +48,7 @@ const SuperAdminMenu = () => {
     { path: "/welcome", name: "PAGE 8 - WelcomeScreen", description: "Page d'accueil première visite", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/promesses-particulier", name: "PAGE 9 - PromisesParticularScreen", description: "Promesses pour particuliers", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/promesses-pro", name: "PAGE 10 - PromisesProScreen", description: "Promesses pour professionnels", status: 'created', phase: 'MVP', lot: "Onboarding" },
-    { path: "/permissions/notifications", name: "PAGE 11 - NotificationPermissionScreen", description: "Autorisation notifications", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/permissions/notifications", name: "PAGE 11 - NotificationPermissionScreen", description: "Autorisation notifications", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/register", name: "PAGE 12 - SignUpScreen", description: "Création compte", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/verify-otp", name: "PAGE 13 - OTPVerificationScreen", description: "Vérification code SMS", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/success", name: "AuthSuccessScreen", description: "Confirmation authentification", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
@@ -303,6 +303,10 @@ const SuperAdminMenu = () => {
     setIsOpen(false);
   };
 
+  const isActivePage = (pagePath: string) => {
+    return currentLocation === pagePath;
+  };
+
   const getStatusColor = (status: Page['status']) => {
     switch (status) {
       case 'created': return 'text-green-400';
@@ -403,19 +407,29 @@ const SuperAdminMenu = () => {
                               <motion.button
                                 key={page.path}
                                 onClick={() => navigateTo(page.path)}
-                                className="w-full text-left p-1 rounded bg-gray-800 hover:bg-gray-700 transition-colors group"
+                                className={`w-full text-left p-1 rounded transition-colors group ${
+                                  isActivePage(page.path) 
+                                    ? 'bg-club-o-orange border-l-2 border-club-o-orange shadow-lg' 
+                                    : 'bg-gray-800 hover:bg-gray-700'
+                                }`}
                                 whileHover={{ x: 2 }}
                                 data-testid={`admin-nav-${page.path.replace(/\//g, '-')}`}
                               >
                                 <div className="flex items-center gap-1">
-                                  <span className={`text-xs ${getStatusColor(page.status)}`}>
+                                  <span className={`text-xs ${
+                                    isActivePage(page.path) ? 'text-white' : getStatusColor(page.status)
+                                  }`}>
                                     {getStatusBadge(page.status)}
                                   </span>
-                                  <span className="font-medium text-xs truncate group-hover:text-white">
+                                  <span className={`font-medium text-xs truncate ${
+                                    isActivePage(page.path) ? 'text-white font-bold' : 'group-hover:text-white'
+                                  }`}>
                                     {page.name.replace('Screen', '')}
                                   </span>
                                 </div>
-                                <p className="text-xs text-gray-400 group-hover:text-gray-300 truncate">
+                                <p className={`text-xs truncate ${
+                                  isActivePage(page.path) ? 'text-orange-100' : 'text-gray-400 group-hover:text-gray-300'
+                                }`}>
                                   {page.description.substring(0, 20)}...
                                 </p>
                               </motion.button>
