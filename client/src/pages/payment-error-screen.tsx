@@ -31,7 +31,7 @@ const PaymentErrorScreen = () => {
   const paymentMethods = [
     { id: 'wave', name: 'Wave', color: 'bg-blue-500', letter: 'W', logo: 'wave' },
     { id: 'orange', name: 'Orange', color: 'bg-white', letter: 'O', logo: 'orange' },
-    { id: 'mtn', name: 'MTN', color: 'bg-yellow-500', letter: 'M', logo: null },
+    { id: 'mtn', name: 'MTN', color: 'bg-yellow-400', letter: 'M', logo: 'mtn' },
     { id: 'visa', name: 'Visa', color: 'bg-blue-700', letter: 'V', logo: null }
   ];
 
@@ -84,6 +84,25 @@ const PaymentErrorScreen = () => {
       <path d="M15 45 L45 15 L35 15 L35 5 L55 5 L55 25 L45 25 L15 55 Z" fill="black"/>
       {/* Flèche orange */}
       <path d="M45 15 L75 15 L75 5 L85 20 L75 35 L75 25 L45 25 Z" fill="#FF6600"/>
+    </svg>
+  );
+
+  const MtnLogo = () => (
+    <svg width="20" height="20" viewBox="0 0 100 100" className="text-teal-600">
+      {/* Téléphone principal */}
+      <rect x="30" y="20" width="25" height="45" rx="3" fill="white" stroke="#2D7D7D" strokeWidth="2"/>
+      {/* Écran */}
+      <rect x="32" y="25" width="21" height="20" fill="#2D7D7D"/>
+      {/* CFA dans l'écran */}
+      <text x="42.5" y="37" fontSize="6" fill="white" textAnchor="middle" fontWeight="bold">CFA</text>
+      {/* Boutons */}
+      <circle cx="39" cy="55" r="1.5" fill="#2D7D7D"/>
+      <circle cx="45" cy="55" r="1.5" fill="#2D7D7D"/>
+      {/* Cartes en arrière-plan */}
+      <rect x="45" y="15" width="20" height="30" rx="2" fill="#2D7D7D" opacity="0.8"/>
+      <rect x="50" y="10" width="20" height="30" rx="2" fill="black" opacity="0.6"/>
+      {/* Section rouge */}
+      <rect x="32" y="50" width="21" height="8" fill="#E53E3E"/>
     </svg>
   );
 
@@ -196,6 +215,8 @@ const PaymentErrorScreen = () => {
                       <WaveLogo />
                     ) : method.logo === 'orange' ? (
                       <OrangeLogo />
+                    ) : method.logo === 'mtn' ? (
+                      <MtnLogo />
                     ) : (
                       <span className="text-white text-xs font-bold">{method.letter}</span>
                     )}
