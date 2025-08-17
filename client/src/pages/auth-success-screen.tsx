@@ -72,34 +72,7 @@ const AuthSuccessScreen = () => {
       tabIndex={0}
       data-testid="auth-success-screen"
     >
-      {/* Particules orbitales */}
-      <div className="absolute top-1/2 left-1/2">
-        {[...Array(5)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-club-o-orange rounded-full opacity-80"
-            style={{
-              top: "50%",
-              left: "50%",
-            }}
-            animate={{
-              rotate: 360,
-            }}
-            transition={{
-              duration: 4 - i * 0.5,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          >
-            <div 
-              className="w-1 h-1 bg-club-o-orange rounded-full"
-              style={{
-                transform: `translateX(${100 + i * 20}px)`,
-              }}
-            />
-          </motion.div>
-        ))}
-      </div>
+
 
       {/* Container principal */}
       <div className="text-center relative z-10">
