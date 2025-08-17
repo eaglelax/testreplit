@@ -9,6 +9,18 @@ Development approach: Create pages only when user provides specific code and ins
 Mobile optimization: Always prioritize mobile-first responsive design for all pages and future development.
 Image optimization: All images must be optimized with responsive variants (mobile 414x896, tablet 768x1024, desktop 1920x1080) with progressive quality (75%, 80%, 85%) and metadata stripped for fastest loading times.
 
+## Club O Service Families (DÉFINITIF - 10 familles officielles)
+1. Restauration
+2. Hébergement  
+3. Supermarché & Marché
+4. Bien-être & Beauté
+5. By Night (bars, clubs, sorties nocturnes)
+6. Construction / Matériaux
+7. Automobile
+8. Électroménager
+9. Vêtements / Mode
+10. Événementiel (Event)
+
 # System Architecture
 
 ## Frontend Architecture
