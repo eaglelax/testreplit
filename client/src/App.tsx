@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import SplashScreen from "@/pages/splash-screen";
 import MaintenanceScreen from "@/pages/maintenance-screen";
+import ErrorBoundaryScreen from "@/pages/error-boundary-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 function Router() {
@@ -16,6 +17,9 @@ function Router() {
       
       {/* PAGE 2 - MaintenanceScreen */}
       <Route path="/maintenance" component={MaintenanceScreen} />
+      
+      {/* PAGE 3 - ErrorBoundaryScreen */}
+      <Route path="/error" component={ErrorBoundaryScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

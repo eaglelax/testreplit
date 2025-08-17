@@ -10,6 +10,8 @@ Club O is a premium services application that provides users with a unified plat
 
 - **Page 2 - MaintenanceScreen** (August 17, 2025): Page de maintenance Club O entièrement fonctionnelle convertie depuis HTML vers React TypeScript. Interface responsive avec logo, statut des services, timer de vérification automatique, boutons d'action avec animations Framer Motion. Gestion des états isRetrying et timeAgo avec mise à jour en temps réel. Animations pulse-glow pour les éléments interactifs.
 
+- **Page 3 - ErrorBoundaryScreen** (August 17, 2025): Page de gestion d'erreurs critiques convertie depuis HTML vers React TypeScript. Interface avec icône triangle d'alerte animée, panel de débogage extensible, copie des informations techniques, boutons de rechargement et retour avec animations Framer Motion. Feedback haptique intégré et support technique accessible.
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
