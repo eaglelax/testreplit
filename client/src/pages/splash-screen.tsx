@@ -62,7 +62,7 @@ const SplashScreen = () => {
 
   return (
     <div 
-      className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-8 bg-club-o-bg"
+      className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-4 sm:px-8 bg-club-o-bg"
       data-testid="splash-container"
     >
       {/* Container centré pour logo + texte */}
@@ -79,7 +79,7 @@ const SplashScreen = () => {
             <img 
               src={logoClubO}
               alt="Club O - leclub"
-              className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw] mt-[-73px] mb-[-73px]"
+              className="w-[280px] h-auto sm:w-[400px] md:w-[512px] lg:w-[640px] xl:w-[768px] drop-shadow-2xl max-w-[85vw] sm:max-w-[90vw] mt-[-40px] mb-[-40px] sm:mt-[-60px] sm:mb-[-60px] md:mt-[-73px] md:mb-[-73px]"
             />
             {/* Effet pulse comme un battement de cœur */}
             <motion.div
@@ -108,7 +108,7 @@ const SplashScreen = () => {
           className="text-center space-y-3"
           data-testid="welcome-message"
         >
-          <h1 className="text-white text-2xl md:text-3xl font-manrope font-bold">
+          <h1 className="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl font-manrope font-bold px-4">
             Bienvenue dans Le Club O
           </h1>
         </motion.div>
@@ -119,7 +119,7 @@ const SplashScreen = () => {
             initial="hidden"
             animate="visible"
             variants={buttonVariants}
-            className="mt-8 bg-club-o-orange hover:bg-club-o-orange/80 text-white px-8 py-3 rounded-full font-manrope font-semibold text-lg transition-colors shadow-lg"
+            className="mt-6 sm:mt-8 bg-club-o-orange hover:bg-club-o-orange/80 text-white px-6 py-2.5 sm:px-8 sm:py-3 rounded-full font-manrope font-semibold text-base sm:text-lg transition-colors shadow-lg"
             data-testid="skip-button"
           >
             PASSER
@@ -127,8 +127,8 @@ const SplashScreen = () => {
         )}
       </div>
       {/* Barre de progression */}
-      <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 w-80 max-w-[90vw]">
-        <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden mb-4">
+      <div className="absolute bottom-16 sm:bottom-20 left-1/2 transform -translate-x-1/2 w-64 sm:w-80 max-w-[85vw] sm:max-w-[90vw]">
+        <div className="w-full h-1.5 sm:h-2 bg-white/20 rounded-full overflow-hidden mb-3 sm:mb-4">
           <motion.div
             className="h-full bg-gradient-to-r from-club-o-purple to-club-o-orange rounded-full"
             initial={{ width: "0%" }}
@@ -137,7 +137,7 @@ const SplashScreen = () => {
             data-testid="progress-bar"
           />
         </div>
-        <div className="text-center text-white/60 text-sm font-inter">
+        <div className="text-center text-white/60 text-xs sm:text-sm font-inter">
           Chargement en cours...
         </div>
       </div>

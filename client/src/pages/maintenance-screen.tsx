@@ -53,14 +53,14 @@ const MaintenanceScreen = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-club-o-bg">
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-5 bg-club-o-bg">
       <div className="w-full max-w-md">
         {/* Card principale */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="bg-white rounded-3xl shadow-lg p-8 text-center"
+          className="bg-white rounded-3xl shadow-lg p-6 sm:p-8 text-center"
           style={{
             boxShadow: '0 4px 16px rgba(73, 40, 132, 0.15), 0 0 0 1px rgba(73, 40, 132, 0.1)',
             animation: 'pulse-glow 3s ease-in-out infinite'
@@ -95,12 +95,12 @@ const MaintenanceScreen = () => {
           </div>
           
           {/* Titre */}
-          <h1 className="text-2xl font-bold text-gray-900 mb-4 font-manrope">
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 font-manrope">
             Maintenance en cours
           </h1>
           
           {/* Description */}
-          <p className="text-gray-600 text-base leading-6 mb-6 max-w-sm mx-auto font-inter">
+          <p className="text-gray-600 text-sm sm:text-base leading-5 sm:leading-6 mb-6 max-w-xs sm:max-w-sm mx-auto font-inter px-2">
             Nous mettons à jour Club O pour vous offrir une expérience encore meilleure. La reprise du service est imminente.
           </p>
           
@@ -135,7 +135,7 @@ const MaintenanceScreen = () => {
           </div>
           
           {/* Informations de statut */}
-          <div className="text-sm text-gray-500 mb-6 space-y-2 font-inter">
+          <div className="text-xs sm:text-sm text-gray-500 mb-6 space-y-1 sm:space-y-2 font-inter">
             <div className="flex items-center justify-center">
               <span>Maintenance en cours</span>
               <motion.span 
@@ -151,7 +151,7 @@ const MaintenanceScreen = () => {
           {/* Actions */}
           <div className="space-y-3 mb-6">
             <motion.button 
-              className="w-full h-12 bg-club-o-purple hover:bg-club-o-orange text-white rounded-xl font-semibold text-base flex items-center justify-center transition-all duration-150 font-inter"
+              className="w-full h-11 sm:h-12 bg-club-o-purple hover:bg-club-o-orange text-white rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center transition-all duration-150 font-inter"
               onClick={retryConnection}
               disabled={isRetrying}
               whileHover={{ scale: 1.02 }}
@@ -182,7 +182,7 @@ const MaintenanceScreen = () => {
               )}
             </motion.button>
             <motion.button 
-              className="w-full h-12 bg-transparent text-club-o-purple border-2 border-club-o-purple hover:bg-club-o-purple hover:text-white rounded-xl font-semibold text-base transition-all duration-150 font-inter"
+              className="w-full h-11 sm:h-12 bg-transparent text-club-o-purple border-2 border-club-o-purple hover:bg-club-o-purple hover:text-white rounded-xl font-semibold text-sm sm:text-base transition-all duration-150 font-inter"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               data-testid="contact-button"
@@ -192,7 +192,7 @@ const MaintenanceScreen = () => {
           </div>
           
           {/* Footer */}
-          <div className="text-xs text-gray-400 leading-5 font-inter">
+          <div className="text-xs text-gray-400 leading-4 sm:leading-5 font-inter text-center px-2">
             Merci pour votre patience • Support disponible 24/7
           </div>
           

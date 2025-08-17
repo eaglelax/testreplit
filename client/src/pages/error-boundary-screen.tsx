@@ -58,7 +58,7 @@ Stack: ErrorBoundary.componentDidCatch()
 
   return (
     <div 
-      className="min-h-screen bg-club-o-bg flex items-center justify-center p-4 font-inter"
+      className="min-h-screen bg-club-o-bg flex items-center justify-center p-4 sm:p-5 font-inter"
       style={{
         background: "radial-gradient(ellipse at center, hsl(256, 52%, 12%) 0%, hsl(256, 50%, 8%) 100%)"
       }}
@@ -73,7 +73,7 @@ Stack: ErrorBoundary.componentDidCatch()
             duration: 0.6, 
             ease: [0.68, -0.55, 0.265, 1.55]
           }}
-          className="bg-white rounded-3xl p-8 text-center shadow-2xl"
+          className="bg-white rounded-3xl p-6 sm:p-8 text-center shadow-2xl"
           style={{ 
             boxShadow: "0 20px 64px rgba(73, 40, 132, 0.15)" 
           }}
@@ -92,7 +92,7 @@ Stack: ErrorBoundary.componentDidCatch()
             }}
           >
             <motion.svg 
-              className="w-16 h-16 md:w-18 md:h-18 mx-auto text-club-o-orange"
+              className="w-12 h-12 sm:w-16 sm:h-16 md:w-18 md:h-18 mx-auto text-club-o-orange"
               fill="currentColor" 
               viewBox="0 0 24 24"
               animate={{
@@ -115,7 +115,7 @@ Stack: ErrorBoundary.componentDidCatch()
           
           {/* Title */}
           <motion.h1 
-            className="font-manrope font-bold text-2xl md:text-3xl text-gray-900 mb-4"
+            className="font-manrope font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-900 mb-3 sm:mb-4"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.5 }}
@@ -126,7 +126,7 @@ Stack: ErrorBoundary.componentDidCatch()
           
           {/* Subtitle */}
           <motion.p 
-            className="font-inter text-base md:text-lg text-gray-600 mb-8 leading-relaxed"
+            className="font-inter text-sm sm:text-base md:text-lg text-gray-600 mb-6 sm:mb-8 leading-relaxed px-2"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.5 }}
@@ -143,7 +143,7 @@ Stack: ErrorBoundary.componentDidCatch()
             transition={{ delay: 0.6, duration: 0.5 }}
           >
             <motion.button 
-              className="w-full h-12 bg-club-o-purple hover:bg-club-o-orange text-white rounded-xl font-medium text-base transition-all duration-150 flex items-center justify-center"
+              className="w-full h-11 sm:h-12 bg-club-o-purple hover:bg-club-o-orange text-white rounded-xl font-medium text-sm sm:text-base transition-all duration-150 flex items-center justify-center"
               onClick={reloadApp}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -156,7 +156,7 @@ Stack: ErrorBoundary.componentDidCatch()
             </motion.button>
             
             <motion.button 
-              className="w-full h-12 border-2 border-club-o-purple text-club-o-purple bg-transparent hover:bg-club-o-purple hover:text-white rounded-xl font-medium text-base transition-all duration-150"
+              className="w-full h-11 sm:h-12 border-2 border-club-o-purple text-club-o-purple bg-transparent hover:bg-club-o-purple hover:text-white rounded-xl font-medium text-sm sm:text-base transition-all duration-150"
               onClick={goBack}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
