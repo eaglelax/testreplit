@@ -252,9 +252,7 @@ const AppDiscoveryScreen: React.FC = () => {
             />
           </div>
           <h1 className="font-bold text-2xl mb-2 text-[#ec691d]">Découvrez nos services</h1>
-          <p className="text-gray-600 text-sm leading-relaxed">
-            Explorez nos services premium et découvrez les économies qui vous attendent
-          </p>
+          <p className="text-gray-600 text-sm leading-relaxed">Aperçu gratuit - Inscrivez-vous pour débloquer tout</p>
         </motion.div>
 
         {/* Services Preview Grid */}
