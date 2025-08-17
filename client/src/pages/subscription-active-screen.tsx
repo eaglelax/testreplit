@@ -17,7 +17,7 @@ const SubscriptionActiveScreen = () => {
     const timer = setTimeout(() => {
       setShowConfetti(true);
       createConfetti();
-    }, 500);
+    }, 800);
 
     return () => clearTimeout(timer);
   }, []);
@@ -27,21 +27,33 @@ const SubscriptionActiveScreen = () => {
     const container = document.getElementById('confetti-container');
     if (!container) return;
 
-    for (let i = 0; i < 50; i++) {
+    // Réduire le nombre de confettis pour éviter les problèmes de performance
+    for (let i = 0; i < 25; i++) {
       const confetti = document.createElement('div');
       confetti.className = 'absolute w-2 h-2 rounded-full pointer-events-none';
       confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
       confetti.style.left = Math.random() * 100 + '%';
-      confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
-      confetti.style.animationDelay = Math.random() * 2 + 's';
-      confetti.style.animation = 'confettiFall linear infinite';
+      confetti.style.top = '-20px';
+      confetti.style.zIndex = '20';
+      
+      // Animation simplifiée
+      const duration = Math.random() * 2 + 3; // 3-5 secondes
+      const delay = Math.random() * 1; // 0-1 seconde de délai
+      
+      confetti.style.animation = `confettiFall ${duration}s linear ${delay}s 1 forwards`;
       
       container.appendChild(confetti);
       
       // Nettoyer après l'animation
       setTimeout(() => {
-        confetti.remove();
-      }, 5000);
+        try {
+          if (confetti && confetti.parentNode) {
+            confetti.parentNode.removeChild(confetti);
+          }
+        } catch (e) {
+          // Ignorer les erreurs de nettoyage
+        }
+      }, (duration + delay + 1) * 1000);
     }
   };
 
@@ -76,26 +88,44 @@ const SubscriptionActiveScreen = () => {
           {/* Icône de succès avec effet orbital */}
           <div className="text-center mb-8">
             <motion.div 
-              className="inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 lg:w-30 lg:h-30 bg-club-o-purple rounded-full relative"
-              initial={{ scale: 0, rotate: 0 }}
-              animate={{ scale: 1, rotate: 360 }}
+              className="relative inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
               transition={{ duration: 0.8, delay: 0.2, type: "spring", stiffness: 200 }}
             >
-              {/* Effet orbital */}
-              <motion.div 
-                className="absolute inset-0 rounded-full border-2 border-transparent"
-                style={{
-                  background: 'conic-gradient(from 0deg, #492884, #EC681F, #492884)',
-                  padding: '2px',
-                  margin: '-2px'
-                }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-              >
-                <div className="w-full h-full bg-white rounded-full"></div>
-              </motion.div>
+              {/* Cercle principal */}
+              <div className="w-full h-full bg-club-o-purple rounded-full flex items-center justify-center relative z-10">
+                <CheckCircleIcon className="w-10 h-10 md:w-12 md:h-12 text-white" />
+              </div>
               
-              <CheckCircleIcon className="w-10 h-10 md:w-12 md:h-12 lg:w-16 lg:h-16 text-white relative z-10" />
+              {/* Effet orbital simplifié */}
+              <motion.div 
+                className="absolute inset-0 w-full h-full rounded-full border-4 border-club-o-orange opacity-60"
+                animate={{ 
+                  scale: [1, 1.2, 1],
+                  opacity: [0.6, 0.2, 0.6] 
+                }}
+                transition={{ 
+                  duration: 2, 
+                  repeat: Infinity, 
+                  ease: "easeInOut" 
+                }}
+              />
+              
+              {/* Deuxième cercle orbital */}
+              <motion.div 
+                className="absolute inset-0 w-full h-full rounded-full border-2 border-club-o-purple opacity-40"
+                animate={{ 
+                  scale: [1, 1.3, 1],
+                  opacity: [0.4, 0.1, 0.4] 
+                }}
+                transition={{ 
+                  duration: 2.5, 
+                  repeat: Infinity, 
+                  ease: "easeInOut",
+                  delay: 0.5 
+                }}
+              />
             </motion.div>
           </div>
           
