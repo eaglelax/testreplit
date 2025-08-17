@@ -95,8 +95,8 @@ const UserProfileScreen = () => {
       title: "Transactions",
       value: "142",
       description: "Ce mois",
-      iconBg: "bg-purple-50",
-      iconColor: "text-club-o-purple"
+      iconBg: "bg-orange-50",
+      iconColor: "text-club-o-orange"
     },
     {
       icon: UsersIcon,
@@ -133,12 +133,7 @@ const UserProfileScreen = () => {
   ];
 
   return (
-    <div 
-      className="min-h-screen"
-      style={{
-        background: `radial-gradient(circle at center, #492884, #1C1636)`
-      }}
-    >
+    <div className="min-h-screen bg-white">
       {/* Header */}
       <motion.header 
         className="bg-white/95 backdrop-blur-sm shadow-sm sticky top-0 z-40"
@@ -156,7 +151,7 @@ const UserProfileScreen = () => {
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.2, type: "spring" }}
               >
-                <div className="w-20 h-20 bg-club-o-purple rounded-full flex items-center justify-center text-white font-bold text-2xl border-4 border-club-o-orange">
+                <div className="w-20 h-20 bg-club-o-orange rounded-full flex items-center justify-center text-white font-bold text-2xl border-4 border-club-o-orange">
                   JD
                 </div>
                 {/* Badge Plan */}
@@ -197,8 +192,8 @@ const UserProfileScreen = () => {
               transition={{ duration: 0.5, delay: 0.6 }}
             >
               <motion.div 
-                className="bg-club-o-purple text-white px-4 py-2 rounded-lg shadow-lg"
-                animate={{ boxShadow: ['0 0 20px rgba(73, 40, 132, 0.3)', '0 0 30px rgba(73, 40, 132, 0.6)', '0 0 20px rgba(73, 40, 132, 0.3)'] }}
+                className="bg-club-o-orange text-white px-4 py-2 rounded-lg shadow-lg"
+                animate={{ boxShadow: ['0 0 20px rgba(236, 104, 31, 0.3)', '0 0 30px rgba(236, 104, 31, 0.6)', '0 0 20px rgba(236, 104, 31, 0.3)'] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
                 <div className="text-sm font-semibold">Plan Professionnel</div>
@@ -228,8 +223,8 @@ const UserProfileScreen = () => {
           transition={{ duration: 0.6, delay: 0.4 }}
         >
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-manrope font-semibold text-white">Sous-comptes</h2>
-            <span className="text-sm text-gray-300">4 comptes actifs</span>
+            <h2 className="text-xl font-manrope font-semibold text-gray-900">Sous-comptes</h2>
+            <span className="text-sm text-gray-600">4 comptes actifs</span>
           </div>
           
           {/* Cards sous-comptes swipables */}
@@ -292,7 +287,7 @@ const UserProfileScreen = () => {
                     <>
                       <button 
                         onClick={() => handleSubAccountAction('modify', account.name)}
-                        className="flex-1 bg-club-o-purple text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-opacity-90 transition-colors"
+                        className="flex-1 bg-club-o-orange text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-opacity-90 transition-colors"
                         data-testid={`modify-${account.id}`}
                       >
                         {account.id === 'lucas' ? 'Gérer' : 'Modifier'}
@@ -309,7 +304,7 @@ const UserProfileScreen = () => {
                     <>
                       <button 
                         onClick={() => handleSubAccountAction('reactivate', account.name)}
-                        className="flex-1 bg-green-600 text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors"
+                        className="flex-1 bg-club-o-orange text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-opacity-90 transition-colors"
                         data-testid={`reactivate-${account.id}`}
                       >
                         Réactiver
@@ -335,7 +330,7 @@ const UserProfileScreen = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.8 }}
         >
-          <h2 className="text-xl font-manrope font-semibold text-white mb-6">Statistiques du compte</h2>
+          <h2 className="text-xl font-manrope font-semibold text-gray-900 mb-6">Statistiques du compte</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {stats.map((stat, index) => (
               <motion.div
@@ -367,7 +362,7 @@ const UserProfileScreen = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.2 }}
         >
-          <h2 className="text-xl font-manrope font-semibold text-white mb-6">Activité récente</h2>
+          <h2 className="text-xl font-manrope font-semibold text-gray-900 mb-6">Activité récente</h2>
           <div className="bg-white rounded-xl shadow-lg overflow-hidden">
             {recentActivity.map((activity, index) => (
               <motion.div
