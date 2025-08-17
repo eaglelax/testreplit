@@ -78,15 +78,9 @@ const ProfileSetupSuccessScreen: React.FC = () => {
       }, 100);
     }, 2000);
 
-    // Auto redirection après 3 secondes
-    const redirectTimer = setTimeout(() => {
-      setLocation('/groups/join');
-    }, 3000);
-
     return () => {
       clearTimeout(confettiTimer);
       clearTimeout(progressTimer);
-      clearTimeout(redirectTimer);
     };
   }, [setLocation]);
 
