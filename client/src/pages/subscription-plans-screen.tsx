@@ -136,17 +136,12 @@ const SubscriptionPlansScreen = () => {
         <div className="max-w-6xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              {/* Logo Club O avec animation orbital */}
-              <div className="relative w-12 h-12 bg-gradient-to-br from-club-o-purple to-club-o-orange rounded-xl flex items-center justify-center">
-                <span className="font-manrope font-bold text-xl text-white">O</span>
-                <motion.div 
-                  className="absolute w-2 h-2 bg-club-o-orange rounded-full"
-                  style={{ transformOrigin: "24px 0" }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                  initial={{ top: "6px", right: "6px" }}
-                />
-              </div>
+              {/* Logo Club O standardized */}
+              <img 
+                src={clubOLogoUrl} 
+                alt="Club O Logo" 
+                className="w-24 h-24 object-contain scale-150"
+              />
               <div>
                 <h1 className="font-manrope font-bold text-xl text-gray-900">leclub</h1>
                 <p className="text-sm text-gray-500">Choisissez votre plan</p>
