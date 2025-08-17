@@ -60,38 +60,13 @@ const WelcomeScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-gray-100 relative overflow-hidden" data-testid="welcome-screen">
-      {/* Image de fond en filigrane responsive */}
-      <div 
-        className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat sm:hidden"
-        style={{
-          backgroundImage: `url(${welcomeBackgroundMobileUrl})`,
-          filter: 'blur(1px)',
-          backgroundSize: 'cover',
-          height: '100%',
-          width: '100%'
-        }}
-      />
-      <div 
-        className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden"
-        style={{
-          backgroundImage: `url(${welcomeBackgroundTabletUrl})`,
-          filter: 'blur(1px)',
-          backgroundSize: 'cover',
-          height: '100%',
-          width: '100%'
-        }}
-      />
-      <div 
-        className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat hidden md:block"
-        style={{
-          backgroundImage: `url(${welcomeBackgroundDesktopUrl})`,
-          filter: 'blur(1px)',
-          backgroundSize: 'cover',
-          height: '100%',
-          width: '100%'
-        }}
-      />
+    <div 
+      className="min-h-screen relative overflow-hidden" 
+      style={{ 
+        background: `radial-gradient(circle at center, #492884, #1C1636)` 
+      }}
+      data-testid="welcome-screen"
+    >
       {/* Header minimal */}
       <header className="py-8 relative z-10">
         <div className="container mx-auto px-6 text-center">
@@ -120,18 +95,18 @@ const WelcomeScreen = () => {
         {/* Titre principal */}
         <section className="text-center pt-[-10px] pb-[-10px] mt-[18px] mb-[18px]">
           <motion.h1 
-            className="font-manrope text-4xl md:text-6xl font-bold text-gray-900 mb-4"
+            className="font-manrope text-4xl md:text-6xl font-bold text-white mb-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             data-testid="welcome-title"
           >
             Bienvenue dans le{" "}
-            <span className="text-club-o-purple">Club</span>
+            <span className="text-club-o-orange">Club</span>
           </motion.h1>
           
           <motion.p 
-            className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-6"
+            className="text-xl md:text-2xl text-white opacity-90 max-w-3xl mx-auto mb-6"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
@@ -176,7 +151,7 @@ const WelcomeScreen = () => {
         <section className="mb-12">
           <div className="text-center mb-8">
             <motion.h2 
-              className="font-manrope text-3xl font-bold text-gray-900 mb-4"
+              className="font-manrope text-3xl font-bold text-white mb-4"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
@@ -185,7 +160,7 @@ const WelcomeScreen = () => {
               Nos Services Populaires
             </motion.h2>
             <motion.p 
-              className="text-gray-600 max-w-2xl mx-auto"
+              className="text-white opacity-80 max-w-2xl mx-auto"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
@@ -218,16 +193,16 @@ const WelcomeScreen = () => {
         {/* CTA Section */}
         <section className="text-center">
           <motion.div 
-            className="bg-white border border-purple-100 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto shadow-xl"
+            className="bg-white bg-opacity-10 backdrop-blur-sm border border-white border-opacity-20 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto shadow-xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             data-testid="cta-section"
           >
-            <h2 className="font-manrope text-3xl font-bold text-gray-900 mb-4">
+            <h2 className="font-manrope text-3xl font-bold text-white mb-4">
               Prêt à commencer votre aventure Club O ?
             </h2>
-            <p className="text-gray-600 text-lg mb-6 max-w-2xl mx-auto">
+            <p className="text-white opacity-90 text-lg mb-6 max-w-2xl mx-auto">
               Rejoignez plus de 50,000 membres qui économisent déjà des milliers de FCFA chaque mois sur leurs dépenses quotidiennes.
             </p>
 
@@ -254,7 +229,7 @@ const WelcomeScreen = () => {
             </div>
 
             <div className="mt-6 text-center">
-              <p className="text-sm text-gray-500 flex items-center justify-center gap-2">
+              <p className="text-sm text-white opacity-70 flex items-center justify-center gap-2">
                 <CheckCircleIcon className="w-4 h-4 text-green-500" />
                 Aucune carte de crédit requise 
                 <span className="mx-2">•</span>
