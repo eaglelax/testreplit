@@ -22,6 +22,7 @@ import AuthSuccessScreen from "@/pages/auth-success-screen";
 import ServiceFamiliesScreen from "@/pages/service-families-screen";
 import AppDiscoveryScreen from "@/pages/app-discovery-screen";
 import ProfileTypeScreen from "@/pages/profile-type-screen";
+import ProfileFormParticularScreen from "@/pages/profile-form-particular-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 // Composant pour gérer le scroll vers le haut lors des changements de route
@@ -90,6 +91,9 @@ function Router() {
       
       {/* PAGE 17 - ProfileTypeScreen */}
       <Route path="/profile/type" component={ProfileTypeScreen} />
+      
+      {/* PAGE 18 - ProfileFormParticularScreen */}
+      <Route path="/profile/setup-particulier" component={ProfileFormParticularScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
