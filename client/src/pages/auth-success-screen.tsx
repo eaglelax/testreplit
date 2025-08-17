@@ -104,22 +104,9 @@ const AuthSuccessScreen = () => {
       {/* Container principal */}
       <div className="text-center relative z-10">
         
-        {/* Animation checkmark avec glow orbital */}
+        {/* Animation checkmark */}
         <div className="relative mb-8">
           <div className="checkmark-container mx-auto relative">
-            {/* Orbital glow */}
-            <motion.div
-              className="absolute w-32 sm:w-40 h-32 sm:h-40 border-2 border-club-o-orange rounded-full opacity-30 top-1/2 left-1/2"
-              style={{ transform: "translate(-50%, -50%)" }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-            >
-              <div 
-                className="absolute w-2 h-2 bg-club-o-orange rounded-full top-0 left-1/2 transform -translate-x-1/2 -translate-y-1"
-                style={{ boxShadow: "0 0 10px #EC681F" }}
-              />
-            </motion.div>
-
             {/* Checkmark circle */}
             <motion.div
               className="w-24 sm:w-30 h-24 sm:h-30 bg-white rounded-full flex items-center justify-center mx-auto relative z-10"
