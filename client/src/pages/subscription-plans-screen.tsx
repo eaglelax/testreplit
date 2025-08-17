@@ -297,7 +297,7 @@ const SubscriptionPlansScreen = () => {
 
         {/* Features Comparison */}
         <motion.div 
-          className="bg-gray-50 rounded-3xl p-8 mb-16"
+          className="bg-gray-50 rounded-3xl p-4 md:p-8 mb-16"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.8 }}
@@ -306,14 +306,14 @@ const SubscriptionPlansScreen = () => {
             Comparaison détaillée
           </h2>
           
-          <div className="overflow-x-auto">
-            <table className="w-full">
+          <div className="w-full">
+            <table className="w-full table-fixed">
               <thead>
                 <tr className="border-b border-gray-200">
-                  <th className="text-left font-inter font-semibold text-gray-900 py-4 px-4">Fonctionnalités</th>
-                  <th className="text-center font-inter font-semibold text-gray-900 py-4 px-4">Essentiel</th>
-                  <th className="text-center font-inter font-semibold text-gray-900 py-4 px-4">Premium</th>
-                  <th className="text-center font-inter font-semibold text-gray-900 py-4 px-4">Pro</th>
+                  <th className="text-left font-inter font-semibold text-gray-900 py-3 px-2 md:py-4 md:px-4 w-2/5">Fonctionnalités</th>
+                  <th className="text-center font-inter font-semibold text-gray-900 py-3 px-1 md:py-4 md:px-4 w-1/5 text-xs md:text-base">Essentiel</th>
+                  <th className="text-center font-inter font-semibold text-gray-900 py-3 px-1 md:py-4 md:px-4 w-1/5 text-xs md:text-base">Premium</th>
+                  <th className="text-center font-inter font-semibold text-gray-900 py-3 px-1 md:py-4 md:px-4 w-1/5 text-xs md:text-base">Pro</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
@@ -324,38 +324,38 @@ const SubscriptionPlansScreen = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3, delay: 1 + index * 0.1 }}
                   >
-                    <td className="font-inter text-gray-700 py-4 px-4">{feature.name}</td>
-                    <td className="text-center py-4 px-4">
+                    <td className="font-inter text-gray-700 py-3 px-2 md:py-4 md:px-4 text-sm md:text-base">{feature.name}</td>
+                    <td className="text-center py-3 px-1 md:py-4 md:px-4">
                       {typeof feature.essentiel === 'boolean' ? (
                         feature.essentiel ? (
-                          <CheckIcon className="w-5 h-5 text-club-o-orange mx-auto" />
+                          <CheckIcon className="w-4 h-4 md:w-5 md:h-5 text-club-o-orange mx-auto" />
                         ) : (
-                          <XMarkIcon className="w-5 h-5 text-gray-400 mx-auto" />
+                          <XMarkIcon className="w-4 h-4 md:w-5 md:h-5 text-gray-400 mx-auto" />
                         )
                       ) : (
-                        <span className="font-inter text-gray-700">{feature.essentiel}</span>
+                        <span className="font-inter text-gray-700 text-xs md:text-base">{feature.essentiel}</span>
                       )}
                     </td>
-                    <td className="text-center py-4 px-4">
+                    <td className="text-center py-3 px-1 md:py-4 md:px-4">
                       {typeof feature.premium === 'boolean' ? (
                         feature.premium ? (
-                          <CheckIcon className="w-5 h-5 text-club-o-orange mx-auto" />
+                          <CheckIcon className="w-4 h-4 md:w-5 md:h-5 text-club-o-orange mx-auto" />
                         ) : (
-                          <XMarkIcon className="w-5 h-5 text-gray-400 mx-auto" />
+                          <XMarkIcon className="w-4 h-4 md:w-5 md:h-5 text-gray-400 mx-auto" />
                         )
                       ) : (
-                        <span className="font-inter text-gray-700">{feature.premium}</span>
+                        <span className="font-inter text-gray-700 text-xs md:text-base">{feature.premium}</span>
                       )}
                     </td>
-                    <td className="text-center py-4 px-4">
+                    <td className="text-center py-3 px-1 md:py-4 md:px-4">
                       {typeof feature.pro === 'boolean' ? (
                         feature.pro ? (
-                          <CheckIcon className="w-5 h-5 text-club-o-orange mx-auto" />
+                          <CheckIcon className="w-4 h-4 md:w-5 md:h-5 text-club-o-orange mx-auto" />
                         ) : (
-                          <XMarkIcon className="w-5 h-5 text-gray-400 mx-auto" />
+                          <XMarkIcon className="w-4 h-4 md:w-5 md:h-5 text-gray-400 mx-auto" />
                         )
                       ) : (
-                        <span className="font-inter text-gray-700">{feature.pro}</span>
+                        <span className="font-inter text-gray-700 text-xs md:text-base">{feature.pro}</span>
                       )}
                     </td>
                   </motion.tr>
