@@ -8,7 +8,9 @@ import {
 } from '@heroicons/react/24/outline';
 import { CheckIcon } from '@heroicons/react/24/solid';
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755421580168.png';
-import economiesBackgroundUrl from '@assets/generated_images/Money_savings_background_illustration_14d676da.png';
+import economiesBackgroundMobileUrl from '@assets/economies_mobile_optimized.png';
+import economiesBackgroundTabletUrl from '@assets/economies_tablet_optimized.png';
+import economiesBackgroundDesktopUrl from '@assets/economies_desktop_optimized.png';
 import iaBackgroundUrl from '@assets/generated_images/AI_technology_background_illustration_68170985.png';
 import familleBackgroundMobileUrl from '@assets/famille_mobile_optimized.png';
 import familleBackgroundTabletUrl from '@assets/famille_tablet_optimized.png';
@@ -36,7 +38,11 @@ const PromisesParticularScreen = () => {
       gradient: 'from-club-o-purple to-purple-800',
       badge: '-50%',
       badgeColor: 'bg-club-o-orange',
-      backgroundImage: economiesBackgroundUrl
+      backgroundImage: {
+        mobile: economiesBackgroundMobileUrl,
+        tablet: economiesBackgroundTabletUrl,
+        desktop: economiesBackgroundDesktopUrl
+      }
     },
     {
       id: 'ia',
