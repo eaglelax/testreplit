@@ -1,6 +1,14 @@
 import { motion } from "framer-motion";
 import { useEffect } from "react";
-import { Zap, Shield, Users, ChefHat, ShoppingCart, Building2, PartyPopper } from "lucide-react";
+import { Zap, Shield, Users } from "lucide-react";
+import { 
+  SparklesIcon, 
+  CheckCircleIcon, 
+  ShoppingBagIcon, 
+  HomeIcon, 
+  BuildingStorefrontIcon, 
+  TruckIcon 
+} from "@heroicons/react/24/outline";
 
 const WelcomeScreen = () => {
   // Scroll vers le haut au chargement de la page
@@ -33,10 +41,10 @@ const WelcomeScreen = () => {
   ];
 
   const services = [
-    { emoji: "🍽️", name: "Restauration", discount: "-40% en moyenne", icon: ChefHat },
-    { emoji: "🛒", name: "Supermarché", discount: "-25% en moyenne", icon: ShoppingCart },
-    { emoji: "🏨", name: "Hébergement", discount: "-35% en moyenne", icon: Building2 },
-    { emoji: "🎉", name: "Loisirs", discount: "-30% en moyenne", icon: PartyPopper }
+    { name: "Restauration", discount: "-40% en moyenne", icon: ShoppingBagIcon },
+    { name: "Supermarché", discount: "-25% en moyenne", icon: BuildingStorefrontIcon },
+    { name: "Hébergement", discount: "-35% en moyenne", icon: HomeIcon },
+    { name: "Loisirs", discount: "-30% en moyenne", icon: SparklesIcon }
   ];
 
   const handleGetStarted = () => {
@@ -155,8 +163,9 @@ const WelcomeScreen = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
           >
-            <span className="inline-block bg-club-o-orange text-white px-4 py-2 rounded-full text-sm font-medium mb-8" data-testid="promo-badge">
-              🎉 Jusqu'à 50% d'économies garanties
+            <span className="inline-block bg-club-o-orange text-white px-4 py-2 rounded-full text-sm font-medium mb-8 flex items-center justify-center gap-2" data-testid="promo-badge">
+              <SparklesIcon className="w-4 h-4" />
+              Jusqu'à 50% d'économies garanties
             </span>
           </motion.div>
         </section>
@@ -214,7 +223,9 @@ const WelcomeScreen = () => {
                 transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.1 }}
                 data-testid={`service-card-${index}`}
               >
-                <div className="text-3xl mb-3">{service.emoji}</div>
+                <div className="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <service.icon className="w-6 h-6 text-club-o-purple" />
+                </div>
                 <h4 className="font-semibold text-gray-900 mb-1">{service.name}</h4>
                 <p className="text-sm text-gray-600">{service.discount}</p>
               </motion.div>
@@ -261,8 +272,12 @@ const WelcomeScreen = () => {
             </div>
 
             <div className="mt-8 text-center">
-              <p className="text-sm text-gray-500">
-                ✅ Aucune carte de crédit requise • ✅ Annulation gratuite à tout moment
+              <p className="text-sm text-gray-500 flex items-center justify-center gap-2">
+                <CheckCircleIcon className="w-4 h-4 text-green-500" />
+                Aucune carte de crédit requise 
+                <span className="mx-2">•</span>
+                <CheckCircleIcon className="w-4 h-4 text-green-500" />
+                Annulation gratuite à tout moment
               </p>
             </div>
           </motion.div>
