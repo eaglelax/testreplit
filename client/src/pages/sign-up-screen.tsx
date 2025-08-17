@@ -57,7 +57,7 @@ const SignUpScreen = () => {
             <img 
               src={clubOLogo} 
               alt="Club O Logo" 
-              className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48"
+              className="h-20 sm:h-24 md:h-28 object-contain"
             />
           </div>
           <h1 className="font-manrope font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-2">Rejoignez-nous</h1>
