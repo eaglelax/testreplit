@@ -133,7 +133,6 @@ const NetworkErrorScreen = () => {
             transition={{ delay: 0.3, duration: 0.5 }}
           >
             <motion.div
-              className="relative"
               animate={{ 
                 scale: [1, 1.05, 1],
               }}
@@ -146,25 +145,6 @@ const NetworkErrorScreen = () => {
               <WifiOff 
                 size={screenSize === 'small' ? 72 : 96} 
                 className="text-gray-400"
-              />
-              {/* Point orbital */}
-              <motion.div 
-                className="w-2 h-2 bg-club-o-orange rounded-full absolute"
-                animate={{
-                  x: [60, 30, -30, -60, -30, 30, 60],
-                  y: [0, -30, -30, 0, 30, 30, 0],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                style={{
-                  top: '50%',
-                  left: '50%',
-                  marginTop: '-4px',
-                  marginLeft: '-4px'
-                }}
               />
             </motion.div>
           </motion.div>
