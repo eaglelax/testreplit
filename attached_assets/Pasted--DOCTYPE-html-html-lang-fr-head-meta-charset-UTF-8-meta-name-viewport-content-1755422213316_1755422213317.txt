@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 9 - PromisesParticularScreen (/onboarding/promesses-particulier)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+        
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .club-o-bg { background-color: var(--club-o-bg); }
+        .club-o-purple { color: var(--club-o-purple); }
+        .club-o-orange { color: var(--club-o-orange); }
+        .bg-club-o-purple { background-color: var(--club-o-purple); }
+        .bg-club-o-orange { background-color: var(--club-o-orange); }
+        .border-club-o-purple { border-color: var(--club-o-purple); }
+        .border-club-o-orange { border-color: var(--club-o-orange); }
+        
+        .slide-container {
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .slide-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .slide {
+            scroll-snap-align: center;
+            min-width: 100vw;
+        }
+        
+        .orbital-animation {
+            animation: orbital 4s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+        
+        @keyframes orbital {
+            0% { transform: rotate(0deg) translateX(20px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(20px) rotate(-360deg); }
+        }
+        
+        .pulse-orange {
+            animation: pulseOrange 2s infinite;
+        }
+        
+        @keyframes pulseOrange {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gradient-purple {
+            background: linear-gradient(135deg, var(--club-o-purple) 0%, #2F2157 100%);
+        }
+        
+        .gradient-orange {
+            background: linear-gradient(135deg, var(--club-o-orange) 0%, #D4651F 100%);
+        }
+        
+        .gradient-blue {
+            background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+        }
+        
+        .dot-active {
+            background-color: var(--club-o-orange);
+            transform: scale(1.2);
+        }
+        
+        .dot-inactive {
+            background-color: var(--club-o-purple);
+            opacity: 0.4;
+        }
+        
+        .hover-scale {
+            transition: transform 0.15s ease-out;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen overflow-hidden font-inter">
+    <!-- Header avec logo Club O -->
+    <div class="absolute top-0 left-0 right-0 z-10 p-6">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-club-o-purple rounded-full flex items-center justify-center relative">
+                    <div class="w-6 h-6 border-2 border-white rounded-full"></div>
+                    <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-club-o-orange rounded-full orbital-animation"></div>
+                </div>
+                <span class="font-manrope font-bold text-lg club-o-purple">leclub</span>
+            </div>
+            <div class="text-gray-500 font-inter text-sm">1/3</div>
+        </div>
+    </div>
+
+    <!-- Slides Container -->
+    <div class="slide-container flex overflow-x-auto h-screen" id="slideContainer">
+        
+        <!-- Slide 1 - Économies -->
+        <div class="slide gradient-purple flex flex-col items-center justify-center text-center px-8 relative">
+            <div class="fade-in-up">
+                <!-- Icône économies avec badge -->
+                <div class="relative mb-8">
+                    <div class="w-32 h-32 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="absolute -top-2 -right-2 bg-club-o-orange text-white px-3 py-1 rounded-full font-bold text-sm pulse-orange">
+                        -50%
+                    </div>
+                </div>
+                
+                <h2 class="font-manrope font-bold text-3xl text-white mb-4">
+                    Économisez jusqu'à 50%
+                </h2>
+                <p class="font-inter text-lg text-white text-opacity-90 max-w-sm leading-relaxed">
+                    Profitez de réductions exclusives chez tous nos partenaires. Plus vous utilisez Club O, plus vous économisez.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2 - IA -->
+        <div class="slide gradient-orange flex flex-col items-center justify-center text-center px-8 relative">
+            <div class="fade-in-up">
+                <!-- Icône IA avec pattern orbital -->
+                <div class="relative mb-8">
+                    <div class="w-32 h-32 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4 relative">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423L16.5 15.75l.394 1.183a2.25 2.25 0 001.423 1.423L19.5 18.75l-1.183.394a2.25 2.25 0 00-1.423 1.423z"></path>
+                        </svg>
+                        <div class="absolute w-4 h-4 bg-white rounded-full orbital-animation opacity-80"></div>
+                        <div class="absolute w-3 h-3 bg-white rounded-full orbital-animation opacity-60" style="animation-delay: -2s; animation-duration: 6s;"></div>
+                    </div>
+                </div>
+                
+                <h2 class="font-manrope font-bold text-3xl text-white mb-4">
+                    Intelligence Artificielle
+                </h2>
+                <p class="font-inter text-lg text-white text-opacity-90 max-w-sm leading-relaxed">
+                    Notre IA apprend de vos habitudes pour vous proposer les meilleures offres au bon moment.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 3 - Famille -->
+        <div class="slide gradient-blue flex flex-col items-center justify-center text-center px-8 relative">
+            <div class="fade-in-up">
+                <!-- Icône famille avec shield -->
+                <div class="relative mb-8">
+                    <div class="w-32 h-32 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2">
+                        <div class="w-8 h-8 bg-club-o-purple rounded-md flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.031 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="font-manrope font-bold text-3xl text-white mb-4">
+                    Pour Toute la Famille
+                </h2>
+                <p class="font-inter text-lg text-white text-opacity-90 max-w-sm leading-relaxed">
+                    Créez des profils pour chaque membre et gérez les avantages de toute la famille depuis un seul compte.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination dots -->
+    <div class="absolute bottom-20 left-1/2 transform -translate-x-1/2 flex space-x-3">
+        <div class="w-3 h-3 rounded-full dot-active transition-all duration-300" id="dot0"></div>
+        <div class="w-3 h-3 rounded-full dot-inactive transition-all duration-300" id="dot1"></div>
+        <div class="w-3 h-3 rounded-full dot-inactive transition-all duration-300" id="dot2"></div>
+    </div>
+
+    <!-- CTA Button -->
+    <div class="absolute bottom-6 left-6 right-6">
+        <button class="w-full bg-club-o-purple text-white font-inter font-semibold py-4 rounded-xl hover-scale">
+            Continuer
+        </button>
+    </div>
+
+    <script>
+        const slideContainer = document.getElementById('slideContainer');
+        const dots = [document.getElementById('dot0'), document.getElementById('dot1'), document.getElementById('dot2')];
+        let currentSlide = 0;
+
+        function updateDots(activeIndex) {
+            dots.forEach((dot, index) => {
+                if (index === activeIndex) {
+                    dot.className = 'w-3 h-3 rounded-full dot-active transition-all duration-300';
+                } else {
+                    dot.className = 'w-3 h-3 rounded-full dot-inactive transition-all duration-300';
+                }
+            });
+        }
+
+        // Handle scroll events to update pagination
+        slideContainer.addEventListener('scroll', () => {
+            const scrollLeft = slideContainer.scrollLeft;
+            const slideWidth = slideContainer.offsetWidth;
+            const newSlide = Math.round(scrollLeft / slideWidth);
+            
+            if (newSlide !== currentSlide) {
+                currentSlide = newSlide;
+                updateDots(currentSlide);
+            }
+        });
+
+        // Handle dot clicks
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const slideWidth = slideContainer.offsetWidth;
+                slideContainer.scrollTo({
+                    left: index * slideWidth,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Auto-advance slides every 5 seconds
+        setInterval(() => {
+            const nextSlide = (currentSlide + 1) % 3;
+            const slideWidth = slideContainer.offsetWidth;
+            slideContainer.scrollTo({
+                left: nextSlide * slideWidth,
+                behavior: 'smooth'
+            });
+        }, 5000);
+
+        // Add touch/swipe support
+        let startX = 0;
+        let isDragging = false;
+
+        slideContainer.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+        });
+
+        slideContainer.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+            const threshold = 50;
+            
+            if (Math.abs(diff) > threshold) {
+                const slideWidth = slideContainer.offsetWidth;
+                let newSlide = currentSlide;
+                
+                if (diff > 0 && currentSlide < 2) {
+                    newSlide = currentSlide + 1;
+                } else if (diff < 0 && currentSlide > 0) {
+                    newSlide = currentSlide - 1;
+                }
+                
+                slideContainer.scrollTo({
+                    left: newSlide * slideWidth,
+                    behavior: 'smooth'
+                });
+            }
+            
+            isDragging = false;
+        });
+    </script>
+</body>
+</html>
