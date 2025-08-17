@@ -47,7 +47,7 @@ const SuperAdminMenu = () => {
     // Lot 2 — Onboarding Complet
     { path: "/welcome", name: "PAGE 8 - WelcomeScreen", description: "Page d'accueil première visite", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/promesses-particulier", name: "PAGE 9 - PromisesParticularScreen", description: "Promesses pour particuliers", status: 'created', phase: 'MVP', lot: "Onboarding" },
-    { path: "/onboarding/promesses-pro", name: "PAGE 10 - PromisesProScreen", description: "Promesses pour professionnels", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/onboarding/promesses-pro", name: "PAGE 10 - PromisesProScreen", description: "Promesses pour professionnels", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/permissions/notifications", name: "PAGE 11 - NotificationPermissionScreen", description: "Autorisation notifications", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/register", name: "PAGE 12 - SignUpScreen", description: "Création compte", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/verify-otp", name: "PAGE 13 - OTPVerificationScreen", description: "Vérification code SMS", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },

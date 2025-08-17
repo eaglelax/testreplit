@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 10 - PromisesProScreen (/onboarding/promesses-pro)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+            overflow-x: hidden;
+        }
+        
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .club-gradient {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8F9FA 100%);
+        }
+        
+        .orbital-animation {
+            animation: orbital 8s infinite linear;
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.6s ease-out forwards;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .scale-hover {
+            transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+        }
+        
+        .scale-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .btn-primary {
+            background: var(--club-o-purple);
+            color: #FFFFFF;
+            transition: all 0.15s ease-out;
+        }
+        
+        .btn-primary:hover {
+            background: var(--club-o-orange);
+            transform: scale(1.02);
+        }
+        
+        .btn-secondary {
+            background: var(--club-o-orange);
+            color: #FFFFFF;
+            transition: all 0.15s ease-out;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--club-o-purple);
+            transform: scale(1.02);
+        }
+        
+        .metric-card {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            border-color: var(--club-o-purple);
+            box-shadow: 0 10px 15px -3px rgba(73, 40, 132, 0.1);
+        }
+        
+        .progress-ring {
+            transition: stroke-dasharray 0.3s ease-in-out;
+        }
+        
+        .pagination-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(73, 40, 132, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .pagination-dot.active {
+            background: var(--club-o-orange);
+            transform: scale(1.2);
+        }
+        
+        .orbital-point {
+            width: 4px;
+            height: 4px;
+            background: var(--club-o-orange);
+            border-radius: 50%;
+            position: absolute;
+            animation: orbitPoint 4s infinite linear;
+        }
+        
+        @keyframes orbital {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes orbitPoint {
+            0% { 
+                transform: rotate(0deg) translateX(60px) rotate(0deg);
+                opacity: 1;
+            }
+            100% { 
+                transform: rotate(360deg) translateX(60px) rotate(-360deg);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { 
+                box-shadow: 0 0 0 0 rgba(236, 104, 31, 0.4);
+                opacity: 1;
+            }
+            50% { 
+                box-shadow: 0 0 0 20px rgba(236, 104, 31, 0);
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide {
+            display: none;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        .roi-highlight {
+            color: var(--club-o-orange);
+            font-weight: 700;
+        }
+        
+        .business-accent {
+            color: var(--club-o-purple);
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 16px; }
+            .hero-icon { width: 96px; height: 96px; }
+            .metric-value { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body class="club-gradient min-h-screen">
+    <div class="min-h-screen flex flex-col justify-between p-4 md:p-8 max-w-4xl mx-auto">
+        
+        <!-- Header avec logo -->
+        <header class="text-center mb-8 fade-in-up">
+            <div class="relative inline-block">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: var(--club-o-purple);">
+                    <span class="text-white font-bold text-xl">O</span>
+                    <div class="orbital-point"></div>
+                </div>
+            </div>
+            <h1 class="font-manrope font-bold text-2xl md:text-3xl business-accent mb-2">Club O Business</h1>
+            <p class="font-inter text-gray-600 text-sm md:text-base">Solutions intelligentes pour votre entreprise</p>
+        </header>
+
+        <!-- Slider Container -->
+        <main class="flex-1 flex items-center justify-center">
+            <div class="w-full max-w-2xl">
+                
+                <!-- Slide 1: ROI -->
+                <div class="slide active flex-col items-center text-center space-y-8" id="slide-1">
+                    <div class="relative">
+                        <div class="hero-icon w-32 h-32 mx-auto rounded-full bg-gray-50 flex items-center justify-center mb-6 pulse-glow">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 roi-highlight">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <h2 class="font-manrope font-bold text-3xl md:text-4xl business-accent">ROI Immédiat</h2>
+                        <p class="font-inter text-lg text-gray-700 max-w-lg mx-auto">
+                            Réduisez vos coûts opérationnels de <span class="roi-highlight">jusqu'à 40%</span> 
+                            dès le premier mois d'utilisation
+                        </p>
+                        
+                        <div class="grid grid-cols-3 gap-4 mt-8">
+                            <div class="metric-card rounded-xl p-4 text-center scale-hover">
+                                <div class="metric-value text-2xl md:text-3xl font-bold roi-highlight">40%</div>
+                                <div class="text-sm text-gray-600 mt-1">Économies</div>
+                            </div>
+                            <div class="metric-card rounded-xl p-4 text-center scale-hover">
+                                <div class="metric-value text-2xl md:text-3xl font-bold roi-highlight">30j</div>
+                                <div class="text-sm text-gray-600 mt-1">ROI Visible</div>
+                            </div>
+                            <div class="metric-card rounded-xl p-4 text-center scale-hover">
+                                <div class="metric-value text-2xl md:text-3xl font-bold roi-highlight">24/7</div>
+                                <div class="text-sm text-gray-600 mt-1">Support</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Équipe -->
+                <div class="slide flex-col items-center text-center space-y-8" id="slide-2">
+                    <div class="relative">
+                        <div class="hero-icon w-32 h-32 mx-auto rounded-full bg-gray-50 flex items-center justify-center mb-6 pulse-glow">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 business-accent">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <h2 class="font-manrope font-bold text-3xl md:text-4xl business-accent">Gestion d'Équipe</h2>
+                        <p class="font-inter text-lg text-gray-700 max-w-lg mx-auto">
+                            Gérez les accès, budgets et permissions de votre équipe 
+                            avec <span class="roi-highlight">simplicité et contrôle</span>
+                        </p>
+                        
+                        <div class="space-y-4 mt-8">
+                            <div class="metric-card rounded-xl p-6 text-left scale-hover">
+                                <div class="flex items-center space-x-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 business-accent">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.623 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                                    </svg>
+                                    <div>
+                                        <h3 class="font-semibold business-accent">Contrôles Granulaires</h3>
+                                        <p class="text-sm text-gray-600">Permissions par employé et département</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card rounded-xl p-6 text-left scale-hover">
+                                <div class="flex items-center space-x-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 roi-highlight">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12s-1.536.219-2.121.659c-1.172.879-1.172 2.303 0 3.182L12 18Z" />
+                                    </svg>
+                                    <div>
+                                        <h3 class="font-semibold business-accent">Budgets Intelligents</h3>
+                                        <p class="text-sm text-gray-600">Allocation et suivi automatisés</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: IA Business -->
+                <div class="slide flex-col items-center text-center space-y-8" id="slide-3">
+                    <div class="relative">
+                        <div class="hero-icon w-32 h-32 mx-auto rounded-full bg-gray-50 flex items-center justify-center mb-6 pulse-glow">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 business-accent">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75-7.478v-1.08c0-1.06-.85-1.92-1.92-1.92a1.92 1.92 0 0 0-1.92 1.92v1.08m7.5 0v-1.08c0-1.06-.85-1.92-1.92-1.92a1.92 1.92 0 0 0-1.92 1.92v1.08m-7.5 0h7.5m-4.5 0h1.5m-1.5 0c0-1.105.895-2 2-2s2 .895 2 2m-2-2c0-1.105.895-2 2-2s2 .895 2 2m-6 2h.01M15 11h.01" />
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <h2 class="font-manrope font-bold text-3xl md:text-4xl business-accent">IA Business</h2>
+                        <p class="font-inter text-lg text-gray-700 max-w-lg mx-auto">
+                            L'intelligence artificielle analyse vos habitudes d'achat et 
+                            <span class="roi-highlight">optimise automatiquement</span> vos dépenses
+                        </p>
+                        
+                        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 mt-8">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold roi-highlight">85%</div>
+                                    <div class="text-sm text-gray-600 mt-1">Prédictions exactes</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold roi-highlight">10h</div>
+                                    <div class="text-sm text-gray-600 mt-1">Économisées/semaine</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-center space-x-4 text-sm text-gray-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 roi-highlight">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
+                            </svg>
+                            <span>IA adaptive qui apprend de vos préférences</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center space-x-3 mt-12">
+                    <div class="pagination-dot active" data-slide="1"></div>
+                    <div class="pagination-dot" data-slide="2"></div>
+                    <div class="pagination-dot" data-slide="3"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Actions -->
+        <footer class="text-center space-y-4 mt-8 fade-in-up">
+            <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+                <button class="btn-primary px-8 py-3 rounded-xl font-semibold scale-hover flex-1">
+                    Démarrer maintenant
+                </button>
+                <button class="btn-secondary px-8 py-3 rounded-xl font-semibold scale-hover flex-1">
+                    En savoir plus
+                </button>
+            </div>
+            
+            <p class="font-inter text-sm text-gray-500 mt-6">
+                À partir de 25 000 FCFA/mois • Support dédié 24/7
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 3;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.pagination-dot');
+            
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Remove active class from all dots
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            // Show current slide and activate dot
+            document.getElementById(`slide-${n}`).classList.add('active');
+            document.querySelector(`[data-slide="${n}"]`).classList.add('active');
+            
+            currentSlide = n;
+        }
+
+        function nextSlide() {
+            currentSlide = currentSlide >= totalSlides ? 1 : currentSlide + 1;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = currentSlide <= 1 ? totalSlides : currentSlide - 1;
+            showSlide(currentSlide);
+        }
+
+        // Pagination dots click handlers
+        document.querySelectorAll('.pagination-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                const slideNumber = parseInt(dot.getAttribute('data-slide'));
+                showSlide(slideNumber);
+            });
+        });
+
+        // Auto-advance slides every 5 seconds
+        let autoAdvance = setInterval(nextSlide, 5000);
+
+        // Pause auto-advance on user interaction
+        document.addEventListener('click', () => {
+            clearInterval(autoAdvance);
+            autoAdvance = setInterval(nextSlide, 5000);
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key === 'ArrowRight') {
+                nextSlide();
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let startX = 0;
+        let startY = 0;
+
+        document.addEventListener('touchstart', e => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', e => {
+            if (!startX || !startY) return;
+            
+            let endX = e.changedTouches[0].clientX;
+            let endY = e.changedTouches[0].clientY;
+            
+            let diffX = startX - endX;
+            let diffY = startY - endY;
+            
+            if (Math.abs(diffX) > Math.abs(diffY)) {
+                if (diffX > 50) {
+                    nextSlide();
+                } else if (diffX < -50) {
+                    prevSlide();
+                }
+            }
+            
+            startX = 0;
+            startY = 0;
+        });
+
+        // Initialize first slide
+        showSlide(1);
+
+        // Animate elements on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                el.style.animationDelay = '0.3s';
+            });
+        });
+    </script>
+</body>
+</html>
