@@ -9,7 +9,11 @@ import {
   ChevronDownIcon,
   MagnifyingGlassIcon,
   PhotoIcon,
-  DocumentIcon
+  DocumentIcon,
+  MapPinIcon,
+  LightBulbIcon,
+  PhoneIcon,
+  CloudArrowUpIcon
 } from '@heroicons/react/24/outline';
 
 
@@ -29,7 +33,7 @@ interface ProFormData {
   // Localisation
   adresseComplete: string;
   ville: string;
-  commune: string;
+  contactPrincipal: string;
   
   // Activité commerciale
   nombreEmployes: string;
@@ -58,7 +62,7 @@ const ProfileFormProScreen: React.FC = () => {
     emailResponsable: '',
     adresseComplete: '',
     ville: '',
-    commune: '',
+    contactPrincipal: '',
     nombreEmployes: '',
     chiffreAffaires: '',
     budgetMensuel: 50000,
@@ -114,6 +118,16 @@ const ProfileFormProScreen: React.FC = () => {
     '50M - 200M FCFA',
     '200M - 1Md FCFA',
     'Plus de 1Md FCFA'
+  ];
+
+  const villesOptions = [
+    'Abidjan',
+    'Bouaké',
+    'Daloa',
+    'San-Pédro',
+    'Yamoussoukro',
+    'Korhogo',
+    'Man'
   ];
 
   // Validation RCCM
@@ -179,8 +193,8 @@ const ProfileFormProScreen: React.FC = () => {
     if (!formData.emailResponsable.trim()) newErrors.emailResponsable = 'Email requis';
     if (!formData.adresseComplete.trim()) newErrors.adresseComplete = 'Adresse requise';
     if (!formData.ville.trim()) newErrors.ville = 'Ville requise';
+    if (!formData.contactPrincipal.trim()) newErrors.contactPrincipal = 'Contact requis';
     if (!formData.nombreEmployes) newErrors.nombreEmployes = 'Nombre d\'employés requis';
-    if (!formData.chiffreAffaires) newErrors.chiffreAffaires = 'Chiffre d\'affaires requis';
 
     // Validation email
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -484,21 +498,258 @@ const ProfileFormProScreen: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Bouton de soumission */}
-        <motion.div
+        {/* Section Localisation */}
+        <motion.div 
+          className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <div className="flex items-center space-x-3 mb-6">
+            <div 
+              className="w-8 h-8 rounded-lg flex items-center justify-center"
+              style={{ backgroundColor: '#FEF3E2' }}
+            >
+              <MapPinIcon className="w-5 h-5" style={{ color: '#EC681F' }} />
+            </div>
+            <h2 className="font-semibold text-xl text-gray-900">Localisation</h2>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Adresse du siège social */}
+            <div className="relative">
+              <input 
+                type="text"
+                value={formData.adresseComplete}
+                onChange={(e) => handleInputChange('adresseComplete', e.target.value)}
+                className={`w-full h-12 px-4 border rounded-xl text-base transition-all duration-200 focus:outline-none focus:ring-4 ${
+                  errors.adresseComplete 
+                    ? 'border-red-500 bg-red-50 focus:ring-red-100' 
+                    : 'border-gray-300 focus:border-orange-500 focus:ring-orange-100 focus:bg-orange-50'
+                }`}
+                placeholder="Adresse du siège social *"
+                data-testid="input-adresse"
+              />
+              {errors.adresseComplete && (
+                <p className="text-red-500 text-sm mt-1">{errors.adresseComplete}</p>
+              )}
+            </div>
+            
+            {/* Ville */}
+            <div className="relative">
+              <select
+                value={formData.ville}
+                onChange={(e) => handleInputChange('ville', e.target.value)}
+                className={`w-full h-12 px-4 border rounded-xl text-base transition-all duration-200 focus:outline-none focus:ring-4 ${
+                  errors.ville 
+                    ? 'border-red-500 bg-red-50 focus:ring-red-100' 
+                    : 'border-gray-300 focus:border-orange-500 focus:ring-orange-100 focus:bg-orange-50'
+                }`}
+                data-testid="select-ville"
+              >
+                <option value="">Ville *</option>
+                {villesOptions.map((ville) => (
+                  <option key={ville} value={ville}>{ville}</option>
+                ))}
+              </select>
+              {errors.ville && (
+                <p className="text-red-500 text-sm mt-1">{errors.ville}</p>
+              )}
+            </div>
+            
+            {/* Contact principal */}
+            <div className="relative md:col-span-2">
+              <input 
+                type="tel"
+                value={formData.contactPrincipal}
+                onChange={(e) => handleInputChange('contactPrincipal', e.target.value)}
+                className={`w-full h-12 px-4 border rounded-xl text-base transition-all duration-200 focus:outline-none focus:ring-4 ${
+                  errors.contactPrincipal 
+                    ? 'border-red-500 bg-red-50 focus:ring-red-100' 
+                    : 'border-gray-300 focus:border-orange-500 focus:ring-orange-100 focus:bg-orange-50'
+                }`}
+                placeholder="Contact principal *"
+                data-testid="input-contact"
+              />
+              {errors.contactPrincipal && (
+                <p className="text-red-500 text-sm mt-1">{errors.contactPrincipal}</p>
+              )}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Section Besoins de l'entreprise */}
+        <motion.div 
+          className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
+          <div className="flex items-center space-x-3 mb-6">
+            <div 
+              className="w-8 h-8 rounded-lg flex items-center justify-center"
+              style={{ backgroundColor: '#FEF3E2' }}
+            >
+              <LightBulbIcon className="w-5 h-5" style={{ color: '#EC681F' }} />
+            </div>
+            <h2 className="font-semibold text-xl text-gray-900">Besoins de l'entreprise</h2>
+          </div>
+          
+          <div className="space-y-6">
+            {/* Familles de services prioritaires */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-3">Familles de services prioritaires</label>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {servicesFamilies.map((service) => (
+                  <label 
+                    key={service}
+                    className="flex items-center space-x-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={formData.servicesSouhaites.includes(service)}
+                      onChange={() => handleServiceToggle(service)}
+                      className="w-5 h-5 text-orange-500 border-gray-300 rounded focus:ring-orange-500"
+                      data-testid={`checkbox-${service.toLowerCase().replace(/\s+/g, '-')}`}
+                    />
+                    <span className="text-sm">{service}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* Taille de l'équipe */}
+              <div className="relative">
+                <select
+                  value={formData.nombreEmployes}
+                  onChange={(e) => handleInputChange('nombreEmployes', e.target.value)}
+                  className={`w-full h-12 px-4 border rounded-xl text-base transition-all duration-200 focus:outline-none focus:ring-4 ${
+                    errors.nombreEmployes 
+                      ? 'border-red-500 bg-red-50 focus:ring-red-100' 
+                      : 'border-gray-300 focus:border-orange-500 focus:ring-orange-100 focus:bg-orange-50'
+                  }`}
+                  data-testid="select-employes"
+                >
+                  <option value="">Taille de l'équipe *</option>
+                  {nombreEmployesOptions.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+                {errors.nombreEmployes && (
+                  <p className="text-red-500 text-sm mt-1">{errors.nombreEmployes}</p>
+                )}
+              </div>
+              
+              {/* Budget mensuel estimé */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-3">Budget mensuel estimé</label>
+                <div className="relative">
+                  <input
+                    type="range"
+                    min="25000"
+                    max="500000"
+                    step="25000"
+                    value={formData.budgetMensuel}
+                    onChange={(e) => handleInputChange('budgetMensuel', parseInt(e.target.value))}
+                    className="w-full h-2 rounded-lg appearance-none cursor-pointer"
+                    style={{ 
+                      background: `linear-gradient(to right, #EC681F 0%, #EC681F ${((formData.budgetMensuel - 25000) / (500000 - 25000)) * 100}%, #E5E7EB ${((formData.budgetMensuel - 25000) / (500000 - 25000)) * 100}%, #E5E7EB 100%)`
+                    }}
+                    data-testid="slider-budget"
+                  />
+                  <div className="flex justify-between text-xs text-gray-500 mt-1">
+                    <span>25K</span>
+                    <span>500K+</span>
+                  </div>
+                  <div className="mt-2 text-center">
+                    <span className="font-semibold text-orange-500">
+                      {formData.budgetMensuel.toLocaleString()} FCFA/mois
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Section Documents */}
+        <motion.div 
+          className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+        >
+          <div className="flex items-center space-x-3 mb-6">
+            <div 
+              className="w-8 h-8 rounded-lg flex items-center justify-center"
+              style={{ backgroundColor: '#FEF3E2' }}
+            >
+              <DocumentIcon className="w-5 h-5" style={{ color: '#EC681F' }} />
+            </div>
+            <h2 className="font-semibold text-xl text-gray-900">Documents (optionnel)</h2>
+          </div>
+          
+          <div 
+            className="rounded-xl p-8 text-center border-2 border-dashed transition-all duration-300 hover:border-purple-500 hover:bg-purple-50/50"
+            style={{ 
+              borderColor: '#EC681F',
+              background: 'linear-gradient(135deg, #FEF3E2 0%, #FFFFFF 100%)'
+            }}
+          >
+            <CloudArrowUpIcon className="w-12 h-12 mx-auto mb-4" style={{ color: '#EC681F' }} />
+            <p className="text-gray-600 mb-2">Glissez vos documents ici ou cliquez pour sélectionner</p>
+            <p className="text-sm text-gray-500">RCCM, Statuts, IFU (PDF, max 5MB chacun)</p>
+            <input 
+              type="file" 
+              multiple 
+              accept=".pdf" 
+              className="hidden"
+              onChange={(e) => {
+                if (e.target.files && e.target.files[0]) {
+                  handleFileUpload('documentRccm', e.target.files[0]);
+                }
+              }}
+              data-testid="input-documents"
+            />
+            <button 
+              type="button" 
+              className="mt-4 px-6 py-2 rounded-xl text-white font-medium transition-colors hover:scale-105"
+              style={{ backgroundColor: '#EC681F' }}
+              onClick={() => document.querySelector<HTMLInputElement>('[data-testid="input-documents"]')?.click()}
+              data-testid="button-upload"
+            >
+              Sélectionner des fichiers
+            </button>
+          </div>
+        </motion.div>
+
+        {/* Actions */}
+        <motion.div 
+          className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+        >
+          <button 
+            type="button" 
+            onClick={() => setLocation('/profile/type')}
+            className="flex-1 h-12 px-6 border-2 border-white/50 text-white font-medium rounded-xl hover:bg-white/10 transition-colors"
+            data-testid="button-previous"
+          >
+            Précédent
+          </button>
           <button 
             onClick={handleSubmit}
-            className="w-full h-14 text-white rounded-xl font-semibold text-lg transition-all duration-200 hover:scale-105 shadow-lg"
+            className="flex-1 h-12 px-6 text-white font-medium rounded-xl hover:scale-105 transition-all duration-200 shadow-lg"
             style={{ backgroundColor: '#EC681F' }}
-            data-testid="button-submit"
+            data-testid="button-continue"
           >
-            Finaliser mon profil Pro
+            Continuer
           </button>
         </motion.div>
+
+
       </div>
     </div>
   );

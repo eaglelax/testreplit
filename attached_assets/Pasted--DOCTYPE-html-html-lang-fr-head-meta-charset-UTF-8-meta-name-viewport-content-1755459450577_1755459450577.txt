@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 19 - ProfileFormProScreen (/profile/setup-pro)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+        
+        .pro-glow {
+            box-shadow: 0 0 20px rgba(236, 104, 31, 0.3);
+        }
+        
+        .input-focus:focus {
+            border-color: #EC681F;
+            box-shadow: 0 0 0 4px rgba(236, 104, 31, 0.1);
+            background-color: #FEF3E2;
+        }
+        
+        .pro-progress {
+            background: linear-gradient(to right, #EC681F 0%, #EC681F 60%, #F3F4F6 60%, #F3F4F6 100%);
+        }
+        
+        .checkbox-custom {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #D1D5DB;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .checkbox-custom:checked {
+            background-color: #EC681F;
+            border-color: #EC681F;
+        }
+        
+        .checkbox-custom:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .floating-label {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6B7280;
+            transition: all 0.2s ease-in-out;
+            pointer-events: none;
+            background: white;
+            padding: 0 4px;
+        }
+        
+        .input-field:focus + .floating-label,
+        .input-field:not(:placeholder-shown) + .floating-label {
+            top: 0;
+            font-size: 12px;
+            color: #EC681F;
+            transform: translateY(-50%);
+        }
+        
+        .sector-item:hover {
+            background-color: #FEF3E2;
+            color: #EC681F;
+        }
+        
+        .budget-slider {
+            background: linear-gradient(to right, #EC681F 0%, #EC681F 50%, #E5E7EB 50%, #E5E7EB 100%);
+        }
+        
+        @keyframes orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .orbit-animation {
+            animation: orbit 4s linear infinite;
+        }
+        
+        .upload-zone {
+            border: 2px dashed #EC681F;
+            background: linear-gradient(135deg, #FEF3E2 0%, #FFFFFF 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .upload-zone:hover {
+            border-color: #492884;
+            background: linear-gradient(135deg, #F8F4FF 0%, #FFFFFF 100%);
+        }
+        
+        .sector-dropdown {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .validation-success {
+            color: #EC681F;
+            animation: checkmark 0.6s ease-in-out;
+        }
+        
+        @keyframes checkmark {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen">
+    <!-- Header avec Badge PRO -->
+    <div class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <button class="p-2 hover:bg-gray-50 rounded-lg transition-colors">
+                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #492884 0%, #EC681F 100%);">
+                        <span class="text-white text-lg font-bold">O</span>
+                    </div>
+                    <span class="font-manrope font-bold text-lg" style="color: #492884;">leclub</span>
+                </div>
+                
+                <div class="px-4 py-2 rounded-full text-white font-semibold text-sm pro-glow orbit-animation" style="background-color: #EC681F;">
+                    PRO
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="h-1 pro-progress"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto p-6 space-y-8">
+        <!-- En-tête -->
+        <div class="text-center space-y-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full" style="background: #FEF3E2;">
+                <svg class="w-8 h-8" style="color: #EC681F;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+            </div>
+            <h1 class="font-manrope font-bold text-2xl text-gray-900">Configuration de votre profil Pro</h1>
+            <p class="text-gray-600 max-w-md mx-auto">Complétez vos informations d'entreprise pour bénéficier de tous les avantages Club O Business</p>
+        </div>
+
+        <!-- Section Entreprise -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #FEF3E2;">
+                    <svg class="w-5 h-5" style="color: #EC681F;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H9m0 0H7m2 0v-9a1 1 0 011-1h2a1 1 0 011 1v9"></path>
+                    </svg>
+                </div>
+                <h2 class="font-manrope font-semibold text-xl text-gray-900">Informations entreprise</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="relative">
+                    <input type="text" id="raison-sociale" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" placeholder=" " required>
+                    <label for="raison-sociale" class="floating-label">Raison sociale *</label>
+                </div>
+                
+                <div class="relative">
+                    <input type="text" id="rccm" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" placeholder=" " pattern="CI-[A-Z]{3}-[0-9]{2}-[0-9]{4}-[A-Z][0-9]{2}-[0-9]{5}">
+                    <label for="rccm" class="floating-label">RCCM *</label>
+                    <div class="mt-1 text-xs text-gray-500">Format: CI-ABJ-01-2023-B12-12345</div>
+                    <div id="rccm-validation" class="hidden mt-1">
+                        <span class="validation-success text-sm flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            RCCM valide
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <input type="text" id="ifu" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" placeholder=" ">
+                    <label for="ifu" class="floating-label">IFU</label>
+                </div>
+                
+                <div class="relative">
+                    <input type="text" id="secteur" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" placeholder=" " readonly>
+                    <label for="secteur" class="floating-label">Secteur d'activité *</label>
+                    <button type="button" id="secteur-btn" class="absolute right-3 top-1/2 transform -translate-y-1/2">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Dropdown des secteurs -->
+                    <div id="secteur-dropdown" class="hidden absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-xl shadow-lg z-10 sector-dropdown">
+                        <div class="p-2">
+                            <input type="text" id="secteur-search" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Rechercher un secteur...">
+                        </div>
+                        <div id="secteur-list" class="space-y-1 p-2">
+                            <div class="sector-item px-3 py-2 rounded-lg cursor-pointer text-sm hover:bg-gray-50" data-value="Commerce de détail">Commerce de détail</div>
+                            <div class="sector-item px-3 py-2 rounded-lg cursor-pointer text-sm hover:bg-gray-50" data-value="Restauration">Restauration</div>
+                            <div class="sector-item px-3 py-2 rounded-lg cursor-pointer text-sm hover:bg-gray-50" data-value="Services informatiques">Services informatiques</div>
+                            <div class="sector-item px-3 py-2 rounded-lg cursor-pointer text-sm hover:bg-gray-50" data-value="Construction">Construction</div>
+                            <div class="sector-item px-3 py-2 rounded-lg cursor-pointer text-sm hover:bg-gray-50" data-value="Transport et logistique">Transport et logistique</div>
+                            <div class="sector-item px-3 py-2 rounded-lg cursor-pointer text-sm hover:bg-gray-50" data-value="Santé">Santé</div>
+                            <div class="sector-item px-3 py-2 rounded-lg cursor-pointer text-sm hover:bg-gray-50" data-value="Éducation">Éducation</div>
+                            <div class="sector-item px-3 py-2 rounded-lg cursor-pointer text-sm hover:bg-gray-50" data-value="Industrie manufacturière">Industrie manufacturière</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Responsable -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #FEF3E2;">
+                    <svg class="w-5 h-5" style="color: #EC681F;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </div>
+                <h2 class="font-manrope font-semibold text-xl text-gray-900">Responsable principal</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="relative">
+                    <input type="text" id="prenom-resp" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" placeholder=" " required>
+                    <label for="prenom-resp" class="floating-label">Prénom *</label>
+                </div>
+                
+                <div class="relative">
+                    <input type="text" id="nom-resp" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" placeholder=" " required>
+                    <label for="nom-resp" class="floating-label">Nom *</label>
+                </div>
+                
+                <div class="relative">
+                    <input type="text" id="fonction" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" placeholder=" ">
+                    <label for="fonction" class="floating-label">Fonction</label>
+                </div>
+                
+                <div class="relative">
+                    <input type="email" id="email-pro" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" placeholder=" " required>
+                    <label for="email-pro" class="floating-label">Email professionnel *</label>
+                    <div id="email-suggestion" class="hidden mt-1 text-xs" style="color: #EC681F;">
+                        Suggestion: utiliser un email avec le domaine de votre entreprise
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Adresse -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #FEF3E2;">
+                    <svg class="w-5 h-5" style="color: #EC681F;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h2 class="font-manrope font-semibold text-xl text-gray-900">Localisation</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="relative">
+                    <input type="text" id="siege-social" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" placeholder=" " required>
+                    <label for="siege-social" class="floating-label">Adresse du siège social *</label>
+                </div>
+                
+                <div class="relative">
+                    <select id="ville" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" required>
+                        <option value="" disabled selected></option>
+                        <option value="Abidjan">Abidjan</option>
+                        <option value="Bouaké">Bouaké</option>
+                        <option value="Daloa">Daloa</option>
+                        <option value="San-Pédro">San-Pédro</option>
+                        <option value="Yamoussoukro">Yamoussoukro</option>
+                        <option value="Korhogo">Korhogo</option>
+                        <option value="Man">Man</option>
+                    </select>
+                    <label for="ville" class="floating-label">Ville *</label>
+                </div>
+                
+                <div class="relative md:col-span-2">
+                    <input type="tel" id="contact-principal" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" placeholder=" " required>
+                    <label for="contact-principal" class="floating-label">Contact principal *</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Besoins -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #FEF3E2;">
+                    <svg class="w-5 h-5" style="color: #EC681F;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <h2 class="font-manrope font-semibold text-xl text-gray-900">Besoins de l'entreprise</h2>
+            </div>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-3">Familles de services prioritaires</label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors">
+                            <input type="checkbox" class="checkbox-custom" name="famille" value="restauration">
+                            <span class="text-sm">Restauration</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors">
+                            <input type="checkbox" class="checkbox-custom" name="famille" value="supermarche">
+                            <span class="text-sm">Supermarché</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors">
+                            <input type="checkbox" class="checkbox-custom" name="famille" value="hebergement">
+                            <span class="text-sm">Hébergement</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors">
+                            <input type="checkbox" class="checkbox-custom" name="famille" value="construction">
+                            <span class="text-sm">Construction</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors">
+                            <input type="checkbox" class="checkbox-custom" name="famille" value="automobile">
+                            <span class="text-sm">Automobile</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors">
+                            <input type="checkbox" class="checkbox-custom" name="famille" value="events">
+                            <span class="text-sm">Events</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="relative">
+                        <select id="taille-equipe" class="input-field w-full h-12 px-4 border border-gray-300 rounded-xl input-focus transition-all duration-200" required>
+                            <option value="" disabled selected></option>
+                            <option value="1-5">1-5 employés</option>
+                            <option value="6-20">6-20 employés</option>
+                            <option value="21-50">21-50 employés</option>
+                            <option value="51-100">51-100 employés</option>
+                            <option value="100+">Plus de 100 employés</option>
+                        </select>
+                        <label for="taille-equipe" class="floating-label">Taille de l'équipe *</label>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">Budget mensuel estimé</label>
+                        <div class="relative">
+                            <input type="range" id="budget" min="25000" max="500000" step="25000" value="50000" class="w-full h-2 rounded-lg appearance-none cursor-pointer budget-slider">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>25K</span>
+                                <span>500K+</span>
+                            </div>
+                            <div class="mt-2 text-center">
+                                <span id="budget-value" class="font-semibold" style="color: #EC681F;">50 000 FCFA/mois</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zone d'upload documents -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #FEF3E2;">
+                    <svg class="w-5 h-5" style="color: #EC681F;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <h2 class="font-manrope font-semibold text-xl text-gray-900">Documents (optionnel)</h2>
+            </div>
+            
+            <div class="upload-zone rounded-xl p-8 text-center">
+                <svg class="w-12 h-12 mx-auto mb-4" style="color: #EC681F;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                </svg>
+                <p class="text-gray-600 mb-2">Glissez vos documents ici ou cliquez pour sélectionner</p>
+                <p class="text-sm text-gray-500">RCCM, Statuts, IFU (PDF, max 5MB chacun)</p>
+                <input type="file" id="documents" multiple accept=".pdf" class="hidden">
+                <button type="button" class="mt-4 px-6 py-2 rounded-xl text-white font-medium transition-colors" style="background-color: #EC681F;" onclick="document.getElementById('documents').click()">
+                    Sélectionner des fichiers
+                </button>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+            <button type="button" class="flex-1 h-12 px-6 border-2 border-gray-300 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition-colors">
+                Précédent
+            </button>
+            <button type="submit" class="flex-1 h-12 px-6 text-white font-medium rounded-xl hover:scale-105 transition-all duration-200 shadow-lg" style="background-color: #EC681F;">
+                Continuer
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Validation RCCM en temps réel
+        document.getElementById('rccm').addEventListener('input', function(e) {
+            const rccm = e.target.value;
+            const pattern = /^CI-[A-Z]{3}-[0-9]{2}-[0-9]{4}-[A-Z][0-9]{2}-[0-9]{5}$/;
+            const validation = document.getElementById('rccm-validation');
+            
+            if (pattern.test(rccm)) {
+                validation.classList.remove('hidden');
+                e.target.classList.add('border-orange-500');
+            } else {
+                validation.classList.add('hidden');
+                e.target.classList.remove('border-orange-500');
+            }
+        });
+
+        // Suggestion email professionnel
+        document.getElementById('email-pro').addEventListener('input', function(e) {
+            const email = e.target.value;
+            const suggestion = document.getElementById('email-suggestion');
+            
+            if (email && !email.includes('@gmail.') && !email.includes('@yahoo.') && !email.includes('@hotmail.')) {
+                suggestion.classList.add('hidden');
+            } else if (email.includes('@gmail.') || email.includes('@yahoo.') || email.includes('@hotmail.')) {
+                suggestion.classList.remove('hidden');
+            }
+        });
+
+        // Gestion du dropdown secteur
+        const secteurBtn = document.getElementById('secteur-btn');
+        const secteurDropdown = document.getElementById('secteur-dropdown');
+        const secteurInput = document.getElementById('secteur');
+        const secteurSearch = document.getElementById('secteur-search');
+        const secteurList = document.getElementById('secteur-list');
+
+        secteurBtn.addEventListener('click', function() {
+            secteurDropdown.classList.toggle('hidden');
+        });
+
+        // Fermer le dropdown si on clique ailleurs
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#secteur-btn') && !e.target.closest('#secteur-dropdown')) {
+                secteurDropdown.classList.add('hidden');
+            }
+        });
+
+        // Recherche dans les secteurs
+        secteurSearch.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const items = secteurList.querySelectorAll('.sector-item');
+            
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Sélection d'un secteur
+        secteurList.addEventListener('click', function(e) {
+            if (e.target.classList.contains('sector-item')) {
+                secteurInput.value = e.target.getAttribute('data-value');
+                secteurDropdown.classList.add('hidden');
+                secteurSearch.value = '';
+                
+                // Réinitialiser l'affichage de tous les items
+                const items = secteurList.querySelectorAll('.sector-item');
+                items.forEach(item => item.style.display = 'block');
+            }
+        });
+
+        // Mise à jour du budget
+        const budgetSlider = document.getElementById('budget');
+        const budgetValue = document.getElementById('budget-value');
+
+        budgetSlider.addEventListener('input', function(e) {
+            const value = parseInt(e.target.value);
+            budgetValue.textContent = new Intl.NumberFormat('fr-FR').format(value) + ' FCFA/mois';
+            
+            // Mise à jour du gradient
+            const percentage = (value - 25000) / (500000 - 25000) * 100;
+            e.target.style.background = `linear-gradient(to right, #EC681F 0%, #EC681F ${percentage}%, #E5E7EB ${percentage}%, #E5E7EB 100%)`;
+        });
+
+        // Gestion de l'upload de fichiers
+        const uploadZone = document.querySelector('.upload-zone');
+        const fileInput = document.getElementById('documents');
+
+        uploadZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#492884';
+            this.style.background = 'linear-gradient(135deg, #F8F4FF 0%, #FFFFFF 100%)';
+        });
+
+        uploadZone.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#EC681F';
+            this.style.background = 'linear-gradient(135deg, #FEF3E2 0%, #FFFFFF 100%)';
+        });
+
+        uploadZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        });
+
+        fileInput.addEventListener('change', function(e) {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            for (let file of files) {
+                if (file.type === 'application/pdf' && file.size <= 5 * 1024 * 1024) {
+                    console.log('Fichier accepté:', file.name);
+                    // Ici on peut ajouter la logique d'upload
+                } else {
+                    alert('Seuls les fichiers PDF de moins de 5MB sont acceptés');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
