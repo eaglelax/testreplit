@@ -189,8 +189,8 @@ const PromisesProScreen = () => {
                         minWidth: '100vw'
                       }}
                     />
-                    {/* Overlay pour améliorer la lisibilité */}
-                    <div className="fixed inset-0 w-full h-full bg-black/30 z-10" />
+                    {/* Overlay blanc pour améliorer la lisibilité */}
+                    <div className="fixed inset-0 w-full h-full bg-white/60 z-10" />
                   </>
                 )}
 
@@ -218,10 +218,10 @@ const PromisesProScreen = () => {
                 {/* Contenu du slide - Position fixe */}
                 <div className="absolute top-36 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4 z-20">
                   <div className="space-y-6">
-                    <h2 className={`font-manrope font-bold text-3xl md:text-4xl ${slide.id === 'roi' ? 'text-white' : 'text-club-o-purple'}`}>
+                    <h2 className={`font-manrope font-bold text-3xl md:text-4xl ${slide.id === 'roi' ? 'text-club-o-purple' : 'text-club-o-purple'}`}>
                       {slide.title}
                     </h2>
-                    <p className={`font-inter text-lg max-w-lg mx-auto ${slide.id === 'roi' ? 'text-white' : 'text-gray-700'}`}>
+                    <p className={`font-inter text-lg max-w-lg mx-auto ${slide.id === 'roi' ? 'text-gray-700' : 'text-gray-700'}`}>
                       {slide.id === 'roi' && (
                         <>
                           Réduisez vos coûts opérationnels de{' '}
