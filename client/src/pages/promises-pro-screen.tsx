@@ -194,19 +194,7 @@ const PromisesProScreen = () => {
                   backgroundImage: 'none'
                 }}
               >
-                {/* Image d'arrière-plan spécifique pour le slide ROI */}
-                {slide.id === 'roi' && (
-                  <>
-                    <div 
-                      className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat"
-                      style={{
-                        backgroundImage: `url(${businessWomanUrl})`,
-                        filter: 'blur(1px)'
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-purple-800/20 z-0"></div>
-                  </>
-                )}
+                
                 {/* Icône principale */}
                 <motion.div 
                   className="w-32 h-32 mx-auto mb-8 rounded-full bg-gray-50 flex items-center justify-center relative z-10"
