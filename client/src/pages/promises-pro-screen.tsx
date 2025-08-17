@@ -112,7 +112,7 @@ const PromisesProScreen = () => {
         </div>
       ))}
       {/* Header avec logo */}
-      <header className="text-center py-4 relative z-20">
+      <header className="text-center py-4 relative z-20 mt-[22px] mb-[22px]">
         <motion.div 
           className="relative inline-block mb-4"
           initial={{ opacity: 0, scale: 0.8 }}
