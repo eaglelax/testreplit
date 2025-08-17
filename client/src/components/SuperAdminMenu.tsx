@@ -186,7 +186,19 @@ const SuperAdminMenu = () => {
         { step: 3, name: "Confirmation", path: "/payments/subscription" }
       ]
     },
-    { path: "/subscriptions/active", name: "SubscriptionActiveScreen", description: "Confirmation activation", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { 
+      path: "/subscriptions/active", 
+      name: "PAGE 27 - SubscriptionActiveScreen", 
+      description: "Confirmation activation abonnement avec animations et confettis", 
+      status: 'created', 
+      phase: 'MVP', 
+      lot: "Onboarding",
+      slides: [
+        { step: 1, name: "Animation succès", path: "/subscriptions/active" },
+        { step: 2, name: "Bénéfices débloqués", path: "/subscriptions/active" },
+        { step: 3, name: "Actions rapides", path: "/subscriptions/active" }
+      ]
+    },
 
     // Lot 3 — Profils & Sous-comptes
     { path: "/profile/home", name: "UserProfileScreen", description: "Dashboard profil", status: 'placeholder', phase: 'MVP', lot: "Profils" },
