@@ -9,6 +9,7 @@ import {
 import { useLocation } from "wouter";
 import waveLogoUrl from "@assets/LOGO MOBILE MONEY-04_1755466388118.jpg";
 import orangeMoneyLogoUrl from "@assets/LOGO MOBILE MONEY-03_1755466538206.jpg";
+import mtnMomoLogoUrl from "@assets/LOGO MOBILE MONEY-05_1755466664210.jpg";
 
 const PaymentSubscriptionScreen = () => {
   const [, setLocation] = useLocation();
@@ -58,11 +59,11 @@ const PaymentSubscriptionScreen = () => {
     },
     {
       id: "mtn",
-      name: "MTN Money",
+      name: "MTN MoMo",
       description: "Mobile Money MTN",
       color: "text-yellow-500",
       bgColor: "bg-yellow-50",
-      borderColor: "border-yellow-400"
+      borderColor: "border-yellow-500"
     },
     {
       id: "visa",
@@ -196,9 +197,11 @@ const PaymentSubscriptionScreen = () => {
                       />
                     )}
                     {method.id === 'mtn' && (
-                      <div className={`w-8 h-8 ${method.color} rounded-full flex items-center justify-center bg-current`}>
-                        <span className="text-white font-bold text-sm">M</span>
-                      </div>
+                      <img 
+                        src={mtnMomoLogoUrl} 
+                        alt="MTN MoMo Logo" 
+                        className="w-8 h-8 object-contain"
+                      />
                     )}
                     {method.id === 'visa' && (
                       <CreditCardIcon className={`w-8 h-8 ${method.color}`} />
