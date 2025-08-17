@@ -114,6 +114,19 @@ const SplashScreen = () => {
             Votre application de services premium
           </p>
         </motion.div>
+
+        {/* Bouton PASSER (apparaît après 10 secondes) */}
+        {loadingComplete && (
+          <motion.button
+            initial="hidden"
+            animate="visible"
+            variants={buttonVariants}
+            className="mt-8 bg-club-o-orange hover:bg-club-o-orange/80 text-white px-8 py-3 rounded-full font-manrope font-semibold text-lg transition-colors shadow-lg"
+            data-testid="skip-button"
+          >
+            PASSER
+          </motion.button>
+        )}
       </div>
       {/* Barre de progression */}
       <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 w-80 max-w-[90vw]">
@@ -130,18 +143,7 @@ const SplashScreen = () => {
           Chargement en cours...
         </div>
       </div>
-      {/* Bouton PASSER (apparaît après 10 secondes) */}
-      {loadingComplete && (
-        <motion.button
-          initial="hidden"
-          animate="visible"
-          variants={buttonVariants}
-          className="absolute bottom-8 right-8 bg-club-o-orange hover:bg-club-o-orange/80 text-white px-6 py-3 rounded-full font-manrope font-semibold text-lg transition-colors shadow-lg"
-          data-testid="skip-button"
-        >
-          PASSER
-        </motion.button>
-      )}
+
     </div>
   );
 };
