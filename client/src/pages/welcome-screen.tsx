@@ -9,7 +9,7 @@ import {
   BuildingStorefrontIcon, 
   TruckIcon 
 } from "@heroicons/react/24/outline";
-import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755421580168.png";
+import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 16_1755443985113.png";
 import welcomeBackgroundMobileUrl from "@assets/welcome_background_mobile.png";
 import welcomeBackgroundTabletUrl from "@assets/welcome_background_tablet.png";
 import welcomeBackgroundDesktopUrl from "@assets/welcome_background_desktop.png";
@@ -90,24 +90,13 @@ const WelcomeScreen = () => {
       {/* Header minimal */}
       <header className="py-8 relative z-10">
         <div className="container mx-auto px-6 text-center">
-          <motion.div 
-            className="w-24 h-24 mx-auto relative"
-            animate={{
-              y: [0, -6, 0]
-            }}
-            transition={{
-              duration: 3,
-              ease: "easeInOut",
-              repeat: Infinity
-            }}
-            data-testid="club-o-logo"
-          >
+          <div className="w-24 h-24 mx-auto relative" data-testid="club-o-logo">
             <img 
               src={clubOLogoUrl} 
               alt="Logo Club O 2025" 
               className="w-full h-full object-contain scale-150 mt-[22px] mb-[22px]"
             />
-          </motion.div>
+          </div>
         </div>
       </header>
       {/* Contenu principal */}
