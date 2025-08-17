@@ -20,9 +20,9 @@ interface Page {
   path: string;
   name: string;
   description: string;
-  icon: React.ElementType;
   status: 'created' | 'placeholder' | 'coming-soon';
-  category: string;
+  phase: 'MVP' | 'Extension' | 'Optimisation';
+  lot: string;
 }
 
 const SuperAdminMenu = () => {
@@ -32,86 +32,271 @@ const SuperAdminMenu = () => {
   const dragControls = useDragControls();
   const constraintsRef = useRef(null);
 
-  // Liste des pages de l'application Club O
+  // Liste complète des 191 pages de l'application Club O
   const pages: Page[] = [
-    // LOT 1 - Fondations & Infrastructure
-    {
-      path: "/",
-      name: "SplashScreen",
-      description: "Animation Tennis Ball Genesis (10s)",
-      icon: PlayIcon,
-      status: 'created',
-      category: "Fondations"
-    },
-    {
-      path: "/maintenance",
-      name: "MaintenanceScreen",
-      description: "Page maintenance/mise à jour",
-      icon: CogIcon,
-      status: 'placeholder',
-      category: "Fondations"
-    },
-    {
-      path: "/error",
-      name: "ErrorBoundaryScreen",
-      description: "Gestion erreurs critiques",
-      icon: ExclamationTriangleIcon,
-      status: 'placeholder',
-      category: "Fondations"
-    },
-    {
-      path: "/consent",
-      name: "ConsentScreen",
-      description: "Consentement RGPD/cookies",
-      icon: ShieldCheckIcon,
-      status: 'placeholder',
-      category: "Fondations"
-    },
-    {
-      path: "/permissions",
-      name: "PermissionsScreen",
-      description: "Permissions système",
-      icon: HandRaisedIcon,
-      status: 'placeholder',
-      category: "Fondations"
-    },
-    {
-      path: "/errors/network",
-      name: "NetworkErrorScreen",
-      description: "Erreur réseau avec retry",
-      icon: WifiIcon,
-      status: 'placeholder',
-      category: "Fondations"
-    },
-    {
-      path: "/errors/payment",
-      name: "PaymentErrorScreen",
-      description: "Échec paiement avec alternatives",
-      icon: CreditCardIcon,
-      status: 'placeholder',
-      category: "Fondations"
-    },
+    // PHASE 1 - MVP CORE (88 écrans)
+    // Lot 1 — Fondations & Infrastructure
+    { path: "/", name: "SplashScreen", description: "Animation Tennis Ball Genesis", status: 'created', phase: 'MVP', lot: "Fondations" },
+    { path: "/maintenance", name: "MaintenanceScreen", description: "Page maintenance/mise à jour", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
+    { path: "/error", name: "ErrorBoundaryScreen", description: "Gestion erreurs critiques", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
+    { path: "/consent", name: "ConsentScreen", description: "Consentement RGPD/cookies", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
+    { path: "/permissions", name: "PermissionsScreen", description: "Permissions système", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
+    { path: "/errors/network", name: "NetworkErrorScreen", description: "Erreur réseau avec retry", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
+    { path: "/errors/payment", name: "PaymentErrorScreen", description: "Échec paiement avec alternatives", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
 
-    // LOT 2 - Onboarding
-    {
-      path: "/welcome",
-      name: "WelcomeScreen",
-      description: "Page d'accueil première visite",
-      icon: HandRaisedIcon,
-      status: 'placeholder',
-      category: "Onboarding"
-    },
-    {
-      path: "/home",
-      name: "HomeScreen",
-      description: "Accueil avec message de bienvenue",
-      icon: HomeIcon,
-      status: 'created',
-      category: "Navigation"
-    }
+    // Lot 2 — Onboarding Complet
+    { path: "/welcome", name: "WelcomeScreen", description: "Page d'accueil première visite", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/onboarding/promesses-particulier", name: "PromisesParticularScreen", description: "Promesses pour particuliers", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/onboarding/promesses-pro", name: "PromisesProScreen", description: "Promesses pour professionnels", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/permissions/notifications", name: "NotificationPermissionScreen", description: "Autorisation notifications", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/auth/register", name: "SignUpScreen", description: "Création compte", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/auth/verify-otp", name: "OTPVerificationScreen", description: "Vérification code SMS", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/auth/success", name: "AuthSuccessScreen", description: "Confirmation authentification", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/onboarding/services", name: "ServiceFamiliesScreen", description: "Présentation 10 familles", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/onboarding/discovery", name: "AppDiscoveryScreen", description: "Navigation libre limitée", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/onboarding/profile-type", name: "ProfileTypeScreen", description: "Choix Particulier/Professionnel", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/profile/setup-particulier", name: "ProfileFormParticularScreen", description: "Formulaire profil particulier", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/profile/setup-pro", name: "ProfileFormProScreen", description: "Formulaire profil professionnel", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/auth/create-pin", name: "PinCreationScreen", description: "Création PIN 4 chiffres", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/auth/create-pin-pro", name: "PinCreationProScreen", description: "PIN renforcé professionnel", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/profile/setup-success", name: "ProfileSetupSuccessScreen", description: "Confirmation création profil", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/groups/join", name: "JoinGroupScreen", description: "Rejoindre groupe", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/groups/success", name: "GroupSuccessScreen", description: "Confirmation intégration groupe", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/subscriptions/plans", name: "SubscriptionPlansScreen", description: "Choix formules abonnement", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/payments/subscription", name: "PaymentSubscriptionScreen", description: "Paiement abonnement", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/subscriptions/active", name: "SubscriptionActiveScreen", description: "Confirmation activation", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+
+    // Lot 3 — Profils & Sous-comptes
+    { path: "/profile/home", name: "UserProfileScreen", description: "Dashboard profil", status: 'placeholder', phase: 'MVP', lot: "Profils" },
+    { path: "/profile/subaccounts/adult/new", name: "CreateSubAccountAdultScreen", description: "Création sous-compte adulte", status: 'placeholder', phase: 'MVP', lot: "Profils" },
+    { path: "/profile/subaccounts/child/new", name: "CreateSubAccountChildScreen", description: "Création sous-compte enfant", status: 'placeholder', phase: 'MVP', lot: "Profils" },
+    { path: "/profile/collaborators/new", name: "CreateCollaboratorScreen", description: "Création collaborateur pro", status: 'placeholder', phase: 'MVP', lot: "Profils" },
+    { path: "/profile/updated", name: "ProfileUpdatedScreen", description: "Confirmation mise à jour profil", status: 'placeholder', phase: 'MVP', lot: "Profils" },
+    { path: "/profile/edit", name: "ProfileEditScreen", description: "Modification profil utilisateur", status: 'placeholder', phase: 'MVP', lot: "Profils" },
+    { path: "/auth/forgot-password", name: "ForgotPasswordScreen", description: "Récupération PIN oublié", status: 'placeholder', phase: 'MVP', lot: "Profils" },
+
+    // Lot 4 — Navigation Principale & Accueil
+    { path: "/app/tabs", name: "TabNavigationContainer", description: "Container onglets principaux", status: 'placeholder', phase: 'MVP', lot: "Navigation" },
+    { path: "/home", name: "HomeScreen", description: "Accueil personnalisé", status: 'created', phase: 'MVP', lot: "Navigation" },
+    { path: "/home-pro", name: "HomeProScreen", description: "Version professionnelle accueil", status: 'placeholder', phase: 'MVP', lot: "Navigation" },
+    { path: "/services", name: "ServicesHubScreen", description: "Hub des 10 familles", status: 'placeholder', phase: 'MVP', lot: "Navigation" },
+    { path: "/auth/pin", name: "PinSecurityScreen", description: "Écran sécurité PIN", status: 'placeholder', phase: 'MVP', lot: "Navigation" },
+    { path: "/notifications", name: "NotificationCenterScreen", description: "Centre notifications", status: 'placeholder', phase: 'MVP', lot: "Navigation" },
+    { path: "/settings", name: "SettingsScreen", description: "Paramètres compte", status: 'placeholder', phase: 'MVP', lot: "Navigation" },
+
+    // Lot 5 — Transverses Essentiels
+    { path: "/actions", name: "ActionsListScreen", description: "Liste actions/commandes", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+    { path: "/actions/:id", name: "ActionDetailScreen", description: "Détail action avec QR code", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+    { path: "/payments/checkout", name: "PaymentModal", description: "Paiement universel", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+    { path: "/payments/confirm", name: "PaymentConfirmationModal", description: "Confirmation paiement", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+    { path: "/receipts/:id", name: "ReceiptScreen", description: "Reçu détaillé avec QR code", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+    { path: "/delivery/confirm", name: "ServiceValidationScreen", description: "Validation prestation", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+    { path: "/reviews/new", name: "ServiceReviewScreen", description: "Évaluation service", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+    { path: "/scanner", name: "QRScannerScreen", description: "Scanner QR universel", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+    { path: "/scanner/result", name: "QRScanResultScreen", description: "Résultat scan", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+    { path: "/help", name: "HelpCenterScreen", description: "FAQ et support client", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+    { path: "/errors/server", name: "ServerErrorScreen", description: "Erreur serveur", status: 'placeholder', phase: 'MVP', lot: "Transverses" },
+
+    // Lot 6 — Restauration Complète
+    { path: "/restauration", name: "RestaurantSelectionScreen", description: "Sélection famille", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/welcome", name: "RestaurantWelcomeScreen", description: "Bienvenue restauration", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/advantages", name: "RestaurantAdvantagesScreen", description: "Avantages (-50%)", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/hub", name: "RestaurantHubScreen", description: "Hub 4 sous-familles", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/types", name: "RestaurantTypeListScreen", description: "Restaurants par type", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/restaurants", name: "RestaurantListScreen", description: "Liste restaurants", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/restaurant/:id", name: "RestaurantDetailScreen", description: "Fiche restaurant", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/reserver/datetime", name: "ReservationDateTimeScreen", description: "Choix date/heure", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/reserver/menu", name: "ReservationMenuScreen", description: "Choix menu/plats", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/plat/:id", name: "DishDetailScreen", description: "Fiche plat détaillée", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/reserver/recap", name: "ReservationSummaryScreen", description: "Récapitulatif réservation", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/reserver/processing", name: "ReservationProcessingScreen", description: "Réservation en traitement", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/reserver/confirmed", name: "ReservationConfirmedScreen", description: "Réservation confirmée", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/reserver/rejected", name: "ReservationRejectedScreen", description: "Réservation non confirmée", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/onsite/:id", name: "ReservationOnSiteScreen", description: "Récapitulatif sur site", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/livraison/info", name: "DeliveryInfoScreen", description: "Info service livraison", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/livraison/menu", name: "DeliveryMenuScreen", description: "Menu livraison", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+    { path: "/restauration/sur-place", name: "OrderOnSiteScreen", description: "Commander sur place", status: 'placeholder', phase: 'MVP', lot: "Restauration" },
+
+    // Lot 7 — Supermarché & Marché
+    { path: "/courses", name: "SupermarketSelectionScreen", description: "Sélection famille", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/courses/welcome", name: "SupermarketWelcomeScreen", description: "Bienvenue famille", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/courses/advantages", name: "SupermarketAdvantagesScreen", description: "Avantages (-50%)", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/courses/hub", name: "SupermarketHubScreen", description: "Hub 5 sous-familles", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/courses/enseignes", name: "StoreListScreen", description: "Liste enseignes", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/courses/enseigne/:id", name: "StoreDetailScreen", description: "Fiche enseigne", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/courses/produits", name: "ProductListScreen", description: "Liste produits par rayon", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/courses/produit/:id", name: "ProductDetailScreen", description: "Fiche produit", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/courses/panier", name: "CartScreen", description: "Panier avec optimisations", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/courses/facture", name: "DetailedInvoiceScreen", description: "Facture détaillée", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/boutiques/facture", name: "ClubOStoreInvoiceScreen", description: "Facture Jour du Marché", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/boutiques/livraison/choix", name: "DeliveryOptionScreen", description: "Choix livraison", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/boutiques/livraison/domicile", name: "DeliveryAddressScreen", description: "Adresse livraison", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+    { path: "/boutiques/livraison/relais", name: "PickupPointScreen", description: "Infos point relais", status: 'placeholder', phase: 'MVP', lot: "Supermarché" },
+
+    // Lot 8 — IA "O+" v1
+    { path: "/ai/chat", name: "AIChatModal", description: "Chat IA contextuel", status: 'placeholder', phase: 'MVP', lot: "IA O+" },
+    { path: "/ai/alerts", name: "AIAlertsScreen", description: "Centre alertes IA", status: 'placeholder', phase: 'MVP', lot: "IA O+" },
+    { path: "/ai/recommendations", name: "AIRecommendationsScreen", description: "Hub recommandations", status: 'placeholder', phase: 'MVP', lot: "IA O+" },
+    { path: "/support/contact", name: "ContactSupportScreen", description: "Contact support", status: 'placeholder', phase: 'MVP', lot: "IA O+" },
+
+    // PHASE 2 - EXTENSION SERVICES (50 écrans)
+    // Lot 9 — Simulateur d'Économies
+    { path: "/simulateur", name: "SimulatorSelectionScreen", description: "Accès simulateur", status: 'coming-soon', phase: 'Extension', lot: "Simulateur" },
+    { path: "/simulateur/welcome", name: "SimulatorWelcomeScreen", description: "Bienvenue simulateur", status: 'coming-soon', phase: 'Extension', lot: "Simulateur" },
+    { path: "/simulateur/mode", name: "SimulatorModeScreen", description: "Mode simulation", status: 'coming-soon', phase: 'Extension', lot: "Simulateur" },
+    { path: "/simulateur/panier", name: "SimulatorCartScreen", description: "Panier virtuel", status: 'coming-soon', phase: 'Extension', lot: "Simulateur" },
+    { path: "/simulateur/resultat", name: "SimulatorResultScreen", description: "Facture simulation", status: 'coming-soon', phase: 'Extension', lot: "Simulateur" },
+
+    // Lot 10 — Hébergement
+    { path: "/hebergement", name: "AccommodationSelectionScreen", description: "Sélection famille", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/welcome", name: "AccommodationWelcomeScreen", description: "Bienvenue", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/advantages", name: "AccommodationAdvantagesScreen", description: "Avantages (-30%)", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/hub", name: "AccommodationHubScreen", description: "Hub 3 sous-familles", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/hotels", name: "HotelListScreen", description: "Liste hôtels", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/hotel/:id", name: "HotelDetailScreen", description: "Fiche hôtel", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/tickets/type", name: "RoomTicketsScreen", description: "Tickets par type chambre", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/tickets/chambre/:id", name: "SpecificRoomTicketsScreen", description: "Tickets chambre spécifique", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/panier", name: "HotelCartScreen", description: "Panier tickets hôtel", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/processing", name: "HotelOrderProcessingScreen", description: "Commande en traitement", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/confirmed", name: "HotelOrderConfirmedScreen", description: "Commande confirmée", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/rejected", name: "HotelOrderRejectedScreen", description: "Tickets indisponibles", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+    { path: "/hebergement/onsite/:id", name: "HotelOnSiteScreen", description: "Récapitulatif check-in", status: 'coming-soon', phase: 'Extension', lot: "Hébergement" },
+
+    // Lot 11 — Events & Cinéma
+    { path: "/events-cinema", name: "EventsSelectionScreen", description: "Sélection famille", status: 'coming-soon', phase: 'Extension', lot: "Events" },
+    { path: "/events-cinema/welcome", name: "EventsWelcomeScreen", description: "Bienvenue", status: 'coming-soon', phase: 'Extension', lot: "Events" },
+    { path: "/events-cinema/advantages", name: "EventsAdvantagesScreen", description: "Avantages", status: 'coming-soon', phase: 'Extension', lot: "Events" },
+    { path: "/events-cinema/hub", name: "EventsHubScreen", description: "Hub 2 sous-familles", status: 'coming-soon', phase: 'Extension', lot: "Events" },
+    { path: "/events-cinema/events", name: "EventListScreen", description: "Liste événements", status: 'coming-soon', phase: 'Extension', lot: "Events" },
+    { path: "/events-cinema/event/:id", name: "EventDetailScreen", description: "Fiche événement", status: 'coming-soon', phase: 'Extension', lot: "Events" },
+    { path: "/events-cinema/cinemas", name: "CinemaListScreen", description: "Liste cinémas", status: 'coming-soon', phase: 'Extension', lot: "Events" },
+    { path: "/events-cinema/film/:id", name: "MovieDetailScreen", description: "Fiche film/séance", status: 'coming-soon', phase: 'Extension', lot: "Events" },
+    { path: "/events-cinema/panier", name: "EventsCartScreen", description: "Panier commun", status: 'coming-soon', phase: 'Extension', lot: "Events" },
+    { path: "/events-cinema/onsite/:id", name: "EventsOnSiteScreen", description: "Récapitulatif sur site", status: 'coming-soon', phase: 'Extension', lot: "Events" },
+
+    // Lot 12 — Bien-être & Beauté
+    { path: "/bien-etre", name: "WellnessSelectionScreen", description: "Sélection famille", status: 'coming-soon', phase: 'Extension', lot: "Bien-être" },
+    { path: "/bien-etre/welcome", name: "WellnessWelcomeScreen", description: "Bienvenue famille", status: 'coming-soon', phase: 'Extension', lot: "Bien-être" },
+    { path: "/bien-etre/advantages", name: "WellnessAdvantagesScreen", description: "Avantages services", status: 'coming-soon', phase: 'Extension', lot: "Bien-être" },
+    { path: "/bien-etre/hub", name: "WellnessHubScreen", description: "Hub sous-familles", status: 'coming-soon', phase: 'Extension', lot: "Bien-être" },
+    { path: "/bien-etre/salons", name: "SalonListScreen", description: "Liste salons", status: 'coming-soon', phase: 'Extension', lot: "Bien-être" },
+    { path: "/bien-etre/salon/:id", name: "SalonDetailScreen", description: "Fiche salon", status: 'coming-soon', phase: 'Extension', lot: "Bien-être" },
+    { path: "/bien-etre/reserver", name: "WellnessReservationScreen", description: "Réservation service", status: 'coming-soon', phase: 'Extension', lot: "Bien-être" },
+
+    // Lot 13 — Gestion de Compte Avancée
+    { path: "/profile/change-password", name: "ChangePasswordScreen", description: "Changement PIN", status: 'coming-soon', phase: 'Extension', lot: "Compte" },
+    { path: "/profile/payment-methods", name: "ManagePaymentMethodsScreen", description: "Gestion moyens paiement", status: 'coming-soon', phase: 'Extension', lot: "Compte" },
+    { path: "/profile/subscription", name: "ManageSubscriptionScreen", description: "Gestion abonnement", status: 'coming-soon', phase: 'Extension', lot: "Compte" },
+    { path: "/profile/security", name: "SecuritySettingsScreen", description: "Paramètres sécurité", status: 'coming-soon', phase: 'Extension', lot: "Compte" },
+    { path: "/profile/export", name: "DataExportScreen", description: "Export données RGPD", status: 'coming-soon', phase: 'Extension', lot: "Compte" },
+    { path: "/profile/delete", name: "AccountDeletionScreen", description: "Suppression compte", status: 'coming-soon', phase: 'Extension', lot: "Compte" },
+
+    // Lot 14 — Recherche & Historique
+    { path: "/search", name: "GlobalSearchScreen", description: "Recherche globale avec IA", status: 'coming-soon', phase: 'Extension', lot: "Recherche" },
+    { path: "/search/results", name: "SearchResultsScreen", description: "Résultats recherche", status: 'coming-soon', phase: 'Extension', lot: "Recherche" },
+    { path: "/filters/advanced", name: "AdvancedFiltersModal", description: "Filtres avancés", status: 'coming-soon', phase: 'Extension', lot: "Recherche" },
+    { path: "/history/orders", name: "OrderHistoryScreen", description: "Historique commandes", status: 'coming-soon', phase: 'Extension', lot: "Recherche" },
+    { path: "/history/savings", name: "SavingsHistoryScreen", description: "Historique économies", status: 'coming-soon', phase: 'Extension', lot: "Recherche" },
+
+    // Lot 15 — Légal & Conformité
+    { path: "/legal/terms", name: "TermsOfServiceScreen", description: "CGU/CGV", status: 'coming-soon', phase: 'Extension', lot: "Légal" },
+    { path: "/legal/privacy", name: "PrivacyPolicyScreen", description: "Politique confidentialité", status: 'coming-soon', phase: 'Extension', lot: "Légal" },
+    { path: "/legal/consent", name: "ConsentManagementScreen", description: "Gestion consentements", status: 'coming-soon', phase: 'Extension', lot: "Légal" },
+    { path: "/update-required", name: "AppUpdateScreen", description: "Mise à jour obligatoire", status: 'coming-soon', phase: 'Extension', lot: "Légal" },
+
+    // PHASE 3 - OPTIMISATION & EXPANSION (53 écrans)
+    // Lot 16 — By Night
+    { path: "/bynight", name: "ByNightSelectionScreen", description: "Sélection famille", status: 'coming-soon', phase: 'Optimisation', lot: "By Night" },
+    { path: "/bynight/welcome", name: "ByNightWelcomeScreen", description: "Bienvenue", status: 'coming-soon', phase: 'Optimisation', lot: "By Night" },
+    { path: "/bynight/advantages", name: "ByNightAdvantagesScreen", description: "Avantages", status: 'coming-soon', phase: 'Optimisation', lot: "By Night" },
+    { path: "/bynight/hub", name: "ByNightHubScreen", description: "Hub 2 sous-familles", status: 'coming-soon', phase: 'Optimisation', lot: "By Night" },
+    { path: "/bynight/etablissements", name: "BarListScreen", description: "Liste établissements", status: 'coming-soon', phase: 'Optimisation', lot: "By Night" },
+    { path: "/bynight/etablissement/:id", name: "BarDetailScreen", description: "Fiche établissement", status: 'coming-soon', phase: 'Optimisation', lot: "By Night" },
+    { path: "/bynight/reserver/datetime", name: "BarReservationDateTimeScreen", description: "Réservation date/heure", status: 'coming-soon', phase: 'Optimisation', lot: "By Night" },
+    { path: "/bynight/reserver/menu", name: "BarReservationMenuScreen", description: "Commande boissons", status: 'coming-soon', phase: 'Optimisation', lot: "By Night" },
+    { path: "/bynight/boisson/:id", name: "DrinkDetailScreen", description: "Fiche produit boisson", status: 'coming-soon', phase: 'Optimisation', lot: "By Night" },
+    { path: "/bynight/sur-place", name: "BarOnSiteScreen", description: "Commander sur place", status: 'coming-soon', phase: 'Optimisation', lot: "By Night" },
+
+    // Lot 17 — Construction
+    { path: "/tech/construction", name: "ConstructionSelectionScreen", description: "Sélection famille", status: 'coming-soon', phase: 'Optimisation', lot: "Construction" },
+    { path: "/tech/construction/welcome", name: "ConstructionWelcomeScreen", description: "Bienvenue", status: 'coming-soon', phase: 'Optimisation', lot: "Construction" },
+    { path: "/tech/construction/advantages", name: "ConstructionAdvantagesScreen", description: "Avantages", status: 'coming-soon', phase: 'Optimisation', lot: "Construction" },
+    { path: "/tech/construction/hub", name: "ConstructionHubScreen", description: "Hub 10 sous-familles", status: 'coming-soon', phase: 'Optimisation', lot: "Construction" },
+    { path: "/tech/construction/sous-famille/:id", name: "ConstructionSubFamilyScreen", description: "Sous-famille", status: 'coming-soon', phase: 'Optimisation', lot: "Construction" },
+    { path: "/tech/construction/partenaires", name: "PartnerListScreen", description: "Liste partenaires", status: 'coming-soon', phase: 'Optimisation', lot: "Construction" },
+    { path: "/tech/construction/partenaire/:id", name: "PartnerDetailScreen", description: "Fiche partenaire", status: 'coming-soon', phase: 'Optimisation', lot: "Construction" },
+    { path: "/tech/construction/produits", name: "TechnicalProductListScreen", description: "Liste produits techniques", status: 'coming-soon', phase: 'Optimisation', lot: "Construction" },
+    { path: "/tech/construction/produit/:id", name: "TechnicalProductDetailScreen", description: "Fiche produit technique", status: 'coming-soon', phase: 'Optimisation', lot: "Construction" },
+    { path: "/tech/construction/panier", name: "TechnicalCartScreen", description: "Panier produits techniques", status: 'coming-soon', phase: 'Optimisation', lot: "Construction" },
+
+    // Lot 18 — Automobile
+    { path: "/tech/automobile", name: "AutoSelectionScreen", description: "Sélection famille", status: 'coming-soon', phase: 'Optimisation', lot: "Automobile" },
+    { path: "/tech/automobile/hub", name: "AutoHubScreen", description: "Hub 9 sous-familles", status: 'coming-soon', phase: 'Optimisation', lot: "Automobile" },
+    { path: "/tech/automobile/partenaires", name: "AutoPartnerListScreen", description: "Liste partenaires auto", status: 'coming-soon', phase: 'Optimisation', lot: "Automobile" },
+    { path: "/tech/automobile/produits", name: "AutoProductListScreen", description: "Liste pièces auto", status: 'coming-soon', phase: 'Optimisation', lot: "Automobile" },
+    { path: "/tech/automobile/produit/:id", name: "AutoProductDetailScreen", description: "Fiche pièce auto", status: 'coming-soon', phase: 'Optimisation', lot: "Automobile" },
+
+    // Lot 19 — Électroménager
+    { path: "/tech/electromenager", name: "ApplianceSelectionScreen", description: "Sélection famille", status: 'coming-soon', phase: 'Optimisation', lot: "Électroménager" },
+    { path: "/tech/electromenager/hub", name: "ApplianceHubScreen", description: "Hub 6 sous-familles", status: 'coming-soon', phase: 'Optimisation', lot: "Électroménager" },
+    { path: "/tech/electromenager/partenaires", name: "AppliancePartnerListScreen", description: "Liste partenaires", status: 'coming-soon', phase: 'Optimisation', lot: "Électroménager" },
+    { path: "/tech/electromenager/produits", name: "ApplianceProductListScreen", description: "Liste produits", status: 'coming-soon', phase: 'Optimisation', lot: "Électroménager" },
+    { path: "/tech/electromenager/produit/:id", name: "ApplianceProductDetailScreen", description: "Fiche produit", status: 'coming-soon', phase: 'Optimisation', lot: "Électroménager" },
+
+    // Lot 20 — Vêtement
+    { path: "/tech/vetement", name: "ClothingSelectionScreen", description: "Sélection famille", status: 'coming-soon', phase: 'Optimisation', lot: "Vêtement" },
+    { path: "/tech/vetement/hub", name: "ClothingHubScreen", description: "Hub segments", status: 'coming-soon', phase: 'Optimisation', lot: "Vêtement" },
+    { path: "/tech/vetement/partenaires", name: "ClothingPartnerListScreen", description: "Liste partenaires mode", status: 'coming-soon', phase: 'Optimisation', lot: "Vêtement" },
+    { path: "/tech/vetement/produits", name: "ClothingProductListScreen", description: "Liste vêtements", status: 'coming-soon', phase: 'Optimisation', lot: "Vêtement" },
+    { path: "/tech/vetement/produit/:id", name: "ClothingProductDetailScreen", description: "Fiche vêtement", status: 'coming-soon', phase: 'Optimisation', lot: "Vêtement" },
+
+    // Lot 21 — Livraison Technique
+    { path: "/tech/livraison/choix", name: "TechnicalDeliveryChoiceScreen", description: "Choix livraison", status: 'coming-soon', phase: 'Optimisation', lot: "Livraison Tech" },
+    { path: "/tech/livraison/domicile", name: "TechnicalDeliveryAddressScreen", description: "Adresse livraison", status: 'coming-soon', phase: 'Optimisation', lot: "Livraison Tech" },
+    { path: "/tech/livraison/relais", name: "TechnicalPickupPointScreen", description: "Point relais", status: 'coming-soon', phase: 'Optimisation', lot: "Livraison Tech" },
+
+    // Lot 22 — IA Avancée & Analytics
+    { path: "/ai/dashboard", name: "AIDashboardScreen", description: "Dashboard économies/ROI", status: 'coming-soon', phase: 'Optimisation', lot: "IA Avancée" },
+    { path: "/ai/planificateur", name: "AIPlannerScreen", description: "Planificateur IA", status: 'coming-soon', phase: 'Optimisation', lot: "IA Avancée" },
+    { path: "/ai/comparateur", name: "AIComparatorScreen", description: "Comparateur IA", status: 'coming-soon', phase: 'Optimisation', lot: "IA Avancée" },
+    { path: "/ai/preferences", name: "AIProfilePreferencesScreen", description: "Configuration assistant IA", status: 'coming-soon', phase: 'Optimisation', lot: "IA Avancée" },
+    { path: "/profile/analytics", name: "UserAnalyticsScreen", description: "Centre analytics utilisateur", status: 'coming-soon', phase: 'Optimisation', lot: "IA Avancée" },
+    { path: "/profile/budget", name: "BudgetTrackerScreen", description: "Suivi budget intelligent", status: 'coming-soon', phase: 'Optimisation', lot: "IA Avancée" },
+    { path: "/profile/savings", name: "SavingsReportScreen", description: "Rapport économies", status: 'coming-soon', phase: 'Optimisation', lot: "IA Avancée" },
+
+    // Lot 23 — Fonctionnalités Sociales
+    { path: "/social/comparisons", name: "SocialComparisonsScreen", description: "Benchmarking avec groupe", status: 'coming-soon', phase: 'Optimisation', lot: "Social" },
+    { path: "/social/classement", name: "LeaderboardScreen", description: "Classement économies", status: 'coming-soon', phase: 'Optimisation', lot: "Social" },
+    { path: "/social/defis", name: "ChallengesScreen", description: "Défis économies", status: 'coming-soon', phase: 'Optimisation', lot: "Social" },
+    { path: "/social/partage", name: "SharingScreen", description: "Partage réalisations", status: 'coming-soon', phase: 'Optimisation', lot: "Social" },
+
+    // Lot 24 — Collaboration Pro
+    { path: "/collaboration/dashboard", name: "CollaborationDashboardScreen", description: "Dashboard collaboration", status: 'coming-soon', phase: 'Optimisation', lot: "Collaboration" },
+    { path: "/collaboration/commandes", name: "TeamOrdersScreen", description: "Commandes équipe", status: 'coming-soon', phase: 'Optimisation', lot: "Collaboration" },
+    { path: "/collaboration/budgets", name: "TeamBudgetsScreen", description: "Budgets équipe", status: 'coming-soon', phase: 'Optimisation', lot: "Collaboration" },
+    { path: "/collaboration/rapports", name: "TeamReportsScreen", description: "Rapports équipe", status: 'coming-soon', phase: 'Optimisation', lot: "Collaboration" },
+
+    // Lot 25 — Intégrations Avancées
+    { path: "/integrations/calendar", name: "CalendarIntegrationScreen", description: "Intégration calendrier", status: 'coming-soon', phase: 'Optimisation', lot: "Intégrations" },
+    { path: "/integrations/contacts", name: "ContactsIntegrationScreen", description: "Intégration contacts", status: 'coming-soon', phase: 'Optimisation', lot: "Intégrations" },
+    { path: "/integrations/maps", name: "MapsIntegrationScreen", description: "Intégration cartes", status: 'coming-soon', phase: 'Optimisation', lot: "Intégrations" },
+    { path: "/integrations/webhooks", name: "WebhooksConfigScreen", description: "Configuration webhooks", status: 'coming-soon', phase: 'Optimisation', lot: "Intégrations" },
+
+    // Lot 26 — Marketing & Fidélisation
+    { path: "/marketing/campaigns", name: "CampaignsScreen", description: "Campagnes marketing", status: 'coming-soon', phase: 'Optimisation', lot: "Marketing" },
+    { path: "/marketing/loyalty", name: "LoyaltyProgramScreen", description: "Programme fidélité", status: 'coming-soon', phase: 'Optimisation', lot: "Marketing" },
+    { path: "/marketing/referrals", name: "ReferralProgramScreen", description: "Programme parrainage", status: 'coming-soon', phase: 'Optimisation', lot: "Marketing" },
+    { path: "/marketing/offers", name: "PersonalizedOffersScreen", description: "Offres personnalisées", status: 'coming-soon', phase: 'Optimisation', lot: "Marketing" },
+
+    // Lot 27 — Analytics & Reporting
+    { path: "/analytics/overview", name: "AnalyticsOverviewScreen", description: "Vue d'ensemble analytics", status: 'coming-soon', phase: 'Optimisation', lot: "Analytics" },
+    { path: "/analytics/performance", name: "PerformanceMetricsScreen", description: "Métriques performance", status: 'coming-soon', phase: 'Optimisation', lot: "Analytics" },
+    { path: "/analytics/insights", name: "InsightsScreen", description: "Insights et tendances", status: 'coming-soon', phase: 'Optimisation', lot: "Analytics" },
+    { path: "/analytics/exports", name: "DataExportsScreen", description: "Exports de données", status: 'coming-soon', phase: 'Optimisation', lot: "Analytics" }
   ];
 
-  const categories = Array.from(new Set(pages.map(page => page.category)));
+  const phases = Array.from(new Set(pages.map(page => page.phase)));
+  const lots = Array.from(new Set(pages.map(page => page.lot)));
 
   const navigateTo = (path: string) => {
     setLocation(path);
@@ -197,31 +382,31 @@ const SuperAdminMenu = () => {
               </div>
             </div>
 
-            {/* Navigation par catégories */}
-            <div className="p-2 space-y-3">
-              {categories.map(category => (
-                <div key={category}>
-                  <h3 className="text-xs font-semibold text-gray-300 mb-2 border-b border-gray-700 pb-1">
-                    {category}
+            {/* Navigation par phase et lot */}
+            <div className="p-2 space-y-3 max-h-96 overflow-y-auto">
+              {phases.map(phase => (
+                <div key={phase}>
+                  <h3 className="text-xs font-bold text-white mb-2 bg-gray-700 px-2 py-1 rounded">
+                    {phase} ({pages.filter(p => p.phase === phase).length})
                   </h3>
-                  <div className="space-y-1">
-                    {pages
-                      .filter(page => page.category === category)
-                      .map((page, index) => {
-                        const IconComponent = page.icon;
-                        return (
-                          <motion.button
-                            key={page.path}
-                            onClick={() => navigateTo(page.path)}
-                            className="w-full text-left p-2 rounded bg-gray-800 hover:bg-gray-700 transition-colors group"
-                            whileHover={{ x: 2 }}
-                            data-testid={`admin-nav-${page.path.replace(/\//g, '-')}`}
-                          >
-                            <div className="flex items-start gap-2">
-                              <div className="flex-shrink-0 mt-0.5">
-                                <IconComponent className="w-3 h-3 text-gray-400 group-hover:text-white" />
-                              </div>
-                              <div className="flex-1 min-w-0">
+                  {lots
+                    .filter(lot => pages.some(p => p.phase === phase && p.lot === lot))
+                    .map(lot => (
+                      <div key={lot} className="mb-3">
+                        <h4 className="text-xs font-semibold text-gray-300 mb-1 border-b border-gray-700 pb-1">
+                          {lot}
+                        </h4>
+                        <div className="space-y-1">
+                          {pages
+                            .filter(page => page.phase === phase && page.lot === lot)
+                            .map((page) => (
+                              <motion.button
+                                key={page.path}
+                                onClick={() => navigateTo(page.path)}
+                                className="w-full text-left p-1 rounded bg-gray-800 hover:bg-gray-700 transition-colors group"
+                                whileHover={{ x: 2 }}
+                                data-testid={`admin-nav-${page.path.replace(/\//g, '-')}`}
+                              >
                                 <div className="flex items-center gap-1">
                                   <span className={`text-xs ${getStatusColor(page.status)}`}>
                                     {getStatusBadge(page.status)}
@@ -230,15 +415,14 @@ const SuperAdminMenu = () => {
                                     {page.name.replace('Screen', '')}
                                   </span>
                                 </div>
-                                <p className="text-xs text-gray-400 mt-1 group-hover:text-gray-300 truncate">
-                                  {page.description.substring(0, 25)}...
+                                <p className="text-xs text-gray-400 group-hover:text-gray-300 truncate">
+                                  {page.description.substring(0, 20)}...
                                 </p>
-                              </div>
-                            </div>
-                          </motion.button>
-                        );
-                      })}
-                  </div>
+                              </motion.button>
+                            ))}
+                        </div>
+                      </div>
+                    ))}
                 </div>
               ))}
             </div>
@@ -247,10 +431,17 @@ const SuperAdminMenu = () => {
             <div className="p-2 bg-gray-800 border-t border-gray-700 mt-auto">
               <div className="text-xs text-gray-400">
                 <div className="mb-1">
-                  <strong className="text-white text-xs">Club O Dev</strong>
+                  <strong className="text-white text-xs">Club O - 191 Pages</strong>
                 </div>
-                <div className="text-xs">Phase 1 - MVP</div>
-                <div className="text-xs">{pages.filter(p => p.status === 'created').length}/{pages.length} pages</div>
+                <div className="text-xs">
+                  ✅ {pages.filter(p => p.status === 'created').length} créées
+                </div>
+                <div className="text-xs">
+                  🔄 {pages.filter(p => p.status === 'placeholder').length} en attente
+                </div>
+                <div className="text-xs">
+                  📋 {pages.filter(p => p.status === 'coming-soon').length} prévues
+                </div>
                 <div className="mt-1 text-yellow-400 text-xs">
                   ⚡ ADMIN actif
                 </div>

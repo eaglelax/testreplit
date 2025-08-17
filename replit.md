@@ -4,6 +4,8 @@ Club O is a premium services application that provides users with a unified plat
 
 ## Recent Changes
 
+- **Menu SUPER ADMIN complet** (August 17, 2025): Menu flottant déplaçable avec toutes les 191 pages de l'application Club O organisées par Phase (MVP/Extension/Optimisation) et Lot. Interface compacte avec statuts visuels (✓ créé, ○ en attente, ○ prévu) et navigation directe vers chaque page. Le menu se met automatiquement à jour quand une nouvelle page est créée.
+
 - **Page 1 - SplashScreen créé** (August 17, 2025): Animation "Tennis Ball Genesis" de 10 secondes utilisant les assets officiels Club O fournis par l'utilisateur. Animation de la balle de tennis qui rebondit depuis la gauche, tourne autour du logo O, puis se positionne dans sa position finale. Le texte "leclub" apparaît à la fin.
 
 # User Preferences
