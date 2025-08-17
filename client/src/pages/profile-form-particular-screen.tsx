@@ -147,25 +147,7 @@ const ProfileFormParticularScreen: React.FC = () => {
       {/* Header avec logo et progress */}
       <div className="bg-white/10 backdrop-blur-sm border-b border-white/20">
         <div className="max-w-md mx-auto px-4 py-6">
-          {/* Logo Club O */}
-          <motion.div 
-            className="flex justify-center mb-8"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="relative">
-              <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg" style={{ background: 'linear-gradient(135deg, #492884, #5D3A9A)' }}>
-                O
-              </div>
-              <motion.div 
-                className="w-3 h-3 rounded-full absolute -bottom-1 -right-1"
-                style={{ backgroundColor: '#EC681F' }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              />
-            </div>
-          </motion.div>
+          
           
           {/* Progress bar */}
           <motion.div 
