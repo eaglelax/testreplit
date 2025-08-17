@@ -8,7 +8,7 @@ import {
   CurrencyDollarIcon,
   SparklesIcon
 } from "@heroicons/react/24/outline";
-import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
+import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 16_1755430926169.png';
 import roiBackgroundUrl from '@assets/10_1755430177959.png';
 import teamBackgroundUrl from '@assets/11_1755430285903.png';
 import aiBackgroundUrl from '@assets/12_1755430410343.png';
