@@ -38,36 +38,39 @@ const SplashScreen = () => {
       className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-8 bg-club-o-bg"
       data-testid="splash-container"
     >
-      {/* Logo Club O avec animation de fondu - proportions doublées */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={logoVariants}
-        className="mb-12 flex items-center justify-center"
-        data-testid="logo-container"
-      >
-        <img 
-          src={logoClubO}
-          alt="Club O - leclub"
-          className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw]"
-        />
-      </motion.div>
+      {/* Container centré pour logo + texte */}
+      <div className="flex flex-col items-center justify-center">
+        {/* Logo Club O avec animation de fondu - proportions doublées */}
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={logoVariants}
+          className="mb-6 flex items-center justify-center"
+          data-testid="logo-container"
+        >
+          <img 
+            src={logoClubO}
+            alt="Club O - leclub"
+            className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw]"
+          />
+        </motion.div>
 
-      {/* Message de bienvenue */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={welcomeVariants}
-        className="text-center space-y-4"
-        data-testid="welcome-message"
-      >
-        <h1 className="text-white text-2xl md:text-3xl font-manrope font-bold">
-          Bienvenue dans Club O
-        </h1>
-        <p className="text-white/80 text-lg md:text-xl font-inter">
-          Votre application de services premium
-        </p>
-      </motion.div>
+        {/* Message de bienvenue */}
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={welcomeVariants}
+          className="text-center space-y-3"
+          data-testid="welcome-message"
+        >
+          <h1 className="text-white text-2xl md:text-3xl font-manrope font-bold">
+            Bienvenue dans Club O
+          </h1>
+          <p className="text-white/80 text-lg md:text-xl font-inter">
+            Votre application de services premium
+          </p>
+        </motion.div>
+      </div>
     </div>
   );
 };
