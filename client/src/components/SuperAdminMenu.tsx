@@ -123,7 +123,18 @@ const SuperAdminMenu = () => {
         { step: 3, name: "Succès", path: "/auth/create-pin-pro" }
       ]
     },
-    { path: "/profile/setup-success", name: "ProfileSetupSuccessScreen", description: "Confirmation création profil", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { 
+      path: "/profile/setup-success", 
+      name: "PAGE 22 - ProfileSetupSuccessScreen", 
+      description: "Confirmation création profil avec animations", 
+      status: 'created', 
+      phase: 'MVP', 
+      lot: "Onboarding",
+      slides: [
+        { step: 1, name: "Succès", path: "/profile/setup-success" },
+        { step: 2, name: "Redirection", path: "/profile/setup-success" }
+      ]
+    },
     { path: "/groups/join", name: "JoinGroupScreen", description: "Rejoindre groupe", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/groups/success", name: "GroupSuccessScreen", description: "Confirmation intégration groupe", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/subscriptions/plans", name: "SubscriptionPlansScreen", description: "Choix formules abonnement", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },

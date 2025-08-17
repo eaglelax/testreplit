@@ -26,6 +26,7 @@ import ProfileFormParticularScreen from "@/pages/profile-form-particular-screen"
 import ProfileFormProScreen from "@/pages/profile-form-pro-screen";
 import PinCreationScreen from "@/pages/pin-creation-screen";
 import PinCreationProScreen from "@/pages/pin-creation-pro-screen";
+import ProfileSetupSuccessScreen from "@/pages/profile-setup-success-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 // Composant pour gérer le scroll vers le haut lors des changements de route
@@ -106,6 +107,9 @@ function Router() {
       
       {/* PAGE 21 - PinCreationProScreen */}
       <Route path="/auth/create-pin-pro" component={PinCreationProScreen} />
+      
+      {/* PAGE 22 - ProfileSetupSuccessScreen */}
+      <Route path="/profile/setup-success" component={ProfileSetupSuccessScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

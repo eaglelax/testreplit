@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 22 - ProfileSetupSuccessScreen (/profile/setup-success)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particle-orbit 8s linear infinite;
+        }
+
+        .particle.orange {
+            background: #EC681F;
+            box-shadow: 0 0 8px rgba(236, 104, 31, 0.4);
+        }
+
+        .particle.purple {
+            background: #492884;
+            box-shadow: 0 0 8px rgba(73, 40, 132, 0.4);
+        }
+
+        @keyframes particle-orbit {
+            0% {
+                opacity: 0;
+                transform: rotate(0deg) translateX(200px) scale(0);
+            }
+            25% {
+                opacity: 1;
+                transform: rotate(90deg) translateX(200px) scale(1);
+            }
+            75% {
+                opacity: 1;
+                transform: rotate(270deg) translateX(200px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: rotate(360deg) translateX(200px) scale(0);
+            }
+        }
+
+        .success-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+            animation: container-entrance 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes container-entrance {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-circle {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 3px solid #492884;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 32px rgba(73, 40, 132, 0.15);
+            animation: success-circle-appear 0.6s ease-out 0.2s forwards;
+            transform: scale(0);
+        }
+
+        @keyframes success-circle-appear {
+            0% {
+                transform: scale(0);
+            }
+            60% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .success-circle::after {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #EC681F, #492884, #EC681F);
+            z-index: -1;
+            opacity: 0;
+            animation: orbital-glow 0.4s ease-out 0.8s forwards, orbital-rotate 4s linear 1.2s infinite;
+        }
+
+        @keyframes orbital-glow {
+            to {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes orbital-rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .checkmark-icon {
+            width: 48px;
+            height: 48px;
+            color: #492884;
+            opacity: 0;
+            animation: checkmark-draw 0.5s ease-out 0.6s forwards;
+        }
+
+        @keyframes checkmark-draw {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .avatar-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #492884, #EC681F);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: avatar-appear 0.5s ease-out 0.8s forwards;
+            transform: scale(0.8);
+        }
+
+        @keyframes avatar-appear {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            color: #FFFFFF;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .user-name {
+            font-size: 28px;
+            line-height: 36px;
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: text-appear 0.5s ease-out 1s forwards;
+        }
+
+        .welcome-message {
+            font-size: 16px;
+            line-height: 24px;
+            color: #6B7280;
+            opacity: 0;
+            animation: text-appear 0.5s ease-out 1.2s forwards;
+        }
+
+        @keyframes text-appear {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .progress-container {
+            width: 240px;
+            margin-top: 40px;
+            opacity: 0;
+            animation: progress-appear 0.5s ease-out 1.4s forwards;
+        }
+
+        @keyframes progress-appear {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 4px;
+            background: #E5E7EB;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #492884, #EC681F);
+            border-radius: 2px;
+            width: 0%;
+            animation: progress-fill 3s ease-out 1.6s forwards;
+            position: relative;
+        }
+
+        @keyframes progress-fill {
+            to {
+                width: 100%;
+            }
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 100%;
+            background: #EC681F;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(236, 104, 31, 0.6);
+            animation: progress-point-pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes progress-point-pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: #492884;
+            margin-top: 12px;
+        }
+
+        .skip-button {
+            position: absolute;
+            bottom: 32px;
+            right: 32px;
+            background: transparent;
+            border: 1px solid #E5E7EB;
+            color: #6B7280;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            opacity: 0;
+            animation: skip-appear 0.3s ease-out 2s forwards;
+        }
+
+        .skip-button:hover {
+            border-color: #492884;
+            color: #492884;
+            transform: scale(1.02);
+        }
+
+        @keyframes skip-appear {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .success-container {
+                padding: 16px;
+            }
+
+            .success-circle {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 24px;
+            }
+
+            .checkmark-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .avatar-container {
+                width: 64px;
+                height: 64px;
+            }
+
+            .user-icon {
+                width: 28px;
+                height: 28px;
+            }
+
+            .user-name {
+                font-size: 24px;
+                line-height: 32px;
+            }
+
+            .progress-container {
+                width: 200px;
+            }
+
+            .skip-button {
+                bottom: 16px;
+                right: 16px;
+            }
+
+            .particle {
+                animation-duration: 6s;
+            }
+
+            @keyframes particle-orbit {
+                0% {
+                    opacity: 0;
+                    transform: rotate(0deg) translateX(150px) scale(0);
+                }
+                25% {
+                    opacity: 1;
+                    transform: rotate(90deg) translateX(150px) scale(1);
+                }
+                75% {
+                    opacity: 1;
+                    transform: rotate(270deg) translateX(150px) scale(1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: rotate(360deg) translateX(150px) scale(0);
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles-container" id="particlesContainer">
+        <!-- Particles will be generated here -->
+    </div>
+
+    <div class="success-container">
+        <div class="success-circle">
+            <svg class="checkmark-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+
+        <div class="avatar-container">
+            <svg class="user-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+        </div>
+
+        <div class="welcome-text">
+            <h1 class="user-name manrope">Alex Kouame</h1>
+            <p class="welcome-message">Votre profil a été créé avec succès ! Bienvenue dans le Club O.</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+            <p class="progress-text">Redirection vers les groupes...</p>
+        </div>
+    </div>
+
+    <button class="skip-button" onclick="skipTransition()">
+        Passer
+        <svg class="inline w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+
+    <script>
+        // Generate particles
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            const particleCount = window.innerWidth > 768 ? 12 : 8;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = `particle ${i % 2 === 0 ? 'orange' : 'purple'}`;
+                
+                // Random positioning around center
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.animationDelay = (i * 0.3) + 's';
+                particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Skip transition
+        function skipTransition() {
+            window.location.href = '#/groups/join';
+        }
+
+        // Auto transition after 5 seconds
+        setTimeout(() => {
+            window.location.href = '#/groups/join';
+        }, 5000);
+
+        // Initialize particles
+        createParticles();
+
+        // Haptic feedback simulation
+        function triggerHaptic() {
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }
+
+        // Trigger haptic on success animation complete
+        setTimeout(triggerHaptic, 1000);
+
+        // Responsive particles update
+        window.addEventListener('resize', () => {
+            const container = document.getElementById('particlesContainer');
+            container.innerHTML = '';
+            setTimeout(createParticles, 100);
+        });
+
+        // Add click handler for immediate transition
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.skip-button')) {
+                skipTransition();
+            }
+        });
+    </script>
+</body>
+</html>
