@@ -8,10 +8,48 @@ import {
   ArrowRightIcon
 } from '@heroicons/react/24/outline';
 
+interface Confetti {
+  id: number;
+  x: number;
+  y: number;
+  color: string;
+  rotation: number;
+  size: number;
+  velocityX: number;
+  velocityY: number;
+  shape: 'circle' | 'square' | 'triangle';
+}
+
 const ProfileSetupSuccessScreen: React.FC = () => {
   const [, setLocation] = useLocation();
   const [progress, setProgress] = useState(0);
   const [showSkipButton, setShowSkipButton] = useState(false);
+  const [confetti, setConfetti] = useState<Confetti[]>([]);
+  const [showExplosion, setShowExplosion] = useState(false);
+
+  // Génération des confettis
+  const generateConfetti = () => {
+    const colors = ['#EC681F', '#492884', '#FFD700', '#FF6B9D', '#4ECDC4', '#45B7D1'];
+    const shapes: ('circle' | 'square' | 'triangle')[] = ['circle', 'square', 'triangle'];
+    
+    const newConfetti: Confetti[] = [];
+    
+    for (let i = 0; i < 60; i++) {
+      newConfetti.push({
+        id: i,
+        x: Math.random() * window.innerWidth,
+        y: window.innerHeight / 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        size: Math.random() * 8 + 4,
+        velocityX: (Math.random() - 0.5) * 20,
+        velocityY: Math.random() * -15 - 5,
+        shape: shapes[Math.floor(Math.random() * shapes.length)]
+      });
+    }
+    
+    setConfetti(newConfetti);
+  };
 
   // Auto redirection après 5 secondes
   useEffect(() => {
@@ -37,10 +75,17 @@ const ProfileSetupSuccessScreen: React.FC = () => {
       }, 60);
     }, 1600);
 
+    // Déclencher l'explosion de confettis après 0.8 secondes
+    const confettiTimer = setTimeout(() => {
+      setShowExplosion(true);
+      generateConfetti();
+    }, 800);
+
     return () => {
       clearTimeout(timer);
       clearTimeout(skipTimer);
       clearTimeout(progressTimer);
+      clearTimeout(confettiTimer);
     };
   }, [setLocation]);
 
@@ -48,52 +93,87 @@ const ProfileSetupSuccessScreen: React.FC = () => {
     setLocation('/groups/join');
   };
 
-  // Particules orbitales
-  const particles = Array.from({ length: 12 }, (_, i) => ({
-    id: i,
-    color: i % 2 === 0 ? 'orange' : 'purple',
-    delay: i * 0.3,
-    duration: 6 + Math.random() * 4
-  }));
+  // Composant Confetti
+  const ConfettiPiece: React.FC<{ confetti: Confetti }> = ({ confetti }) => {
+    const getShape = () => {
+      switch (confetti.shape) {
+        case 'circle':
+          return (
+            <div 
+              className="rounded-full"
+              style={{
+                width: confetti.size,
+                height: confetti.size,
+                backgroundColor: confetti.color
+              }}
+            />
+          );
+        case 'square':
+          return (
+            <div 
+              style={{
+                width: confetti.size,
+                height: confetti.size,
+                backgroundColor: confetti.color
+              }}
+            />
+          );
+        case 'triangle':
+          return (
+            <div 
+              style={{
+                width: 0,
+                height: 0,
+                borderLeft: `${confetti.size / 2}px solid transparent`,
+                borderRight: `${confetti.size / 2}px solid transparent`,
+                borderBottom: `${confetti.size}px solid ${confetti.color}`
+              }}
+            />
+          );
+        default:
+          return null;
+      }
+    };
+
+    return (
+      <motion.div
+        className="absolute pointer-events-none"
+        initial={{
+          x: confetti.x,
+          y: confetti.y,
+          rotate: confetti.rotation,
+          opacity: 1
+        }}
+        animate={{
+          x: confetti.x + confetti.velocityX * 4,
+          y: confetti.y + confetti.velocityY * 4 + 400, // Gravité
+          rotate: confetti.rotation + 720,
+          opacity: 0
+        }}
+        transition={{
+          duration: 3,
+          ease: "easeOut"
+        }}
+      >
+        {getShape()}
+      </motion.div>
+    );
+  };
 
   return (
     <div className="min-h-screen relative bg-white overflow-hidden">
-      {/* Particules d'arrière-plan */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        {particles.map((particle) => (
-          <motion.div
-            key={particle.id}
-            className={`absolute w-1 h-1 rounded-full ${
-              particle.color === 'orange' 
-                ? 'bg-orange-500 shadow-orange-400' 
-                : 'bg-purple-600 shadow-purple-400'
-            }`}
-            style={{
-              left: '50%',
-              top: '50%',
-              boxShadow: `0 0 8px ${particle.color === 'orange' ? 'rgba(236, 104, 31, 0.4)' : 'rgba(73, 40, 132, 0.4)'}`
-            }}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{
-              opacity: [0, 1, 1, 0],
-              scale: [0, 1, 1, 0],
-              rotate: 360,
-              x: [0, 200 * Math.cos((particle.id * 30) * Math.PI / 180)],
-              y: [0, 200 * Math.sin((particle.id * 30) * Math.PI / 180)]
-            }}
-            transition={{
-              duration: particle.duration,
-              delay: particle.delay,
-              repeat: Infinity,
-              ease: "linear"
-            }}
-          />
-        ))}
+      {/* Explosion de confettis */}
+      <div className="absolute inset-0 pointer-events-none z-10">
+        <AnimatePresence>
+          {showExplosion && confetti.map((piece) => (
+            <ConfettiPiece key={piece.id} confetti={piece} />
+          ))}
+        </AnimatePresence>
       </div>
 
       {/* Contenu principal */}
       <motion.div 
-        className="relative z-10 min-h-screen flex flex-col items-center justify-center p-6"
+        className="relative z-20 min-h-screen flex flex-col items-center justify-center p-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
