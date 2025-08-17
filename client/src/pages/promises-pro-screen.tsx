@@ -189,8 +189,7 @@ const PromisesProScreen = () => {
                       }}
                     />
                     
-                    {/* Gradient overlay pour ROI */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-purple-600 to-purple-800 opacity-90" />
+
                   </>
                 )}
 
