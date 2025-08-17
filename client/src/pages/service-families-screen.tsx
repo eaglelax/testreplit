@@ -296,12 +296,12 @@ const ServiceFamiliesScreen = () => {
               </div>
             </div>
 
-            {/* Grid des services Mobile-First */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-32 sm:mb-20">
+            {/* Grid des services Mobile-First - 2 par ligne */}
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 mb-32 sm:mb-20">
               {filteredServices.map((service, index) => (
                 <motion.div
                   key={service.id}
-                  className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-lg border-2 border-transparent hover:border-club-o-purple hover:shadow-xl transition-all duration-300 cursor-pointer group"
+                  className="bg-white rounded-xl sm:rounded-3xl p-3 sm:p-6 shadow-lg border-2 border-transparent hover:border-club-o-purple hover:shadow-xl transition-all duration-300 cursor-pointer group"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1, duration: 0.5 }}
@@ -309,15 +309,15 @@ const ServiceFamiliesScreen = () => {
                   whileTap={{ scale: 0.98 }}
                   data-testid={`service-card-${service.id}`}
                 >
-                  <div className="flex items-start justify-between mb-3 sm:mb-4">
+                  <div className="flex items-start justify-between mb-2 sm:mb-4">
                     <div 
-                      className="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-lg sm:rounded-xl text-white flex-shrink-0"
+                      className="w-8 h-8 sm:w-12 sm:h-12 flex items-center justify-center rounded-lg sm:rounded-xl text-white flex-shrink-0"
                       style={{ backgroundColor: service.color }}
                     >
-                      <i className={`${service.icon} text-lg sm:text-xl`}></i>
+                      <i className={`${service.icon} text-sm sm:text-xl`}></i>
                     </div>
                     <div 
-                      className="text-white text-xs font-bold px-2 py-1 sm:px-3 sm:py-1 rounded-full"
+                      className="text-white text-xs font-bold px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full"
                       style={{ 
                         background: `linear-gradient(135deg, #EC681F, #FF8A4C)`,
                         boxShadow: '0 2px 4px rgba(236, 104, 31, 0.3)'
@@ -327,22 +327,22 @@ const ServiceFamiliesScreen = () => {
                     </div>
                   </div>
                   
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-2 leading-tight">{service.title}</h3>
-                  <p className="text-gray-600 mb-3 sm:mb-4 text-sm leading-relaxed line-clamp-2 sm:line-clamp-none">
+                  <h3 className="text-sm sm:text-xl font-bold text-gray-800 mb-1 sm:mb-2 leading-tight">{service.title}</h3>
+                  <p className="text-gray-600 mb-2 sm:mb-4 text-xs sm:text-sm leading-relaxed line-clamp-2">
                     {service.description}
                   </p>
                   
-                  <div className="flex items-center justify-between">
-                    <div className="text-xs sm:text-sm text-gray-500 flex items-center">
-                      <i className="fas fa-store mr-1 sm:mr-2"></i>
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0">
+                    <div className="text-xs text-gray-500 flex items-center">
+                      <i className="fas fa-store mr-1"></i>
                       <span className="truncate">{service.partners}</span>
                     </div>
                     <button 
                       onClick={() => handleExploreService(service.id)}
-                      className="text-purple-600 hover:text-purple-800 font-medium text-xs sm:text-sm flex items-center transition-colors group-hover:translate-x-1 duration-300 flex-shrink-0"
+                      className="text-purple-600 hover:text-purple-800 font-medium text-xs flex items-center justify-start sm:justify-center transition-colors group-hover:translate-x-1 duration-300 flex-shrink-0 mt-1 sm:mt-0"
                       data-testid={`button-explore-${service.id}`}
                     >
-                      Explorer <ArrowRightIcon className="w-3 h-3 sm:w-4 sm:h-4 ml-1" />
+                      Explorer <ArrowRightIcon className="w-3 h-3 ml-1" />
                     </button>
                   </div>
                 </motion.div>
@@ -414,7 +414,7 @@ const ServiceFamiliesScreen = () => {
         }
         @media (max-width: 640px) {
           .service-card {
-            min-height: 200px;
+            min-height: 180px;
           }
           .metric-card {
             min-height: 80px;
