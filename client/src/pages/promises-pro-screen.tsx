@@ -131,21 +131,22 @@ const PromisesProScreen = () => {
             damping: 10
           }}
         >
-          <motion.img 
-            src={clubOLogoUrl} 
-            alt="Logo Club O 2025 Business" 
-            className="h-24 object-contain mx-auto transform" 
-            style={{ scale: 1.5 }}
-            animate={{
-              scale: [1.5, 1.6, 1.5]
-            }}
-            transition={{
-              duration: 3,
-              ease: "easeInOut",
-              repeat: Infinity,
-              repeatType: "reverse"
-            }}
-          />
+          <div className="w-24 h-24 mx-auto">
+            <motion.img 
+              src={clubOLogoUrl} 
+              alt="Logo Club O 2025 Business" 
+              className="w-full h-full object-contain scale-150" 
+              animate={{
+                scale: [1.5, 1.6, 1.5]
+              }}
+              transition={{
+                duration: 3,
+                ease: "easeInOut",
+                repeat: Infinity,
+                repeatType: "reverse"
+              }}
+            />
+          </div>
         </motion.div>
         
         <motion.h1 

@@ -53,11 +53,11 @@ const SignUpScreen = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-8"
         >
-          <div className="inline-flex items-center justify-center mb-4">
+          <div className="w-24 h-24 mx-auto mb-4 flex items-center justify-center">
             <img 
               src={clubOLogo} 
               alt="Club O Logo" 
-              className="h-32 sm:h-36 md:h-40 object-contain"
+              className="w-full h-full object-contain scale-150"
             />
           </div>
           <h1 className="font-manrope font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-2">Rejoignez-nous</h1>

@@ -76,6 +76,7 @@ SuperAdmin Menu: Always update the floating menu (SuperAdminMenu.tsx) systematic
 - **Theme Variants**: Dark mode support.
 - **Component Variants**: Class Variance Authority (CVA) for styling variations.
 - **UI/UX Decisions**: Incorporates an extensive Super Admin menu for navigation across 191 pages, organized by development phase (MVP/Extension/Optimization) and Lot, with visual status indicators. Design includes consistent premium Club O branding, animated logos, dynamic content based on user interaction, and detailed error/maintenance screens with real-time updates and haptic feedback. All pages are optimized for mobile-first responsiveness.
+- **Logo Standardization**: Club O logo dimensions standardisées à w-24 h-24 avec scale-150 (référence welcome-screen) appliquées sur toutes les pages sauf page 1. Classes CSS: "w-24 h-24 object-contain scale-150"
 
 # External Dependencies
 

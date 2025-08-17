@@ -127,7 +127,7 @@ const ServiceFamiliesScreen: React.FC = () => {
               <img 
                 src={clubOLogo}
                 alt="Club O"
-                className="h-16 sm:h-20 w-auto"
+                className="w-24 h-24 object-contain scale-150"
               />
             </div>
             {/* Progress indicator */}

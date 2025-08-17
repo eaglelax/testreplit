@@ -238,11 +238,11 @@ const AppDiscoveryScreen: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
         >
-          <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+          <div className="w-24 h-24 mx-auto mb-4 flex items-center justify-center">
             <img 
               src={clubOLogo}
               alt="Club O"
-              className="h-16 w-auto"
+              className="w-full h-full object-contain scale-150"
             />
           </div>
           <h1 className="font-bold text-2xl text-gray-900 mb-2">Découvrez Club O</h1>
