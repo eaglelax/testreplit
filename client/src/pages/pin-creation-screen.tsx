@@ -167,7 +167,12 @@ const PinCreationScreen: React.FC = () => {
 
   if (step === 'success') {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center p-4">
+      <div 
+        className="min-h-screen flex items-center justify-center p-4"
+        style={{ 
+          background: 'radial-gradient(circle at center, #492884, #1C1636)'
+        }}
+      >
         <motion.div 
           className="w-full max-w-md"
           initial={{ opacity: 0, scale: 0.9 }}
@@ -204,7 +209,12 @@ const PinCreationScreen: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-4">
+    <div 
+      className="min-h-screen flex items-center justify-center p-4"
+      style={{ 
+        background: 'radial-gradient(circle at center, #492884, #1C1636)'
+      }}
+    >
       <motion.div 
         className="w-full max-w-md"
         initial={{ opacity: 0, y: 20 }}
