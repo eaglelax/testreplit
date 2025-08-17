@@ -227,13 +227,11 @@ const ServiceFamiliesScreen: React.FC = () => {
               transition={{ delay: 0.8, duration: 0.6 }}
             >
               <motion.span 
-                className="text-3xl font-bold"
+                className="text-3xl font-bold text-[#ec681f]"
                 style={{ color: '#EC681F' }}
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-              >
-                50%
-              </motion.span>
+              >125,000 FCFA/mois</motion.span>
               <p className="text-gray-600 text-sm">d'économies moyennes</p>
             </motion.div>
             <button 
