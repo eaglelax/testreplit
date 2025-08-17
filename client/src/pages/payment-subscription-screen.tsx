@@ -10,6 +10,7 @@ import { useLocation } from "wouter";
 import waveLogoUrl from "@assets/LOGO MOBILE MONEY-04_1755466388118.jpg";
 import orangeMoneyLogoUrl from "@assets/LOGO MOBILE MONEY-03_1755466538206.jpg";
 import mtnMomoLogoUrl from "@assets/LOGO MOBILE MONEY-05_1755466664210.jpg";
+import visaLogoUrl from "@assets/LOGO MOBILE MONEY-01_1755466770344.jpg";
 
 const PaymentSubscriptionScreen = () => {
   const [, setLocation] = useLocation();
@@ -204,7 +205,11 @@ const PaymentSubscriptionScreen = () => {
                       />
                     )}
                     {method.id === 'visa' && (
-                      <CreditCardIcon className={`w-8 h-8 ${method.color}`} />
+                      <img 
+                        src={visaLogoUrl} 
+                        alt="Visa Logo" 
+                        className="w-8 h-8 object-contain"
+                      />
                     )}
                   </motion.div>
                   <div>
