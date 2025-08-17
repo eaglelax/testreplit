@@ -175,7 +175,7 @@ const GroupIntegrationSuccessScreen = () => {
             <motion.div 
               className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full"
               animate={{ scale: [1, 1.05, 1] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              transition={{ duration: 2, ease: "easeInOut" }}
             >
               <StarIcon className="w-8 h-8 text-white" strokeWidth={1.5} />
             </motion.div>
