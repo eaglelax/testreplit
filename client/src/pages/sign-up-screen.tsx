@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { PhoneIcon, CheckIcon } from "@heroicons/react/24/outline";
+import clubOLogo from "@assets/LOGO O 2025_Plan de travail 1 copie_1755433314594.png";
 
 const SignUpScreen = () => {
   const [phoneNumber, setPhoneNumber] = useState("+225 ");
@@ -69,13 +70,15 @@ const SignUpScreen = () => {
           className="text-center mb-8"
         >
           <motion.div
-            className="inline-flex items-center justify-center w-16 h-16 bg-club-o-purple rounded-full mb-4"
-            animate={{ rotate: [0, 360] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="inline-flex items-center justify-center mb-4"
+            animate={{ scale: [1, 1.05, 1] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           >
-            <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-              <div className="w-2 h-2 bg-club-o-orange rounded-full"></div>
-            </div>
+            <img 
+              src={clubOLogo} 
+              alt="Club O Logo" 
+              className="w-20 h-20 sm:w-24 sm:h-24"
+            />
           </motion.div>
           <h1 className="font-manrope font-bold text-2xl sm:text-3xl md:text-4xl text-gray-900 mb-2">
             Rejoignez Club O
