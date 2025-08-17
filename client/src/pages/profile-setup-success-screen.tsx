@@ -118,10 +118,7 @@ const ProfileSetupSuccessScreen: React.FC = () => {
   };
 
   return (
-    <div 
-      className="min-h-screen bg-white flex items-center justify-center p-4 cursor-pointer"
-      onClick={handleClick}
-    >
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
       {/* Container de confettis */}
       <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
         <AnimatePresence>
@@ -167,6 +164,18 @@ const ProfileSetupSuccessScreen: React.FC = () => {
             Découvrez maintenant tous vos avantages exclusifs.
           </p>
         </motion.div>
+
+        {/* Bouton Allons-y */}
+        <motion.button
+          onClick={handleClick}
+          className="bg-gradient-to-r from-purple-600 to-orange-500 text-white font-manrope font-semibold text-lg px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.4 }}
+          data-testid="button-allons-y"
+        >
+          Allons-y !
+        </motion.button>
       </div>
     </div>
   );
