@@ -58,8 +58,6 @@ const WelcomeScreen = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-gray-100 relative overflow-hidden" data-testid="welcome-screen">
-
-
       {/* Header minimal */}
       <header className="py-8 relative z-10">
         <div className="container mx-auto px-6 text-center">
@@ -83,11 +81,10 @@ const WelcomeScreen = () => {
           </motion.div>
         </div>
       </header>
-
       {/* Contenu principal */}
       <main className="container mx-auto px-6 pb-16 relative z-10">
         {/* Titre principal */}
-        <section className="text-center mb-12">
+        <section className="text-center pt-[-10px] pb-[-10px] mt-[18px] mb-[18px]">
           <motion.h1 
             className="font-manrope text-4xl md:text-6xl font-bold text-gray-900 mb-4"
             initial={{ opacity: 0, y: 30 }}
