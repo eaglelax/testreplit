@@ -73,22 +73,7 @@ const GroupIntegrationSuccessScreen = () => {
       )}
 
       <div className="w-full max-w-md mx-auto relative z-10">
-        {/* Logo Club O */}
-        <motion.div 
-          className="text-center mb-8"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="inline-flex items-center space-x-2">
-            <img 
-              src={clubOLogoUrl} 
-              alt="Logo Club O" 
-              className="w-10 h-10 object-contain"
-            />
-            <span className="font-manrope font-bold text-xl text-club-o-purple">leclub</span>
-          </div>
-        </motion.div>
+
 
         {/* Success Animation Container */}
         <div className="relative text-center mb-8">
