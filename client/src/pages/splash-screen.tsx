@@ -67,7 +67,10 @@ const SplashScreen = () => {
 
   return (
     <div 
-      className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-4 sm:px-8 bg-gradient-to-br from-club-o-purple to-purple-800"
+      className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-4 sm:px-8"
+      style={{
+        background: '#1C1636'
+      }}
       data-testid="splash-container"
     >
 
