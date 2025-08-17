@@ -252,52 +252,49 @@ const AppDiscoveryScreen: React.FC = () => {
         </motion.div>
 
         {/* Services Preview Grid */}
-        <div className="max-w-md mx-auto space-y-4">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.id}
-              className={`bg-white rounded-2xl shadow-sm border p-4 relative overflow-hidden ${
-                service.accessible ? 'border-gray-100' : 'border-gray-200 opacity-75'
-              }`}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + index * 0.05, duration: 0.5 }}
-              data-testid={`service-preview-${service.id}`}
-            >
+        <div className="max-w-md mx-auto">
+          <div className="grid grid-cols-2 gap-3">
+            {services.map((service, index) => (
+              <motion.div
+                key={service.id}
+                className={`bg-white rounded-xl shadow-sm border p-3 relative overflow-hidden ${
+                  service.accessible ? 'border-gray-100' : 'border-gray-200 opacity-75'
+                }`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + index * 0.05, duration: 0.5 }}
+                data-testid={`service-preview-${service.id}`}
+              >
               {/* Badge "Premium requis" pour les services verrouillés */}
               {!service.accessible && (
-                <div className="absolute top-2 left-2 bg-gray-500 text-white text-xs px-2 py-1 rounded-lg z-10">
-                  Premium requis
+                <div className="absolute top-1 left-1 bg-gray-500 text-white text-xs px-1.5 py-0.5 rounded text-xs z-10">
+                  Premium
                 </div>
               )}
               
               <div className={`${!service.accessible ? '' : ''}`}>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center space-x-3">
-                    <div 
-                      className="w-10 h-10 rounded-xl flex items-center justify-center"
-                      style={{ backgroundColor: service.color }}
-                    >
-                      <i className={`fas fa-${service.icon} text-sm text-white`}></i>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900">{service.name}</h3>
-                      <p className="text-xs text-gray-500">{service.partners} partenaires</p>
-                    </div>
-                  </div>
+                <div className="text-center mb-2">
                   <div 
-                    className="text-white text-xs font-semibold px-2 py-1 rounded-lg"
+                    className="w-10 h-10 mx-auto rounded-xl flex items-center justify-center mb-2"
+                    style={{ backgroundColor: service.color }}
+                  >
+                    <i className={`fas fa-${service.icon} text-sm text-white`}></i>
+                  </div>
+                  <h3 className="font-semibold text-gray-900 text-sm leading-tight">{service.name}</h3>
+                  <p className="text-xs text-gray-500">{service.partners} partenaires</p>
+                  <div 
+                    className="inline-block text-white text-xs font-semibold px-2 py-1 rounded-lg mt-1"
                     style={{ backgroundColor: '#EC681F' }}
                   >
                     {service.discount}
                   </div>
                 </div>
                 
-                <div className="space-y-2">
-                  {service.items.map((item, itemIndex) => (
+                <div className="space-y-1">
+                  {service.items.slice(0, 1).map((item, itemIndex) => (
                     <div 
                       key={itemIndex}
-                      className={`flex items-center justify-between p-2 bg-gray-50 rounded-lg cursor-pointer transition-all ${
+                      className={`text-center p-2 bg-gray-50 rounded-lg cursor-pointer transition-all ${
                         service.accessible 
                           ? 'hover:bg-gray-100' 
                           : ''
@@ -305,13 +302,10 @@ const AppDiscoveryScreen: React.FC = () => {
                       onClick={service.accessible ? () => {} : handleSignupModal}
                       data-testid={`service-item-${service.id}-${itemIndex}`}
                     >
-                      <div className="flex items-center space-x-2">
-                        <div className="w-6 h-6 bg-gray-300 rounded"></div>
-                        <span className={`text-sm ${service.accessible ? 'text-gray-700' : 'text-gray-400'}`}>
-                          {item.name}
-                        </span>
-                      </div>
-                      <span className={`text-xs ${service.accessible ? 'text-gray-600' : 'text-gray-400'}`}>
+                      <span className={`text-xs ${service.accessible ? 'text-gray-700' : 'text-gray-400'} block`}>
+                        {item.name}
+                      </span>
+                      <span className={`text-xs ${service.accessible ? 'text-gray-600' : 'text-gray-400'} font-medium`}>
                         {item.discount}
                       </span>
                     </div>
@@ -322,22 +316,23 @@ const AppDiscoveryScreen: React.FC = () => {
               {/* Overlay pour les services verrouillés */}
               {!service.accessible && (
                 <div 
-                  className="absolute inset-0 bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl flex items-center justify-center cursor-pointer"
+                  className="absolute inset-0 bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-xl flex items-center justify-center cursor-pointer"
                   onClick={handleSignupModal}
                 >
                   <div className="text-center">
-                    <div className="w-12 h-12 mx-auto mb-3 bg-white bg-opacity-20 rounded-xl flex items-center justify-center">
-                      <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <div className="w-8 h-8 mx-auto mb-2 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                       </svg>
                     </div>
-                    <p className="text-sm text-white font-semibold mb-1">{service.name}</p>
+                    <p className="text-xs text-white font-medium mb-1">{service.name}</p>
                     <p className="text-xs text-gray-200">Cliquer pour débloquer</p>
                   </div>
                 </div>
               )}
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         {/* CTA Principal */}
