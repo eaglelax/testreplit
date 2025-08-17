@@ -158,7 +158,7 @@ const WelcomeScreen = () => {
           >
             <span className="inline-block bg-club-o-orange text-white px-4 py-2 rounded-full text-sm font-medium mb-8 flex items-center justify-center gap-2" data-testid="promo-badge">
               <SparklesIcon className="w-4 h-4" />
-              Jusqu'à 50% d'économies garanties
+              Jusqu'à 50% d'économies possible sur vos achats de tous les jours
             </span>
           </motion.div>
         </section>
