@@ -3,9 +3,6 @@ import { useState, useEffect } from "react";
 
 // Import du nouveau logo Club O
 import logoClubO from "@assets/LOGO O 2025_Plan de travail 1 copie copy 6_1755414254711.png";
-import welcomeBackgroundMobileUrl from '@assets/welcome_background_mobile.png';
-import welcomeBackgroundTabletUrl from '@assets/welcome_background_tablet.png';
-import welcomeBackgroundDesktopUrl from '@assets/welcome_background_desktop.png';
 
 const SplashScreen = () => {
   const [loadingComplete, setLoadingComplete] = useState(false);
@@ -73,37 +70,7 @@ const SplashScreen = () => {
       className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-4 sm:px-8 bg-gradient-to-br from-club-o-purple to-purple-800"
       data-testid="splash-container"
     >
-      {/* Images d'arrière-plan responsives */}
-      <div 
-        className="absolute inset-0 opacity-15 bg-cover bg-center bg-no-repeat sm:hidden"
-        style={{
-          backgroundImage: `url(${welcomeBackgroundMobileUrl})`,
-          filter: 'blur(2px)',
-          backgroundSize: 'cover',
-          height: '100%',
-          width: '100%'
-        }}
-      />
-      <div 
-        className="absolute inset-0 opacity-15 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden"
-        style={{
-          backgroundImage: `url(${welcomeBackgroundTabletUrl})`,
-          filter: 'blur(2px)',
-          backgroundSize: 'cover',
-          height: '100%',
-          width: '100%'
-        }}
-      />
-      <div 
-        className="absolute inset-0 opacity-15 bg-cover bg-center bg-no-repeat hidden md:block"
-        style={{
-          backgroundImage: `url(${welcomeBackgroundDesktopUrl})`,
-          filter: 'blur(2px)',
-          backgroundSize: 'cover',
-          height: '100%',
-          width: '100%'
-        }}
-      />
+
       {/* Container centré pour logo + texte */}
       <div className="flex flex-col items-center justify-center">
         {/* Logo Club O avec animation de croissance et pulse sur le cercle violet */}
