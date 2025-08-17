@@ -161,7 +161,7 @@ const SubscriptionPlansScreen = () => {
         </div>
       </motion.header>
       {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-4 py-12">
+      <main className="max-w-6xl mx-auto px-4 py-12 mt-[21px] mb-[21px]">
         {/* Hero Section */}
         <motion.div 
           className="text-center mb-16"
