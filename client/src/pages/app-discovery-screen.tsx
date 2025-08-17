@@ -260,12 +260,7 @@ const AppDiscoveryScreen: React.FC = () => {
                     a 15.9155 15.9155 0 0 1 0 -31.831"
                 />
               </svg>
-              {/* Icône centrale */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-orange-500 rounded-full flex items-center justify-center">
-                  <i className="fas fa-clock text-white text-sm"></i>
-                </div>
-              </div>
+
             </div>
             
             {/* Message d'encouragement */}
