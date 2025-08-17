@@ -10,7 +10,7 @@ import { CheckIcon } from '@heroicons/react/24/solid';
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755421580168.png';
 import economiesBackgroundUrl from '@assets/generated_images/Money_savings_background_illustration_14d676da.png';
 import iaBackgroundUrl from '@assets/generated_images/AI_technology_background_illustration_68170985.png';
-import familleBackgroundUrl from '@assets/generated_images/Family_protection_background_illustration_c4e1c17b.png';
+import familleBackgroundUrl from '@assets/famille_optimized_web.png';
 
 const PromisesParticularScreen = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
