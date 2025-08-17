@@ -211,8 +211,9 @@ const WelcomeScreen = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             data-testid="cta-section"
           >
-            <h2 className="font-manrope text-3xl font-bold text-gray-900 mb-4">Prêt à commencer votre aventure 
-            Club O ?</h2>
+            <h2 className="font-manrope text-3xl font-bold text-gray-900 mb-4">
+              Prêt à commencer votre aventure Club O ?
+            </h2>
             <p className="text-gray-600 text-lg mb-6 max-w-2xl mx-auto">
               Rejoignez plus de 50,000 membres qui économisent déjà des milliers de FCFA chaque mois sur leurs dépenses quotidiennes.
             </p>
