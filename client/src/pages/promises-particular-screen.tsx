@@ -10,7 +10,9 @@ import { CheckIcon } from '@heroicons/react/24/solid';
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755421580168.png';
 import economiesBackgroundUrl from '@assets/generated_images/Money_savings_background_illustration_14d676da.png';
 import iaBackgroundUrl from '@assets/generated_images/AI_technology_background_illustration_68170985.png';
-import familleBackgroundUrl from '@assets/famille_optimized_web.png';
+import familleBackgroundMobileUrl from '@assets/famille_mobile_optimized.png';
+import familleBackgroundTabletUrl from '@assets/famille_tablet_optimized.png';
+import familleBackgroundDesktopUrl from '@assets/famille_desktop_optimized.png';
 
 const PromisesParticularScreen = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -54,7 +56,11 @@ const PromisesParticularScreen = () => {
       gradient: 'from-blue-500 to-blue-700',
       badge: null,
       badgeColor: '',
-      backgroundImage: familleBackgroundUrl
+      backgroundImage: {
+        mobile: familleBackgroundMobileUrl,
+        tablet: familleBackgroundTabletUrl,
+        desktop: familleBackgroundDesktopUrl
+      }
     }
   ];
 
@@ -107,14 +113,37 @@ const PromisesParticularScreen = () => {
               key={slide.id}
               className={`min-w-full h-full bg-gradient-to-br ${slide.gradient} flex flex-col items-center justify-center text-center px-8 relative overflow-hidden`}
             >
-              {/* Image de fond en filigrane */}
+              {/* Image de fond en filigrane responsive */}
               <div 
                 className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat"
                 style={{
-                  backgroundImage: `url(${slide.backgroundImage})`,
+                  backgroundImage: `url(${
+                    typeof slide.backgroundImage === 'object' 
+                      ? slide.backgroundImage.mobile 
+                      : slide.backgroundImage
+                  })`,
                   filter: 'blur(1px)'
                 }}
               />
+              {/* Images responsives pour tablet et desktop */}
+              {typeof slide.backgroundImage === 'object' && (
+                <>
+                  <div 
+                    className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden"
+                    style={{
+                      backgroundImage: `url(${slide.backgroundImage.tablet})`,
+                      filter: 'blur(1px)'
+                    }}
+                  />
+                  <div 
+                    className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat hidden md:block"
+                    style={{
+                      backgroundImage: `url(${slide.backgroundImage.desktop})`,
+                      filter: 'blur(1px)'
+                    }}
+                  />
+                </>
+              )}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ 
