@@ -31,59 +31,59 @@ const ServiceFamiliesScreen = () => {
     {
       id: 'restauration',
       title: 'Restauration',
-      description: 'Réservations dans les meilleurs restaurants d\'Abidjan avec tarifs préférentiels',
+      description: 'Restaurants, réservations instantanées avec tarifs négociés',
       icon: 'fas fa-utensils',
-      color: '#701C28',
-      savings: '-40%',
+      color: '#E94B0D', // Pantone 7625 C - Rouge-orangé vif
+      savings: '-50%',
       partners: '45+ restaurants',
       category: 'sensoriel'
     },
     {
       id: 'hebergement',
       title: 'Hébergement',
-      description: 'Séjours premium dans les meilleurs établissements de la région',
+      description: 'Hôtels premium avec tickets disponibles 30 jours',
       icon: 'fas fa-bed',
-      color: '#1A2B4C',
-      savings: '-35%',
+      color: '#00A3E0', // Pantone 2995 C - Bleu clair
+      savings: '-30%',
       partners: '30+ hôtels',
       category: 'premium'
     },
     {
       id: 'supermarche',
       title: 'Supermarché & Marché',
-      description: 'Courses quotidiennes optimisées avec livraison et prix négociés',
+      description: 'Courses optimisées avec livraison domicile ou point relais',
       icon: 'fas fa-shopping-cart',
-      color: '#2E5E4E',
-      savings: '-30%',
+      color: '#00B04F', // Pantone 361 C - Vert vif
+      savings: '-50%',
       partners: '85+ enseignes',
       category: 'utilitaire'
     },
     {
       id: 'beaute',
       title: 'Bien-être & Beauté',
-      description: 'Salons, spas et centres de bien-être avec forfaits privilégiés',
+      description: 'Salons beauté, spas et salles de sport avec réservations',
       icon: 'fas fa-spa',
-      color: '#EAC8C8',
-      savings: '-35%',
+      color: '#8B5CF6', // Pantone 2572 C - Violet doux
+      savings: '-40%',
       partners: '40+ centres',
       category: 'sensoriel'
     },
     {
       id: 'bynight',
       title: 'By Night',
-      description: 'Bars, clubs et sorties nocturnes avec réservations VIP',
+      description: 'Bars, cafés et clubs avec réservations VIP',
       icon: 'fas fa-cocktail',
-      color: '#8B00B7',
-      savings: '-30%',
+      color: '#003F7F', // Pantone 2746 C - Bleu profond
+      savings: '-35%',
       partners: '25+ établissements',
       category: 'premium'
     },
     {
       id: 'construction',
       title: 'Construction / Matériaux',
-      description: 'Matériaux de construction et services BTP professionnels',
+      description: 'Matériaux BTP et services construction professionnels',
       icon: 'fas fa-hammer',
-      color: '#264653',
+      color: '#FF8C00', // Pantone 1375 C - Orange
       savings: '-20%',
       partners: '15+ fournisseurs',
       category: 'utilitaire'
@@ -91,9 +91,9 @@ const ServiceFamiliesScreen = () => {
     {
       id: 'automobile',
       title: 'Automobile',
-      description: 'Entretien, réparations et pièces détachées automobiles',
+      description: 'Entretien, réparations et pièces détachées auto',
       icon: 'fas fa-car',
-      color: '#AF1E2D',
+      color: '#6C757D', // Pantone 430 C - Gris métal
       savings: '-25%',
       partners: '20+ garages',
       category: 'utilitaire'
@@ -101,9 +101,9 @@ const ServiceFamiliesScreen = () => {
     {
       id: 'electromenager',
       title: 'Électroménager',
-      description: 'Appareils électroménagers neufs et reconditionnés avec garantie',
+      description: 'Appareils électroménagers neufs et reconditionnés',
       icon: 'fas fa-plug',
-      color: '#264653',
+      color: '#5A7C8A', // Pantone 7546 C - Bleu-gris
       savings: '-30%',
       partners: '12+ magasins',
       category: 'utilitaire'
@@ -111,9 +111,9 @@ const ServiceFamiliesScreen = () => {
     {
       id: 'mode',
       title: 'Vêtements / Mode',
-      description: 'Collections tendance et vêtements de qualité à prix membres',
+      description: 'Collections tendance et vêtements lifestyle',
       icon: 'fas fa-tshirt',
-      color: '#121212',
+      color: '#E91E63', // Pantone 213 C - Rose vif
       savings: '-40%',
       partners: '35+ boutiques',
       category: 'utilitaire'
@@ -121,9 +121,9 @@ const ServiceFamiliesScreen = () => {
     {
       id: 'events',
       title: 'Événementiel',
-      description: 'Organisation d\'événements, spectacles et concerts premium',
+      description: 'Événements, spectacles, concerts et cinéma',
       icon: 'fas fa-calendar-alt',
-      color: '#D4AF37',
+      color: '#FFC107', // Pantone 1235 C - Jaune lumineux
       savings: '-25%',
       partners: '50+ événements',
       category: 'premium'

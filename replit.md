@@ -9,17 +9,23 @@ Development approach: Create pages only when user provides specific code and ins
 Mobile optimization: Always prioritize mobile-first responsive design for all pages and future development.
 Image optimization: All images must be optimized with responsive variants (mobile 414x896, tablet 768x1024, desktop 1920x1080) with progressive quality (75%, 80%, 85%) and metadata stripped for fastest loading times.
 
-## Club O Service Families (DÉFINITIF - 10 familles officielles)
-1. Restauration
-2. Hébergement  
-3. Supermarché & Marché
-4. Bien-être & Beauté
-5. By Night (bars, clubs, sorties nocturnes)
-6. Construction / Matériaux
-7. Automobile
-8. Électroménager
-9. Vêtements / Mode
-10. Événementiel (Event)
+## Club O Service Families (DÉFINITIF - 10 familles officielles avec couleurs Pantone)
+1. Restauration (Pantone 7625 C - Rouge-orangé vif #E94B0D)
+2. Hébergement (Pantone 2995 C - Bleu clair #00A3E0)
+3. Supermarché & Marché (Pantone 361 C - Vert vif #00B04F)
+4. Bien-être & Beauté (Pantone 2572 C - Violet doux #8B5CF6)
+5. By Night (Pantone 2746 C - Bleu profond #003F7F)
+6. Construction / Matériaux (Pantone 1375 C - Orange #FF8C00)
+7. Automobile (Pantone 430 C - Gris métal #6C757D)
+8. Électroménager (Pantone 7546 C - Bleu-gris #5A7C8A)
+9. Vêtements / Mode (Pantone 213 C - Rose vif #E91E63)
+10. Événementiel (Pantone 1235 C - Jaune lumineux #FFC107)
+
+### Groupes stylistiques
+- Lifestyle & Expérience : Restauration, Hébergement, By Night, Bien-être & Beauté
+- Consommation & Quotidien : Supermarché & Marché, Vêtements / Mode, Électroménager  
+- Mobilité & Habitat : Automobile, Construction / Matériaux
+- Événement & Communauté : Événementiel (transversal)
 
 # System Architecture
 
