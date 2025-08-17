@@ -65,7 +65,7 @@ const MaintenanceScreen = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="bg-white rounded-3xl shadow-lg p-6 sm:p-8 text-center"
+          className="bg-white rounded-3xl shadow-lg p-8 sm:p-10 text-center"
           style={{
             boxShadow: '0 4px 16px rgba(73, 40, 132, 0.15), 0 0 0 1px rgba(73, 40, 132, 0.1)',
             animation: 'pulse-glow 3s ease-in-out infinite'
@@ -76,10 +76,10 @@ const MaintenanceScreen = () => {
           
           
           {/* Icône maintenance avec animation orbitale */}
-          <div className="flex justify-center mb-6">
-            <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center">
+          <div className="flex justify-center mb-8">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 bg-purple-50 rounded-full flex items-center justify-center">
               <motion.svg 
-                className="w-8 h-8 text-purple-600" 
+                className="w-10 h-10 sm:w-12 sm:h-12 text-purple-600" 
                 fill="none" 
                 stroke="currentColor" 
                 viewBox="0 0 24 24"
@@ -100,19 +100,19 @@ const MaintenanceScreen = () => {
           </div>
           
           {/* Titre */}
-          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 font-manrope">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-manrope">
             Maintenance en cours
           </h1>
           
           {/* Description */}
-          <p className="text-gray-600 text-sm sm:text-base leading-5 sm:leading-6 mb-6 max-w-xs sm:max-w-sm mx-auto font-inter px-2">
+          <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-8 max-w-sm sm:max-w-md mx-auto font-inter px-4">
             Nous mettons à jour Club O pour vous offrir une expérience encore meilleure. La reprise du service est imminente.
           </p>
           
           {/* Statut avec progress ring */}
-          <div className="flex items-center justify-center mb-6">
+          <div className="flex items-center justify-center mb-8">
             <div className="relative">
-              <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 84 84">
+              <svg className="w-24 h-24 sm:w-28 sm:h-28 transform -rotate-90" viewBox="0 0 84 84">
                 <circle 
                   className="fill-none stroke-gray-200 stroke-[3]" 
                   cx="42" 
@@ -121,18 +121,17 @@ const MaintenanceScreen = () => {
                 />
                 <motion.circle 
                   className="fill-none stroke-club-o-purple stroke-[3]" 
-                  style={{ strokeLinecap: "round" }}
+                  style={{ strokeLinecap: "round", strokeDasharray: "251.2", strokeDashoffset: "251.2" }}
                   cx="42" 
                   cy="42" 
                   r="40"
-                  initial={{ strokeDasharray: "251.2", strokeDashoffset: "251.2" }}
                   animate={{ strokeDashoffset: "0" }}
                   transition={{ duration: 30, ease: "linear", repeat: Infinity }}
                 />
 
               </svg>
               <div className="absolute inset-0 flex items-center justify-center">
-                <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
                 </svg>
               </div>
@@ -140,11 +139,11 @@ const MaintenanceScreen = () => {
           </div>
           
           {/* Informations de statut */}
-          <div className="text-xs sm:text-sm text-gray-500 mb-6 space-y-1 sm:space-y-2 font-inter">
+          <div className="text-sm sm:text-base text-gray-500 mb-8 space-y-2 sm:space-y-3 font-inter">
             <div className="flex items-center justify-center">
               <span>Maintenance en cours</span>
               <motion.span 
-                className="ml-2 w-2 h-2 bg-orange-500 rounded-full"
+                className="ml-3 w-3 h-3 bg-orange-500 rounded-full"
                 animate={{ opacity: [1, 0.3, 1] }}
                 transition={{ duration: 2, ease: "easeInOut", repeat: Infinity }}
               />
@@ -154,9 +153,9 @@ const MaintenanceScreen = () => {
           </div>
           
           {/* Actions */}
-          <div className="space-y-3 mb-6">
+          <div className="space-y-4 mb-8">
             <motion.button 
-              className="w-full h-11 sm:h-12 bg-club-o-purple hover:bg-club-o-orange text-white rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center transition-all duration-150 font-inter"
+              className="w-full h-12 sm:h-14 bg-club-o-purple hover:bg-club-o-orange text-white rounded-xl font-semibold text-base sm:text-lg flex items-center justify-center transition-all duration-150 font-inter"
               onClick={retryConnection}
               disabled={isRetrying}
               whileHover={{ scale: 1.02 }}
@@ -166,7 +165,7 @@ const MaintenanceScreen = () => {
               {isRetrying ? (
                 <>
                   <motion.svg 
-                    className="w-4 h-4 mr-2" 
+                    className="w-5 h-5 mr-3" 
                     fill="none" 
                     viewBox="0 0 24 24"
                     animate={{ rotate: 360 }}
@@ -179,7 +178,7 @@ const MaintenanceScreen = () => {
                 </>
               ) : (
                 <>
-                  <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                   </svg>
                   Réessayer maintenant
@@ -187,7 +186,7 @@ const MaintenanceScreen = () => {
               )}
             </motion.button>
             <motion.button 
-              className="w-full h-11 sm:h-12 bg-transparent text-club-o-purple border-2 border-club-o-purple hover:bg-club-o-purple hover:text-white rounded-xl font-semibold text-sm sm:text-base transition-all duration-150 font-inter"
+              className="w-full h-12 sm:h-14 bg-transparent text-club-o-purple border-2 border-club-o-purple hover:bg-club-o-purple hover:text-white rounded-xl font-semibold text-base sm:text-lg transition-all duration-150 font-inter"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               data-testid="contact-button"
@@ -197,7 +196,7 @@ const MaintenanceScreen = () => {
           </div>
           
           {/* Footer */}
-          <div className="text-xs text-gray-400 leading-4 sm:leading-5 font-inter text-center px-2">
+          <div className="text-sm text-gray-400 leading-relaxed font-inter text-center px-4">
             Merci pour votre patience • Support disponible 24/7
           </div>
           
