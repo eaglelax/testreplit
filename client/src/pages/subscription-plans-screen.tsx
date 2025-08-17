@@ -129,7 +129,7 @@ const SubscriptionPlansScreen = () => {
     <div className="min-h-screen bg-white">
       {/* Header */}
       <motion.header 
-        className="bg-white border-b border-gray-100 sticky top-0 z-50"
+        className="bg-white sticky top-0 z-50"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
