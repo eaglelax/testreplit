@@ -239,9 +239,7 @@ const ServiceFamiliesScreen: React.FC = () => {
               className="text-white px-6 py-2 rounded-xl text-sm font-medium hover:opacity-90 transition-all transform hover:scale-105"
               style={{ backgroundColor: '#EC681F' }}
               data-testid="button-simulator"
-            >
-              Calculer mes économies
-            </button>
+            >Simuler</button>
           </div>
         </motion.div>
 
