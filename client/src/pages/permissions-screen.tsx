@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Bell, Camera, MapPin, CheckCircle, Shield, Settings } from "lucide-react";
+import { Bell, Camera, MapPin, CheckCircle, Shield, Settings, FolderOpen } from "lucide-react";
 
 interface Permission {
   id: string;
@@ -81,6 +81,21 @@ const PermissionsScreen = () => {
         'Navigation vers les partenaires'
       ],
       enabled: true
+    },
+    {
+      id: 'storage',
+      title: 'Stockage',
+      description: 'Sauvegarder vos reçus, télécharger des bons d\'achat et conserver vos documents Club O hors ligne',
+      icon: FolderOpen,
+      iconColor: '#EC681F',
+      bgColor: 'rgba(236, 104, 31, 0.1)',
+      status: 'optional',
+      benefits: [
+        'Sauvegarde automatique des reçus',
+        'Téléchargement des bons d\'achat',
+        'Accès hors ligne aux documents'
+      ],
+      enabled: false
     }
   ]);
 
