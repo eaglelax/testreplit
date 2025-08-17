@@ -21,14 +21,19 @@ const SplashScreen = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Variantes d'animation pour le logo - apparition directe sans déplacement
+  // Variantes d'animation pour le logo avec croissance lente
   const logoVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 0, scale: 0.5 },
     visible: { 
-      opacity: 1,
+      opacity: 1, 
+      scale: [0.5, 1.2],
       transition: { 
-        duration: 3, 
-        ease: "easeOut"
+        opacity: { duration: 1, ease: "easeOut" },
+        scale: { 
+          duration: 10, 
+          ease: "easeOut",
+          times: [0, 1]
+        }
       }
     }
   };
