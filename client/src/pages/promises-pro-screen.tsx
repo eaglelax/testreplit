@@ -9,7 +9,7 @@ import {
   SparklesIcon
 } from "@heroicons/react/24/outline";
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
-import roiBackgroundUrl from '@assets/generated_images/ROI_Business_Analytics_Dashboard_510e9d9f.png';
+import roiBackgroundUrl from '@assets/10_1755430177959.png';
 import teamBackgroundUrl from '@assets/generated_images/Team_Management_Dashboard_Interface_a81ea556.png';
 import aiBackgroundUrl from '@assets/generated_images/AI_Business_Intelligence_Dashboard_5af2a3e8.png';
 
