@@ -230,43 +230,7 @@ const AppDiscoveryScreen: React.FC = () => {
                 </div>
               </div>
             </div>
-            
-            {/* Barre de progression circulaire moderne */}
-            <div className="relative w-20 h-20 mx-auto">
-              <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
-                {/* Cercle de fond */}
-                <path
-                  className="text-gray-200"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  fill="none"
-                  d="M18 2.0845
-                    a 15.9155 15.9155 0 0 1 0 31.831
-                    a 15.9155 15.9155 0 0 1 0 -31.831"
-                />
-                {/* Cercle de progression */}
-                <motion.path
-                  className="text-orange-500"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  fill="none"
-                  strokeDasharray="100, 100"
-                  initial={{ strokeDashoffset: 0 }}
-                  animate={{ strokeDashoffset: 100 - progressPercentage }}
-                  transition={{ duration: 1 }}
-                  d="M18 2.0845
-                    a 15.9155 15.9155 0 0 1 0 31.831
-                    a 15.9155 15.9155 0 0 1 0 -31.831"
-                />
-              </svg>
 
-            </div>
-            
-            {/* Message d'encouragement */}
-            <p className="text-center text-xs text-gray-500 mt-2">
-              Explorez nos services premium
-            </p>
           </motion.div>
         </div>
       </div>
