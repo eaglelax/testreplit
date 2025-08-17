@@ -231,9 +231,9 @@ const ServiceFamiliesScreen = () => {
                 <div className="text-xl sm:text-3xl font-bold mb-1 sm:mb-2" style={{ color: '#EC681F' }}>120+</div>
                 <div className="text-xs sm:text-sm text-gray-600">Partenaires</div>
                 
-                {/* Preview économies - Cercle orange centré sous cette carte */}
+                {/* Preview économies - Cadre rectangulaire centré sous cette carte */}
                 <motion.div 
-                  className="absolute -bottom-12 sm:-bottom-14 left-1/2 transform -translate-x-1/2 rounded-full shadow-xl z-40 w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center mt-[-23px] mb-[-23px] pt-[2px] pb-[2px] ml-[1px] mr-[1px]"
+                  className="absolute -bottom-8 sm:-bottom-10 left-1/2 transform -translate-x-1/2 rounded-lg shadow-xl z-40 px-3 py-2 sm:px-4 sm:py-2.5 flex items-center justify-center"
                   style={{ 
                     background: 'linear-gradient(135deg, #EC681F, #FF8A4C)',
                     boxShadow: '0 8px 25px rgba(236, 104, 31, 0.4)'
@@ -242,15 +242,13 @@ const ServiceFamiliesScreen = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 1.2, duration: 0.6 }}
                 >
-                  <div className="text-xs text-white text-center opacity-80 leading-tight mb-0.5">Économies</div>
                   <motion.div 
-                    className="text-xs sm:text-sm font-bold text-white text-center leading-tight"
-                    animate={{ scale: [1, 1.1, 1] }}
+                    className="text-xs sm:text-sm font-bold text-white whitespace-nowrap"
+                    animate={{ scale: [1, 1.05, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    2.5k FCFA
+                    Économies 2.5k FCFA/mois
                   </motion.div>
-                  <div className="text-xs text-white opacity-60 text-center leading-tight">/mois</div>
                 </motion.div>
               </div>
               <div 
