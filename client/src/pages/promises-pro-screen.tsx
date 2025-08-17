@@ -91,10 +91,30 @@ const PromisesProScreen = () => {
 
   return (
     <div className="min-h-screen bg-gray-300 relative overflow-hidden flex flex-col" data-testid="promises-pro-screen">
+      {/* Images d'arrière-plan pleine page pour chaque slide */}
+      {slides.map((slide, index) => (
+        <div
+          key={`bg-${slide.id}`}
+          className={`absolute inset-0 transition-opacity duration-500 ${
+            index === currentSlide ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{
+            backgroundImage: slide.id === 'roi' ? `url(${roiBackgroundUrl})` :
+                           slide.id === 'equipe' ? `url(${teamBackgroundUrl})` :
+                           slide.id === 'ia' ? `url(${aiBackgroundUrl})` : 'none',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            zIndex: 1
+          }}
+        >
+          <div className="absolute inset-0 bg-gray-300/80 backdrop-blur-[1px]"></div>
+        </div>
+      ))}
 
       
       {/* Header avec logo */}
-      <header className="text-center py-8 relative z-10">
+      <header className="text-center py-8 relative z-20">
         <motion.div 
           className="relative inline-block mb-6"
           initial={{ opacity: 0, scale: 0.8 }}
@@ -144,7 +164,7 @@ const PromisesProScreen = () => {
       </header>
 
       {/* Slider Container */}
-      <main className="flex-1 flex items-center justify-center px-4">
+      <main className="flex-1 flex items-center justify-center px-4 relative z-20">
         <div className="w-full max-w-2xl">
           
           {/* Slides */}
@@ -161,17 +181,8 @@ const PromisesProScreen = () => {
                   x: index === currentSlide ? 0 : 50
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                style={{
-                  backgroundImage: slide.id === 'roi' ? `url(${roiBackgroundUrl})` :
-                                 slide.id === 'equipe' ? `url(${teamBackgroundUrl})` :
-                                 slide.id === 'ia' ? `url(${aiBackgroundUrl})` : 'none',
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat'
-                }}
+
               >
-                {/* Overlay pour améliorer la lisibilité du texte sur l'image */}
-                <div className="absolute inset-0 bg-gray-300/75 backdrop-blur-[1px] z-0"></div>
                 
                 {/* Icône principale */}
                 <motion.div 
@@ -295,7 +306,7 @@ const PromisesProScreen = () => {
       </main>
 
       {/* Footer Actions */}
-      <footer className="text-center space-y-4 py-8 relative z-10">
+      <footer className="text-center space-y-4 py-8 relative z-20">
         <motion.div 
           className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto px-4"
           initial={{ opacity: 0, y: 20 }}
