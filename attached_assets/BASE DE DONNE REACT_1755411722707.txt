@@ -1,0 +1,136 @@
+Voici tout le code nécessaire (fichiers complets) pour copier-coller et continuer la création de l’app Club O. C’est une base Expo React Native + TypeScript + Expo Router, avec Splash animé “Minimalist Genesis”, thème Club O, onglets, i18n FR/EN (FR par défaut), et structure prête pour la suite.
+
+Arborescence à créer
+
+package.json
+tsconfig.json
+babel.config.js
+app.json
+index.ts
+App.tsx
+theme/tokens.ts
+lib/branding.ts
+components/BrandSplash.tsx
+i18n/index.ts
+i18n/locales/fr.json
+i18n/locales/en.json
+app/_layout.tsx
+app/index.tsx
+app/splash.tsx
+app/(tabs)/_layout.tsx
+app/(tabs)/index.tsx
+app/(tabs)/services.tsx
+app/(tabs)/scanner.tsx
+app/(tabs)/actions.tsx
+app/(tabs)/profil.tsx
+assets/icon.png (remplacer par votre export PNG du logo)
+assets/adaptive-icon.png (id.)
+assets/splash-icon.png (optionnel; ici non utilisé car splash animé)
+assets/favicon.png (optionnel pour web)
+package.json { "name": "clubo", "version": "1.0.0", "private": true, "main": "index.ts", "scripts": { "start": "expo start", "android": "expo start --android", "ios": "expo start --ios", "web": "expo start --web" }, "dependencies": { "expo": "~53.0.20", "expo-status-bar": "~2.2.3", "react": "19.0.0", "react-native": "0.79.5", "expo-router": "^5.1.4", "react-native-reanimated": "~3.17.4", "react-native-svg": "15.11.2", "@react-native-async-storage/async-storage": "2.1.2", "expo-localization": "^16.1.6", "expo-font": "^13.3.2", "@expo-google-fonts/inter": "^0.4.1", "@expo-google-fonts/manrope": "^0.4.1", "i18next": "^25.3.6", "react-i18next": "^15.6.1", "react-native-heroicons": "^4.0.0", "react-dom": "19.0.0", "react-native-web": "^0.20.0" }, "devDependencies": { "@babel/core": "^7.25.2", "@types/react": "~19.0.10", "@types/react-native": "^0.72.8", "@types/react-i18next": "^7.8.3", "babel-plugin-module-resolver": "^5.0.2", "typescript": "~5.8.3" } }
+
+tsconfig.json { "extends": "expo/tsconfig.base", "compilerOptions": { "strict": true, "baseUrl": ".", "paths": { "@assets/": ["assets/"], "@app/": ["app/"], "@components/": ["components/"], "@theme/": ["theme/"], "@i18n/": ["i18n/"], "@lib/": ["lib/"] } } }
+
+babel.config.js module.exports = function (api) { api.cache(true); return { presets: ["babel-preset-expo"], plugins: [ "react-native-reanimated/plugin", [ "module-resolver", { alias: { "@assets": "./assets", "@app": "./app", "@components": "./components", "@theme": "./theme", "@i18n": "./i18n", "@lib": "./lib" } } ] ] }; };
+
+app.json { "expo": { "name": "Club O", "slug": "clubo", "version": "1.0.0", "orientation": "portrait", "icon": "./assets/icon.png", "userInterfaceStyle": "dark", "newArchEnabled": true, "plugins": ["expo-router"], "splash": { "resizeMode": "cover", "backgroundColor": "#1C1636" }, "ios": { "supportsTablet": true, "bundleIdentifier": "com.clubo.app", "deploymentTarget": "13.0" }, "android": { "package": "com.clubo.app", "minSdkVersion": 26, "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#1C1636" }, "edgeToEdgeEnabled": true }, "web": { "favicon": "./assets/favicon.png" }, "extra": { "eas": { "projectId": "REPLACE_WITH_EXPO_PROJECT_ID" }, "brandMode": "particulier", "API_URL": "https://api-dev.clubo.app", "SEGMENT_WRITE_KEY": "", "AMPLITUDE_API_KEY": "", "SENTRY_DSN": "", "FIREBASE_CONFIG": {}, "APNS_CONFIG": {}, "WAVE_API_KEY": "", "OM_API_KEY": "", "MTN_API_KEY": "", "SMS_PROVIDER_KEY": "", "MAPS_API_KEY": "" } } }
+
+index.ts import "expo-router/entry";
+
+App.tsx import { Slot } from "expo-router"; import { StatusBar } from "expo-status-bar"; import { useFonts, Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from "@expo-google-fonts/inter"; import { Manrope_600SemiBold, Manrope_700Bold, Manrope_800ExtraBold } from "@expo-google-fonts/manrope"; import { View } from "react-native"; import "./i18n";
+
+export default function App() { const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, Manrope_600SemiBold, Manrope_700Bold, Manrope_800ExtraBold });
+
+if (!fontsLoaded) { return <View style={{ flex: 1, backgroundColor: "#1C1636" }} />; }
+
+return ( <View style={{ flex: 1, backgroundColor: "#1C1636" }}> ); }
+
+theme/tokens.ts export const colors = { brand: { background: "#1C1636", violet: "#492884", orange: "#EC681F" }, neutral: { white: "#FFFFFF", black: "#1A1A1A", gray100: "#F5F5F5", gray300: "#D1D5DB", gray500: "#6B7280", gray700: "#374151", gray900: "#111827" } };
+export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
+
+export const radius = { sm: 8, md: 12, lg: 16, pill: 999 };
+
+export const typography = { body: { fontFamily: "Inter_400Regular" }, medium: { fontFamily: "Inter_500Medium" }, semibold: { fontFamily: "Inter_600SemiBold" }, bold: { fontFamily: "Inter_700Bold" }, title: { fontFamily: "Manrope_700Bold" }, display: { fontFamily: "Manrope_800ExtraBold" } };
+
+lib/branding.ts export type BrandMode = "particulier" | "pro";
+export const branding: Record< BrandMode, { interface: "standard" | "business"; features: string[]; badge?: "PRO" }
+
+= { particulier: { interface: "standard", features: ["consumer"] }, pro: { interface: "business", features: ["enterprise"], badge: "PRO" } };
+
+components/BrandSplash.tsx import Animated, { Easing, useAnimatedProps, useAnimatedStyle, useSharedValue, withTiming, interpolate, Extrapolate } from "react-native-reanimated"; import { useEffect, useState } from "react"; import { View, AccessibilityInfo, Pressable } from "react-native"; import Svg, { Circle } from "react-native-svg"; import { colors, typography } from "@theme/tokens";
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
+// Animation “Minimalist Genesis” – 4000ms + reduce-motion 800ms export default function BrandSplash({ onDone }: { onDone: () => void }) { const progress = useSharedValue(0); const [reduceMotion, setReduceMotion] = useState(false);
+
+useEffect(() => { AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion); }, []);
+
+useEffect(() => { const duration = reduceMotion ? 800 : 4000; progress.value = withTiming(1, { duration, easing: Easing.linear }, () => onDone?.()); }, [reduceMotion]);
+
+// Dimensions const size = 200; const strokeBase = 6; const strokeFinal = 16; const r = (size - strokeFinal) / 2; const C = 2 * Math.PI * r;
+
+// Phases (normalisées) const p1 = 0.35; // 0–1400ms: tracé const p2 = 0.575; // 1400–2300ms: épaississement const p3 = 0.825; // 2300–3300ms: migration point
+
+const circleProps = useAnimatedProps(() => { const t = progress.value; const dash = interpolate(t, [0, p1], [C, 0], Extrapolate.CLAMP); const sw = interpolate(t, [p1, p2], [strokeBase, strokeFinal], Extrapolate.CLAMP); return { strokeDashoffset: dash, strokeWidth: sw } as any; });
+
+const dotStyle = useAnimatedStyle(() => { const t = progress.value; const angle = interpolate(t, [p2, p3], [Math.PI * 1.7, Math.PI * 1.3], Extrapolate.CLAMP); const radius = (size - strokeFinal) / 2; const cx = size / 2 + Math.cos(angle) * radius; const cy = size / 2 + Math.sin(angle) * radius; const opacity = t < p2 ? 0 : 1; return { transform: [{ translateX: cx - 14 }, { translateY: cy - 14 }], opacity }; });
+
+const textStyle = useAnimatedStyle(() => { const t = progress.value; return { opacity: interpolate(t, [p3, 1], [0, 1]) }; });
+
+return ( <Pressable accessibilityRole="button" onPress={() => onDone?.()} style={{ flex: 1, backgroundColor: colors.brand.background, alignItems: "center", justifyContent: "center" }} > <View style={{ width: size, height: size }}>  <Animated.View style={[ { position: "absolute", width: 28, height: 28, borderRadius: 14, backgroundColor: colors.brand.orange }, dotStyle ]} /> <Animated.Text style={[ { color: "#fff", fontFamily: typography.title.fontFamily, fontSize: 28, marginTop: 24 }, textStyle ]} > leclub </Animated.Text> ); }
+
+i18n/index.ts import * as Localization from "expo-localization"; import i18n from "i18next"; import { initReactI18next } from "react-i18next"; import fr from "./locales/fr.json"; import en from "./locales/en.json";
+i18n.use(initReactI18next).init({ compatibilityJSON: "v3", resources: { fr: { translation: fr }, en: { translation: en } }, lng: (Localization.getLocales?.()[0]?.languageCode || "fr") as "fr" | "en", fallbackLng: "fr", interpolation: { escapeValue: false } });
+
+export default i18n;
+
+i18n/locales/fr.json { "home.title": "Accueil Club O", "home.subtitle": "Recommandations IA, économies et services du quotidien.", "tabs.home": "Accueil", "tabs.services": "Services", "tabs.scanner": "Scanner", "tabs.actions": "Actions", "tabs.profile": "Profil" }
+
+i18n/locales/en.json { "home.title": "Club O Home", "home.subtitle": "AI recommendations, savings and everyday services.", "tabs.home": "Home", "tabs.services": "Services", "tabs.scanner": "Scanner", "tabs.actions": "Actions", "tabs.profile": "Profile" }
+
+app/_layout.tsx import { Stack } from "expo-router"; import { colors } from "@theme/tokens"; import { Platform } from "react-native";
+
+export default function RootLayout() { return ( <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.brand.background }, animation: Platform.select({ ios: "fade", android: "fade" }) }} > <Stack.Screen name="(tabs)" /> <Stack.Screen name="modal" options={{ presentation: "modal" }} /> ); }
+
+app/index.tsx import { Redirect } from "expo-router"; export default function Index() { return ; }
+
+app/splash.tsx import { useEffect, useState } from "react"; import { View } from "react-native"; import { useRouter } from "expo-router"; import BrandSplash from "@components/BrandSplash";
+
+export default function SplashScreen() { const [done, setDone] = useState(false); const router = useRouter();
+
+useEffect(() => { if (done) setTimeout(() => router.replace("/(tabs)"), 10); }, [done]);
+
+return ( <View style={{ flex: 1 }}> <BrandSplash onDone={() => setDone(true)} /> ); }
+
+app/(tabs)/_layout.tsx import { Tabs } from "expo-router"; import { HomeIcon, Squares2X2Icon, QrCodeIcon, ClockIcon, UserCircleIcon } from "react-native-heroicons/outline"; import { colors } from "@theme/tokens"; import { View } from "react-native";
+function TabBarIcon({ children }: { children: React.ReactNode }) { return <View style={{ width: 28, height: 28 }}>{children}; }
+
+export default function TabsLayout() { return ( <Tabs screenOptions={{ headerShown: false, tabBarStyle: { backgroundColor: "#0F0C1F", borderTopColor: "transparent", height: 64 }, tabBarActiveTintColor: colors.brand.violet, tabBarInactiveTintColor: colors.neutral.gray500 }} > <Tabs.Screen name="index" options={{ title: "Accueil", tabBarIcon: ({ color }) => ( ) }} /> <Tabs.Screen name="services" options={{ title: "Services", tabBarIcon: ({ color }) => ( ) }} /> <Tabs.Screen name="scanner" options={{ title: "Scanner", tabBarIcon: ({ color }) => ( ) }} /> <Tabs.Screen name="actions" options={{ title: "Actions", tabBarIcon: ({ color }) => ( ) }} /> <Tabs.Screen name="profil" options={{ title: "Profil", tabBarIcon: ({ color }) => ( ) }} /> ); }
+
+app/(tabs)/index.tsx import { View, Text } from "react-native"; import { colors, typography, spacing } from "@theme/tokens";
+export default function HomeScreen() { return ( <View style={{ flex: 1, backgroundColor: colors.brand.background, padding: spacing.lg }}> <Text style={{ color: "#FFFFFF", fontFamily: typography.title.fontFamily, fontSize: 24 }}> Accueil Club O <Text style={{ color: "#FFFFFF", opacity: 0.8, marginTop: 8 }}> Recommandations IA, économies et services du quotidien. ); }
+
+app/(tabs)/services.tsx import { View, Text } from "react-native"; import { colors, spacing, typography } from "@theme/tokens";
+export default function ServicesScreen() { return ( <View style={{ flex: 1, backgroundColor: colors.brand.background, padding: spacing.lg }}> <Text style={{ color: "#FFFFFF", fontFamily: typography.title.fontFamily, fontSize: 24 }}>Services <Text style={{ color: "#FFFFFF", opacity: 0.8, marginTop: 8 }}>Toutes les familles de services Club O. ); }
+
+app/(tabs)/scanner.tsx import { View, Text } from "react-native"; import { colors, spacing, typography } from "@theme/tokens";
+export default function ScannerScreen() { return ( <View style={{ flex: 1, backgroundColor: colors.brand.background, padding: spacing.lg }}> <Text style={{ color: "#FFFFFF", fontFamily: typography.title.fontFamily, fontSize: 24 }}>Scanner <Text style={{ color: "#FFFFFF", opacity: 0.8, marginTop: 8 }}>Scanner QR universel. ); }
+
+app/(tabs)/actions.tsx import { View, Text } from "react-native"; import { colors, spacing, typography } from "@theme/tokens";
+export default function ActionsScreen() { return ( <View style={{ flex: 1, backgroundColor: colors.brand.background, padding: spacing.lg }}> <Text style={{ color: "#FFFFFF", fontFamily: typography.title.fontFamily, fontSize: 24 }}>Actions <Text style={{ color: "#FFFFFF", opacity: 0.8, marginTop: 8 }}>Commandes et réservations en cours. ); }
+
+app/(tabs)/profil.tsx import { View, Text } from "react-native"; import { colors, spacing, typography } from "@theme/tokens";
+export default function ProfileScreen() { return ( <View style={{ flex: 1, backgroundColor: colors.brand.background, padding: spacing.lg }}> <Text style={{ color: "#FFFFFF", fontFamily: typography.title.fontFamily, fontSize: 24 }}>Profil <Text style={{ color: "#FFFFFF", opacity: 0.8, marginTop: 8 }}>Paramètres, langues, notifications. ); }
+
+Instructions d’installation (rapides)
+
+Copiez la structure et les fichiers ci-dessus
+npm install
+npx expo install react-native-reanimated react-native-svg @react-native-async-storage/async-storage react-dom react-native-web
+npm start, puis:
+“w” pour Web, ou
+Expo Go (Android/iOS) via QR code
+L’app démarre sur /splash (animation 4 s, tap-to-skip), puis arrive sur les onglets.
+Remplacements à prévoir
+
+assets/icon.png / adaptive-icon.png: remplacez par vos exports PNG issus de vos SVG officiels.
+Si vous voulez intégrer directement vos SVG (icône + logotype) dans l’animation Splash, envoyez-les: je brancherai ces SVG à la place des formes vectorielles génériques.
