@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
-  CurrencyDollarIcon,
-  SparklesIcon,
-  UsersIcon,
+  BanknotesIcon,
+  CpuChipIcon,
+  UserGroupIcon,
   ShieldCheckIcon
 } from '@heroicons/react/24/outline';
 import { CheckIcon } from '@heroicons/react/24/solid';
@@ -27,7 +27,7 @@ const PromisesParticularScreen = () => {
       id: 'economies',
       title: 'Économisez jusqu\'à 50%',
       description: 'Profitez de réductions exclusives chez tous nos partenaires. Plus vous utilisez Club O, plus vous économisez.',
-      icon: CurrencyDollarIcon,
+      icon: BanknotesIcon,
       gradient: 'from-club-o-purple to-purple-800',
       badge: '-50%',
       badgeColor: 'bg-club-o-orange'
@@ -36,7 +36,7 @@ const PromisesParticularScreen = () => {
       id: 'ia',
       title: 'Intelligence Artificielle',
       description: 'Notre IA apprend de vos habitudes pour vous proposer les meilleures offres au bon moment.',
-      icon: SparklesIcon,
+      icon: CpuChipIcon,
       gradient: 'from-club-o-orange to-orange-700',
       badge: 'IA',
       badgeColor: 'bg-white text-club-o-orange'
@@ -45,7 +45,7 @@ const PromisesParticularScreen = () => {
       id: 'famille',
       title: 'Pour Toute la Famille',
       description: 'Créez des profils pour chaque membre et gérez les avantages de toute la famille depuis un seul compte.',
-      icon: UsersIcon,
+      icon: UserGroupIcon,
       gradient: 'from-blue-500 to-blue-700',
       badge: null,
       badgeColor: ''
