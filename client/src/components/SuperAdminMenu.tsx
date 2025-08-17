@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence, useDragControls } from "framer-motion";
 import { useLocation } from "wouter";
 import { 
   CogIcon, 
@@ -28,6 +28,9 @@ interface Page {
 const SuperAdminMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [, setLocation] = useLocation();
+  const [position, setPosition] = useState({ x: 16, y: 16 });
+  const dragControls = useDragControls();
+  const constraintsRef = useRef(null);
 
   // Liste des pages de l'application Club O
   const pages: Page[] = [
@@ -135,12 +138,24 @@ const SuperAdminMenu = () => {
 
   return (
     <>
-      {/* Bouton flottant SUPER ADMIN */}
+      {/* Zone de contraintes pour le drag */}
+      <div ref={constraintsRef} className="fixed inset-0 pointer-events-none z-40" />
+      
+      {/* Bouton flottant SUPER ADMIN déplaçable */}
       <motion.button
+        drag
+        dragConstraints={constraintsRef}
+        dragElastic={0.1}
+        dragMomentum={false}
+        initial={{ x: position.x, y: position.y }}
+        onDragEnd={(event, info) => {
+          setPosition({ x: info.offset.x, y: info.offset.y });
+        }}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-4 left-4 z-50 bg-red-600 hover:bg-red-700 text-white p-3 rounded-full shadow-lg transition-colors"
+        className="fixed z-50 bg-red-600 hover:bg-red-700 text-white p-3 rounded-full shadow-lg transition-colors cursor-move pointer-events-auto"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
+        whileDrag={{ scale: 1.05 }}
         data-testid="super-admin-toggle"
       >
         {isOpen ? (
@@ -158,42 +173,42 @@ const SuperAdminMenu = () => {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -400 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="fixed top-0 left-0 h-screen w-96 bg-gray-900 text-white shadow-2xl z-40 overflow-y-auto"
+            className="fixed top-0 left-0 h-screen w-48 bg-gray-900 text-white shadow-2xl z-40 overflow-y-auto"
             data-testid="super-admin-menu"
           >
             {/* Header */}
-            <div className="bg-red-600 p-4">
-              <h2 className="text-xl font-bold font-manrope">🔧 SUPER ADMIN</h2>
-              <p className="text-red-100 text-sm">Navigation Club O</p>
+            <div className="bg-red-600 p-2">
+              <h2 className="text-sm font-bold font-manrope">🔧 ADMIN</h2>
+              <p className="text-red-100 text-xs">Club O</p>
             </div>
 
             {/* Stats */}
-            <div className="p-4 bg-gray-800 border-b border-gray-700">
-              <div className="grid grid-cols-3 gap-2 text-center text-xs">
+            <div className="p-2 bg-gray-800 border-b border-gray-700">
+              <div className="grid grid-cols-3 gap-1 text-center text-xs">
                 <div>
-                  <div className="text-green-400 font-bold">
+                  <div className="text-green-400 font-bold text-xs">
                     {pages.filter(p => p.status === 'created').length}
                   </div>
-                  <div className="text-gray-400">Créées</div>
+                  <div className="text-gray-400 text-xs">OK</div>
                 </div>
                 <div>
-                  <div className="text-yellow-400 font-bold">
+                  <div className="text-yellow-400 font-bold text-xs">
                     {pages.filter(p => p.status === 'placeholder').length}
                   </div>
-                  <div className="text-gray-400">En attente</div>
+                  <div className="text-gray-400 text-xs">Wait</div>
                 </div>
                 <div>
-                  <div className="text-gray-400 font-bold">{pages.length}</div>
-                  <div className="text-gray-400">Total</div>
+                  <div className="text-gray-400 font-bold text-xs">{pages.length}</div>
+                  <div className="text-gray-400 text-xs">Tot</div>
                 </div>
               </div>
             </div>
 
             {/* Navigation par catégories */}
-            <div className="p-4 space-y-6">
+            <div className="p-2 space-y-3">
               {categories.map(category => (
                 <div key={category}>
-                  <h3 className="text-sm font-semibold text-gray-300 mb-3 border-b border-gray-700 pb-1">
+                  <h3 className="text-xs font-semibold text-gray-300 mb-2 border-b border-gray-700 pb-1">
                     {category}
                   </h3>
                   <div className="space-y-1">
@@ -205,29 +220,26 @@ const SuperAdminMenu = () => {
                           <motion.button
                             key={page.path}
                             onClick={() => navigateTo(page.path)}
-                            className="w-full text-left p-3 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors group"
-                            whileHover={{ x: 4 }}
+                            className="w-full text-left p-2 rounded bg-gray-800 hover:bg-gray-700 transition-colors group"
+                            whileHover={{ x: 2 }}
                             data-testid={`admin-nav-${page.path.replace(/\//g, '-')}`}
                           >
-                            <div className="flex items-start gap-3">
+                            <div className="flex items-start gap-2">
                               <div className="flex-shrink-0 mt-0.5">
-                                <IconComponent className="w-4 h-4 text-gray-400 group-hover:text-white" />
+                                <IconComponent className="w-3 h-3 text-gray-400 group-hover:text-white" />
                               </div>
                               <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-1">
                                   <span className={`text-xs ${getStatusColor(page.status)}`}>
                                     {getStatusBadge(page.status)}
                                   </span>
-                                  <span className="font-medium text-sm truncate group-hover:text-white">
-                                    {page.name}
+                                  <span className="font-medium text-xs truncate group-hover:text-white">
+                                    {page.name.replace('Screen', '')}
                                   </span>
                                 </div>
-                                <p className="text-xs text-gray-400 mt-1 group-hover:text-gray-300">
-                                  {page.description}
+                                <p className="text-xs text-gray-400 mt-1 group-hover:text-gray-300 truncate">
+                                  {page.description.substring(0, 25)}...
                                 </p>
-                                <code className="text-xs text-blue-400 mt-1 block">
-                                  {page.path}
-                                </code>
                               </div>
                             </div>
                           </motion.button>
@@ -239,15 +251,15 @@ const SuperAdminMenu = () => {
             </div>
 
             {/* Footer avec infos */}
-            <div className="p-4 bg-gray-800 border-t border-gray-700 mt-auto">
+            <div className="p-2 bg-gray-800 border-t border-gray-700 mt-auto">
               <div className="text-xs text-gray-400">
-                <div className="mb-2">
-                  <strong className="text-white">Club O Development</strong>
+                <div className="mb-1">
+                  <strong className="text-white text-xs">Club O Dev</strong>
                 </div>
-                <div>Phase 1 - MVP Core (Pages 1-88)</div>
-                <div>Progression: {pages.filter(p => p.status === 'created').length}/{pages.length} pages</div>
-                <div className="mt-2 text-yellow-400">
-                  ⚡ Menu SUPER ADMIN actif
+                <div className="text-xs">Phase 1 - MVP</div>
+                <div className="text-xs">{pages.filter(p => p.status === 'created').length}/{pages.length} pages</div>
+                <div className="mt-1 text-yellow-400 text-xs">
+                  ⚡ ADMIN actif
                 </div>
               </div>
             </div>
