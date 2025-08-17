@@ -51,7 +51,7 @@ const SplashScreen = () => {
           <img 
             src={logoClubO}
             alt="Club O - leclub"
-            className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw]"
+            className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw] mt-[-75px] mb-[-75px] pt-[0px] pb-[0px]"
           />
         </motion.div>
 
