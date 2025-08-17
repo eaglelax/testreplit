@@ -148,19 +148,31 @@ const SuperAdminMenu = () => {
       ]
     },
     { 
-      path: "/groups/integration-success", 
+      path: "/group/integration/success", 
       name: "PAGE 24 - GroupIntegrationSuccessScreen", 
       description: "Confirmation intégration groupe DIAMANT avec animations", 
       status: 'created', 
       phase: 'MVP', 
       lot: "Onboarding",
       slides: [
-        { step: 1, name: "Animation succès", path: "/groups/integration-success" },
-        { step: 2, name: "Avantages groupe", path: "/groups/integration-success" },
-        { step: 3, name: "Transition abonnement", path: "/groups/integration-success" }
+        { step: 1, name: "Animation succès", path: "/group/integration/success" },
+        { step: 2, name: "Avantages groupe", path: "/group/integration/success" },
+        { step: 3, name: "Transition abonnement", path: "/group/integration/success" }
       ]
     },
-    { path: "/subscriptions/plans", name: "SubscriptionPlansScreen", description: "Choix formules abonnement", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { 
+      path: "/subscriptions/plans", 
+      name: "PAGE 25 - SubscriptionPlansScreen", 
+      description: "Choix formules abonnement avec comparatif détaillé", 
+      status: 'created', 
+      phase: 'MVP', 
+      lot: "Onboarding",
+      slides: [
+        { step: 1, name: "Présentation plans", path: "/subscriptions/plans" },
+        { step: 2, name: "Comparatif détaillé", path: "/subscriptions/plans" },
+        { step: 3, name: "FAQ & CTA final", path: "/subscriptions/plans" }
+      ]
+    },
     { path: "/payments/subscription", name: "PaymentSubscriptionScreen", description: "Paiement abonnement", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/subscriptions/active", name: "SubscriptionActiveScreen", description: "Confirmation activation", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
 
