@@ -11,7 +11,9 @@ import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_17
 import economiesBackgroundMobileUrl from '@assets/economies_mobile_optimized.png';
 import economiesBackgroundTabletUrl from '@assets/economies_tablet_optimized.png';
 import economiesBackgroundDesktopUrl from '@assets/economies_desktop_optimized.png';
-import iaBackgroundUrl from '@assets/generated_images/AI_technology_background_illustration_68170985.png';
+import iaBackgroundMobileUrl from '@assets/ia_mobile_optimized.png';
+import iaBackgroundTabletUrl from '@assets/ia_tablet_optimized.png';
+import iaBackgroundDesktopUrl from '@assets/ia_desktop_optimized.png';
 import familleBackgroundMobileUrl from '@assets/famille_mobile_optimized.png';
 import familleBackgroundTabletUrl from '@assets/famille_tablet_optimized.png';
 import familleBackgroundDesktopUrl from '@assets/famille_desktop_optimized.png';
@@ -52,7 +54,11 @@ const PromisesParticularScreen = () => {
       gradient: 'from-club-o-orange to-orange-700',
       badge: 'IA',
       badgeColor: 'bg-white text-club-o-orange',
-      backgroundImage: iaBackgroundUrl
+      backgroundImage: {
+        mobile: iaBackgroundMobileUrl,
+        tablet: iaBackgroundTabletUrl,
+        desktop: iaBackgroundDesktopUrl
+      }
     },
     {
       id: 'famille',
