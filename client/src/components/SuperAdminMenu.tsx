@@ -52,7 +52,7 @@ const SuperAdminMenu = () => {
     { path: "/auth/register", name: "PAGE 12 - SignUpScreen", description: "Création compte", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/verify-otp", name: "PAGE 13 - OTPVerificationScreen", description: "Vérification code SMS", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/success", name: "PAGE 14 - AuthSuccessScreen", description: "Confirmation authentification", status: 'created', phase: 'MVP', lot: "Onboarding" },
-    { path: "/onboarding/services", name: "ServiceFamiliesScreen", description: "Présentation 10 familles", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { path: "/onboarding/services", name: "PAGE 15 - ServiceFamiliesScreen", description: "Présentation 10 familles", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/discovery", name: "AppDiscoveryScreen", description: "Navigation libre limitée", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/profile-type", name: "ProfileTypeScreen", description: "Choix Particulier/Professionnel", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
     { path: "/profile/setup-particulier", name: "ProfileFormParticularScreen", description: "Formulaire profil particulier", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },

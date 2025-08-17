@@ -8,6 +8,7 @@ Preferred communication style: Simple, everyday language.
 Development approach: Create pages only when user provides specific code and instructions - no preemptive development.
 Mobile optimization: Always prioritize mobile-first responsive design for all pages and future development.
 Image optimization: All images must be optimized with responsive variants (mobile 414x896, tablet 768x1024, desktop 1920x1080) with progressive quality (75%, 80%, 85%) and metadata stripped for fastest loading times.
+SuperAdmin Menu: Always update the floating menu (SuperAdminMenu.tsx) systematically after each page reload/update to reflect current page statuses and progress.
 
 ## Club O Service Families (DÉFINITIF - 10 familles officielles avec couleurs Pantone)
 1. Restauration (Pantone 7625 C - Rouge-orangé vif #E94B0D)
