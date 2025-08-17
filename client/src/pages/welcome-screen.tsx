@@ -85,7 +85,7 @@ const WelcomeScreen = () => {
             <img 
               src={clubOLogoUrl} 
               alt="Logo Club O 2025" 
-              className="w-full h-full object-contain scale-150"
+              className="w-full h-full object-contain scale-150 mt-[22px] mb-[22px]"
             />
           </motion.div>
         </div>
