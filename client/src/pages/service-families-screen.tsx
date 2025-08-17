@@ -124,7 +124,7 @@ const ServiceFamiliesScreen: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <img 
-                src="/attached_assets/LOGO O 2025_Plan de travail 1 copie copy 13_1755438688203.png"
+                src="/attached_assets/1_1755438778412.png"
                 alt="Club O"
                 className="h-8 sm:h-10 w-auto"
               />
