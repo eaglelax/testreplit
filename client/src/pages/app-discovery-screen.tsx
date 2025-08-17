@@ -5,7 +5,12 @@ import {
   InformationCircleIcon,
   HeartIcon,
   HomeIcon,
-  ShoppingCartIcon
+  ShoppingCartIcon,
+  SparklesIcon,
+  WrenchScrewdriverIcon,
+  TruckIcon,
+  TvIcon,
+  BuildingOfficeIcon
 } from '@heroicons/react/24/outline';
 import { FireIcon } from '@heroicons/react/24/solid';
 
@@ -55,34 +60,129 @@ const AppDiscoveryScreen: React.FC = () => {
       id: 'restauration',
       name: 'Restauration',
       partners: 145,
-      discount: '-35%',
-      color: 'bg-red-500',
+      discount: '-50%',
+      color: '#E94B0D',
       icon: HeartIcon,
+      accessible: true,
       items: [
-        { name: 'Restaurant Premium', discount: '25% off' },
-        { name: 'Fast Food Chain', discount: '40% off' }
-      ]
-    },
-    {
-      id: 'hebergement',
-      name: 'Hébergement',
-      partners: 89,
-      discount: '-25%',
-      color: 'bg-blue-400',
-      icon: HomeIcon,
-      items: [
-        { name: 'Hôtel 4 étoiles', discount: '20% off' }
+        { name: 'Restaurant Premium', discount: '35% off' },
+        { name: 'Fast Food Chain', discount: '45% off' }
       ]
     },
     {
       id: 'supermarche',
-      name: 'Supermarché',
-      partners: 67,
-      discount: '-15%',
-      color: 'bg-green-500',
+      name: 'Supermarché & Marché',
+      partners: 89,
+      discount: '-50%',
+      color: '#00B04F',
       icon: ShoppingCartIcon,
+      accessible: true,
       items: [
-        { name: 'Grande surface', discount: '12% off' }
+        { name: 'Grande surface', discount: '40% off' },
+        { name: 'Marché local', discount: '35% off' }
+      ]
+    },
+    {
+      id: 'hebergement',
+      name: 'Hôtels & Hébergement',
+      partners: 67,
+      discount: '-30%',
+      color: '#00A3E0',
+      icon: HomeIcon,
+      accessible: true,
+      items: [
+        { name: 'Hôtel 4 étoiles', discount: '25% off' }
+      ]
+    },
+    {
+      id: 'beaute',
+      name: 'Beauté & Bien-être',
+      partners: 54,
+      discount: '-35%',
+      color: '#8B5CF6',
+      icon: SparklesIcon,
+      accessible: false,
+      items: [
+        { name: 'Salon premium', discount: '30% off' },
+        { name: 'Spa wellness', discount: '40% off' }
+      ]
+    },
+    {
+      id: 'bynight',
+      name: 'By Night',
+      partners: 43,
+      discount: '-35%',
+      color: '#003F7F',
+      icon: BuildingOfficeIcon,
+      accessible: false,
+      items: [
+        { name: 'Club VIP', discount: '30% off' },
+        { name: 'Bar lounge', discount: '25% off' }
+      ]
+    },
+    {
+      id: 'construction',
+      name: 'Construction & Matériaux',
+      partners: 78,
+      discount: '-20%',
+      color: '#FF8C00',
+      icon: WrenchScrewdriverIcon,
+      accessible: false,
+      items: [
+        { name: 'Matériaux BTP', discount: '15% off' },
+        { name: 'Outillage pro', discount: '25% off' }
+      ]
+    },
+    {
+      id: 'automobile',
+      name: 'Automobile',
+      partners: 92,
+      discount: '-25%',
+      color: '#6C757D',
+      icon: TruckIcon,
+      accessible: false,
+      items: [
+        { name: 'Garage certifié', discount: '20% off' },
+        { name: 'Pièces détachées', discount: '30% off' }
+      ]
+    },
+    {
+      id: 'electromenager',
+      name: 'Électroménager',
+      partners: 65,
+      discount: '-30%',
+      color: '#5A7C8A',
+      icon: TvIcon,
+      accessible: false,
+      items: [
+        { name: 'Appareils neufs', discount: '25% off' },
+        { name: 'Reconditionnés', discount: '35% off' }
+      ]
+    },
+    {
+      id: 'mode',
+      name: 'Mode & Vêtements',
+      partners: 87,
+      discount: '-40%',
+      color: '#E91E63',
+      icon: SparklesIcon,
+      accessible: false,
+      items: [
+        { name: 'Collections tendance', discount: '35% off' },
+        { name: 'Personal shopping', discount: '45% off' }
+      ]
+    },
+    {
+      id: 'events',
+      name: 'Events & Cinéma',
+      partners: 56,
+      discount: '-25%',
+      color: '#FFC107',
+      icon: TvIcon,
+      accessible: false,
+      items: [
+        { name: 'Spectacles', discount: '20% off' },
+        { name: 'Cinéma premium', discount: '30% off' }
       ]
     }
   ];
@@ -164,46 +264,85 @@ const AppDiscoveryScreen: React.FC = () => {
           {services.map((service, index) => (
             <motion.div
               key={service.id}
-              className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 relative overflow-hidden"
+              className={`bg-white rounded-2xl shadow-sm border p-4 relative overflow-hidden ${
+                service.accessible ? 'border-gray-100' : 'border-gray-200 opacity-75'
+              }`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + index * 0.1, duration: 0.5 }}
+              transition={{ delay: 0.3 + index * 0.05, duration: 0.5 }}
               data-testid={`service-preview-${service.id}`}
             >
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center space-x-3">
-                  <div className={`w-10 h-10 ${service.color} rounded-xl flex items-center justify-center`}>
-                    <service.icon className="w-5 h-5 text-white" />
+              {/* Badge "Premium requis" pour les services verrouillés */}
+              {!service.accessible && (
+                <div className="absolute top-2 left-2 bg-gray-500 text-white text-xs px-2 py-1 rounded-lg z-10">
+                  Premium requis
+                </div>
+              )}
+              
+              <div className={`${!service.accessible ? 'blur-sm' : ''}`}>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center space-x-3">
+                    <div 
+                      className="w-10 h-10 rounded-xl flex items-center justify-center"
+                      style={{ backgroundColor: service.color }}
+                    >
+                      <service.icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">{service.name}</h3>
+                      <p className="text-xs text-gray-500">{service.partners} partenaires</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">{service.name}</h3>
-                    <p className="text-xs text-gray-500">{service.partners} partenaires</p>
+                  <div 
+                    className="text-white text-xs font-semibold px-2 py-1 rounded-lg"
+                    style={{ backgroundColor: '#EC681F' }}
+                  >
+                    {service.discount}
                   </div>
                 </div>
-                <div 
-                  className="text-white text-xs font-semibold px-2 py-1 rounded-lg"
-                  style={{ backgroundColor: '#EC681F' }}
-                >
-                  {service.discount}
+                
+                <div className="space-y-2">
+                  {service.items.map((item, itemIndex) => (
+                    <div 
+                      key={itemIndex}
+                      className={`flex items-center justify-between p-2 bg-gray-50 rounded-lg cursor-pointer transition-all ${
+                        service.accessible 
+                          ? 'hover:bg-gray-100' 
+                          : 'blur-sm'
+                      }`}
+                      onClick={service.accessible ? () => {} : handleSignupModal}
+                      data-testid={`service-item-${service.id}-${itemIndex}`}
+                    >
+                      <div className="flex items-center space-x-2">
+                        <div className="w-6 h-6 bg-gray-300 rounded"></div>
+                        <span className={`text-sm ${service.accessible ? 'text-gray-700' : 'text-gray-400'}`}>
+                          {item.name}
+                        </span>
+                      </div>
+                      <span className={`text-xs ${service.accessible ? 'text-gray-600' : 'text-gray-400'}`}>
+                        {item.discount}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
               
-              <div className="space-y-2">
-                {service.items.map((item, itemIndex) => (
-                  <div 
-                    key={itemIndex}
-                    className="flex items-center justify-between p-2 bg-gray-50 rounded-lg cursor-pointer blur-sm transition-all hover:blur-none"
-                    onClick={handleSignupModal}
-                    data-testid={`service-item-${service.id}-${itemIndex}`}
-                  >
-                    <div className="flex items-center space-x-2">
-                      <div className="w-6 h-6 bg-gray-300 rounded"></div>
-                      <span className="text-sm text-gray-400">{item.name}</span>
+              {/* Overlay pour les services verrouillés */}
+              {!service.accessible && (
+                <div 
+                  className="absolute inset-0 bg-gray-100 bg-opacity-30 backdrop-blur-sm rounded-2xl flex items-center justify-center cursor-pointer"
+                  onClick={handleSignupModal}
+                >
+                  <div className="text-center">
+                    <div className="w-8 h-8 mx-auto mb-2 bg-gray-500 rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
+                      </svg>
                     </div>
-                    <span className="text-xs text-gray-400">{item.discount}</span>
+                    <p className="text-xs text-gray-600 font-medium">Cliquer pour débloquer</p>
                   </div>
-                ))}
-              </div>
+                </div>
+              )}
             </motion.div>
           ))}
         </div>
@@ -229,7 +368,7 @@ const AppDiscoveryScreen: React.FC = () => {
             Débloquer tous les avantages
           </motion.button>
           <p className="text-center text-xs text-gray-500 mt-2">
-            Plus de 500 partenaires vous attendent
+            Plus de {services.reduce((total, service) => total + service.partners, 0)} partenaires vous attendent
           </p>
         </motion.div>
 
