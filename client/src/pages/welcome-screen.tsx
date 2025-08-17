@@ -58,48 +58,7 @@ const WelcomeScreen = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-gray-100 relative overflow-hidden" data-testid="welcome-screen">
-      {/* Particules d'arrière-plan */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute w-1 h-1 bg-club-o-purple rounded-full top-[20%]"
-          animate={{
-            x: [0, window.innerWidth],
-            rotate: [0, 360]
-          }}
-          transition={{
-            duration: 15,
-            ease: "linear",
-            repeat: Infinity,
-            delay: 0
-          }}
-        />
-        <motion.div
-          className="absolute w-1 h-1 bg-club-o-orange rounded-full top-[60%]"
-          animate={{
-            x: [0, window.innerWidth],
-            rotate: [0, 360]
-          }}
-          transition={{
-            duration: 12,
-            ease: "linear",
-            repeat: Infinity,
-            delay: 3
-          }}
-        />
-        <motion.div
-          className="absolute w-1 h-1 bg-club-o-purple rounded-full top-[40%]"
-          animate={{
-            x: [0, window.innerWidth],
-            rotate: [0, 360]
-          }}
-          transition={{
-            duration: 18,
-            ease: "linear",
-            repeat: Infinity,
-            delay: 6
-          }}
-        />
-      </div>
+
 
       {/* Header minimal */}
       <header className="py-8 relative z-10">
