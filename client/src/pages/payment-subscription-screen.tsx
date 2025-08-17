@@ -8,6 +8,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { useLocation } from "wouter";
 import waveLogoUrl from "@assets/LOGO MOBILE MONEY-04_1755466388118.jpg";
+import orangeMoneyLogoUrl from "@assets/LOGO MOBILE MONEY-03_1755466538206.jpg";
 
 const PaymentSubscriptionScreen = () => {
   const [, setLocation] = useLocation();
@@ -52,8 +53,8 @@ const PaymentSubscriptionScreen = () => {
       name: "Orange Money",
       description: "Portefeuille mobile Orange",
       color: "text-orange-500",
-      bgColor: "bg-orange-50",
-      borderColor: "border-orange-400"
+      bgColor: "bg-gray-50",
+      borderColor: "border-orange-500"
     },
     {
       id: "mtn",
@@ -188,9 +189,11 @@ const PaymentSubscriptionScreen = () => {
                       />
                     )}
                     {method.id === 'orange' && (
-                      <div className={`w-8 h-8 ${method.color} rounded-full flex items-center justify-center bg-current`}>
-                        <span className="text-white font-bold text-sm">O</span>
-                      </div>
+                      <img 
+                        src={orangeMoneyLogoUrl} 
+                        alt="Orange Money Logo" 
+                        className="w-8 h-8 object-contain"
+                      />
                     )}
                     {method.id === 'mtn' && (
                       <div className={`w-8 h-8 ${method.color} rounded-full flex items-center justify-center bg-current`}>
