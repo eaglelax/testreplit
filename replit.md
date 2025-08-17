@@ -2,6 +2,10 @@
 
 Club O is a premium services application designed to provide users with a unified platform for accessing various lifestyle services, including supermarkets, fast food, restaurants, hotels, nightlife, events, construction, automotive, and fashion. The project aims to offer a sophisticated user experience, starting with a unique "Tennis Ball Genesis" splash screen animation using official Club O assets.
 
+## Recent Changes
+- PAGE 22 (ProfileSetupSuccessScreen): Implemented radial gradient background matching PAGE 1, removed CheckCircle icon, added "Allons-y !" button with navigation
+- PAGE 10 (PromisesProScreen): Fixed overlay visibility with orange-600 color at 95% opacity, proper z-index implementation for all slider steps
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
