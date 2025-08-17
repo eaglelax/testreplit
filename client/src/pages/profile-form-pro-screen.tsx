@@ -11,7 +11,7 @@ import {
   PhotoIcon,
   DocumentIcon
 } from '@heroicons/react/24/outline';
-import logoPath from '@assets/LOGO O 2025_Plan de travail 1 copie copy 16_1755443985113.png';
+
 
 interface ProFormData {
   // Informations entreprise
@@ -218,14 +218,7 @@ const ProfileFormProScreen: React.FC = () => {
               <ArrowLeftIcon className="w-6 h-6 text-white" />
             </button>
             
-            <div className="flex items-center space-x-3">
-              <img 
-                src={logoPath} 
-                alt="Club O Logo" 
-                className="w-10 h-10 object-contain"
-              />
-              <span className="font-bold text-lg text-white">leclub</span>
-            </div>
+            <span className="font-bold text-lg text-white">leclub</span>
             
             <div 
               className="px-4 py-2 rounded-full text-white font-semibold text-sm shadow-lg animate-pulse"
