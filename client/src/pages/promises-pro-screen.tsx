@@ -9,6 +9,7 @@ import {
   SparklesIcon
 } from "@heroicons/react/24/outline";
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
+import businessWomanUrl from '@assets/10_1755428827005.png';
 import welcomeBackgroundMobileUrl from '@assets/welcome_background_mobile.png';
 import welcomeBackgroundTabletUrl from '@assets/welcome_background_tablet.png';
 import welcomeBackgroundDesktopUrl from '@assets/welcome_background_desktop.png';
@@ -189,10 +190,20 @@ const PromisesProScreen = () => {
                   x: index === currentSlide ? 0 : 50
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
+                style={{
+                  backgroundImage: slide.id === 'roi' ? `url(${businessWomanUrl})` : 'none',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat'
+                }}
               >
+                {/* Overlay pour améliorer la lisibilité du texte sur l'image */}
+                {slide.id === 'roi' && (
+                  <div className="absolute inset-0 bg-gray-300/80 backdrop-blur-sm z-0"></div>
+                )}
                 {/* Icône principale */}
                 <motion.div 
-                  className="w-32 h-32 mx-auto mb-8 rounded-full bg-gray-50 flex items-center justify-center"
+                  className="w-32 h-32 mx-auto mb-8 rounded-full bg-gray-50 flex items-center justify-center relative z-10"
                   animate={{
                     boxShadow: [
                       '0 0 0 0 rgba(236, 104, 31, 0.4)',
