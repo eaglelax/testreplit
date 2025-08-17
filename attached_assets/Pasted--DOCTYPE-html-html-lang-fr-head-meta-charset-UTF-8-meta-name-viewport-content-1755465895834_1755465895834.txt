@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 26 - PaymentSubscriptionScreen (/payments/subscription)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+            --wave-color: #00D4AA;
+            --orange-money: #FF6600;
+            --mtn-color: #FFCC00;
+            --visa-color: #1A1F71;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+        }
+
+        .font-manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .club-o-purple { color: var(--club-o-purple); }
+        .club-o-orange { color: var(--club-o-orange); }
+        .bg-club-o-purple { background-color: var(--club-o-purple); }
+        .bg-club-o-orange { background-color: var(--club-o-orange); }
+        .border-club-o-purple { border-color: var(--club-o-purple); }
+        .border-club-o-orange { border-color: var(--club-o-orange); }
+
+        .wave-color { color: var(--wave-color); }
+        .bg-wave { background-color: var(--wave-color); }
+        .border-wave { border-color: var(--wave-color); }
+
+        .orange-money { color: var(--orange-money); }
+        .border-orange-money { border-color: var(--orange-money); }
+
+        .mtn-color { color: var(--mtn-color); }
+        .border-mtn { border-color: var(--mtn-color); }
+
+        .visa-color { color: var(--visa-color); }
+        .border-visa { border-color: var(--visa-color); }
+
+        .payment-card {
+            transition: all 0.15s ease-out;
+            cursor: pointer;
+        }
+
+        .payment-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-card.selected {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(73, 40, 132, 0.15);
+        }
+
+        .checkmark {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .checkmark.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .orbital-pulse {
+            animation: orbital-pulse 2s infinite;
+        }
+
+        @keyframes orbital-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 0.9; }
+        }
+
+        .loading-spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .recommended-badge {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .later-link:hover {
+            text-decoration: underline;
+        }
+
+        .success-animation {
+            animation: success-bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes success-bounce {
+            0% { transform: scale(0.9); opacity: 0; }
+            60% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen">
+    <!-- Header -->
+    <div class="sticky top-0 bg-white border-b border-gray-100 z-10 px-4 py-4">
+        <div class="max-w-md mx-auto flex items-center">
+            <button class="p-2 -ml-2" onclick="goBack()">
+                <svg class="w-6 h-6 club-o-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <h1 class="font-manrope font-semibold text-lg text-gray-900 ml-2">Paiement</h1>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-md mx-auto px-4 py-6 space-y-6">
+        <!-- Plan Recap Card -->
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+            <!-- Plan Header -->
+            <div class="bg-club-o-purple text-white p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-manrope font-bold text-xl">Plan Premium</h2>
+                        <p class="text-purple-100 text-sm mt-1">Accès illimité à toutes les familles</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold">15 000</div>
+                        <div class="text-sm text-purple-100">FCFA/mois</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plan Benefits -->
+            <div class="p-6 space-y-3">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-5 h-5 club-o-purple" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span class="text-gray-700">Jusqu'à 50% d'économies</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <svg class="w-5 h-5 club-o-purple" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span class="text-gray-700">Accès prioritaire aux nouveautés</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <svg class="w-5 h-5 club-o-purple" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span class="text-gray-700">Support client premium 24/7</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Methods Title -->
+        <div class="flex items-center space-x-3">
+            <svg class="w-6 h-6 club-o-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+            </svg>
+            <h2 class="font-manrope font-semibold text-xl text-gray-900">Choisissez votre moyen de paiement</h2>
+        </div>
+
+        <!-- Payment Methods Grid -->
+        <div class="space-y-4">
+            <!-- Wave (Recommended) -->
+            <div class="payment-card bg-white rounded-2xl border-2 border-gray-200 p-6 relative" data-payment="wave" onclick="selectPayment('wave')">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-8 h-8 wave-color" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7v10c0 5.55 3.84 9.74 8.9 10.96C16.96 26.74 22 22.55 22 17V7l-10-5z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Wave</div>
+                            <div class="text-sm text-gray-500">Paiement mobile sécurisé</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="recommended-badge bg-wave text-white text-xs px-2 py-1 rounded-full font-medium">Recommandé</span>
+                        <div class="checkmark">
+                            <svg class="w-6 h-6 club-o-purple" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orange Money -->
+            <div class="payment-card bg-white rounded-2xl border-2 border-gray-200 p-6" data-payment="orange" onclick="selectPayment('orange')">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-8 h-8 orange-money" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Orange Money</div>
+                            <div class="text-sm text-gray-500">Portefeuille mobile Orange</div>
+                        </div>
+                    </div>
+                    <div class="checkmark">
+                        <svg class="w-6 h-6 club-o-purple" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MTN Money -->
+            <div class="payment-card bg-white rounded-2xl border-2 border-gray-200 p-6" data-payment="mtn" onclick="selectPayment('mtn')">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-8 h-8 mtn-color" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">MTN Money</div>
+                            <div class="text-sm text-gray-500">Mobile Money MTN</div>
+                        </div>
+                    </div>
+                    <div class="checkmark">
+                        <svg class="w-6 h-6 club-o-purple" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visa -->
+            <div class="payment-card bg-white rounded-2xl border-2 border-gray-200 p-6" data-payment="visa" onclick="selectPayment('visa')">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-8 h-8 visa-color" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Visa</div>
+                            <div class="text-sm text-gray-500">Cartes bancaires</div>
+                        </div>
+                    </div>
+                    <div class="checkmark">
+                        <svg class="w-6 h-6 club-o-purple" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Note -->
+        <div class="bg-gray-50 rounded-xl p-4 flex items-center space-x-3">
+            <svg class="w-5 h-5 club-o-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+            <div>
+                <div class="text-sm font-medium text-gray-900">Paiement 100% sécurisé</div>
+                <div class="text-xs text-gray-500">Vos données sont chiffrées et protégées</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="sticky bottom-0 bg-white border-t border-gray-100 p-4">
+        <div class="max-w-md mx-auto space-y-3">
+            <!-- Main CTA -->
+            <button id="payButton" class="w-full bg-club-o-purple text-white font-semibold py-4 rounded-2xl transition-all duration-150 hover:scale-105 hover:bg-club-o-orange disabled:opacity-50 disabled:cursor-not-allowed" onclick="processPayment()" disabled>
+                <span id="payText">Sélectionnez un moyen de paiement</span>
+                <div id="paySpinner" class="loading-spinner w-5 h-5 border-2 border-white border-t-transparent rounded-full mx-auto hidden"></div>
+            </button>
+
+            <!-- Pay Later Option -->
+            <div class="text-center">
+                <button class="later-link text-gray-500 text-sm font-medium hover:text-gray-700 transition-colors" onclick="payLater()">
+                    Régler plus tard (7 jours d'essai gratuit)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-3xl p-8 max-w-sm mx-4 text-center success-animation">
+            <div class="w-20 h-20 bg-club-o-purple rounded-full flex items-center justify-center mx-auto mb-4 orbital-pulse">
+                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <h3 class="font-manrope font-bold text-xl text-gray-900 mb-2">Paiement réussi !</h3>
+            <p class="text-gray-600 text-sm mb-4">Votre abonnement Premium est maintenant actif</p>
+            <button class="w-full bg-club-o-purple text-white font-semibold py-3 rounded-2xl" onclick="closeSuccess()">
+                Continuer
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let selectedPayment = null;
+
+        function selectPayment(method) {
+            // Reset all cards
+            document.querySelectorAll('.payment-card').forEach(card => {
+                card.classList.remove('selected');
+                card.classList.remove('border-wave', 'border-orange-money', 'border-mtn', 'border-visa', 'border-club-o-purple');
+                card.classList.add('border-gray-200');
+                card.querySelector('.checkmark').classList.remove('show');
+            });
+
+            // Select current card
+            const selectedCard = document.querySelector(`[data-payment="${method}"]`);
+            selectedCard.classList.add('selected');
+            selectedCard.classList.remove('border-gray-200');
+            
+            // Apply specific border color
+            switch(method) {
+                case 'wave':
+                    selectedCard.classList.add('border-wave');
+                    break;
+                case 'orange':
+                    selectedCard.classList.add('border-orange-money');
+                    break;
+                case 'mtn':
+                    selectedCard.classList.add('border-mtn');
+                    break;
+                case 'visa':
+                    selectedCard.classList.add('border-visa');
+                    break;
+            }
+            
+            selectedCard.querySelector('.checkmark').classList.add('show');
+            
+            selectedPayment = method;
+            
+            // Enable pay button
+            const payButton = document.getElementById('payButton');
+            payButton.disabled = false;
+            payButton.querySelector('#payText').textContent = 'Payer 15 000 FCFA';
+        }
+
+        function processPayment() {
+            if (!selectedPayment) return;
+            
+            const payButton = document.getElementById('payButton');
+            const payText = document.getElementById('payText');
+            const paySpinner = document.getElementById('paySpinner');
+            
+            // Show loading state
+            payButton.disabled = true;
+            payText.classList.add('hidden');
+            paySpinner.classList.remove('hidden');
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                payText.classList.remove('hidden');
+                paySpinner.classList.add('hidden');
+                showSuccess();
+            }, 2000);
+        }
+
+        function showSuccess() {
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        function closeSuccess() {
+            document.getElementById('successModal').classList.add('hidden');
+            // Redirect to next page
+            setTimeout(() => {
+                window.location.href = '#dashboard';
+            }, 300);
+        }
+
+        function payLater() {
+            if (confirm('Voulez-vous démarrer votre essai gratuit de 7 jours ? Vous pourrez profiter de toutes les fonctionnalités Premium sans engagement.')) {
+                // Simulate starting trial
+                setTimeout(() => {
+                    alert('Essai gratuit activé ! Profitez de 7 jours complets avec toutes les fonctionnalités Premium.');
+                    window.location.href = '#dashboard';
+                }, 1000);
+            }
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>

@@ -23,8 +23,8 @@ const SubscriptionPlansScreen = () => {
 
   const handleSelectPlan = (planId: string) => {
     setSelectedPlan(planId);
-    // Navigation vers la page de paiement ou confirmation
-    setLocation("/payment/setup");
+    // Navigation vers la page de paiement
+    setLocation("/payments/subscription");
   };
 
   const plans = [

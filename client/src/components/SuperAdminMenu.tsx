@@ -173,7 +173,19 @@ const SuperAdminMenu = () => {
         { step: 3, name: "FAQ & CTA final", path: "/subscriptions/plans" }
       ]
     },
-    { path: "/payments/subscription", name: "PaymentSubscriptionScreen", description: "Paiement abonnement", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
+    { 
+      path: "/payments/subscription", 
+      name: "PAGE 26 - PaymentSubscriptionScreen", 
+      description: "Paiement abonnement avec moyens de paiement locaux", 
+      status: 'created', 
+      phase: 'MVP', 
+      lot: "Onboarding",
+      slides: [
+        { step: 1, name: "Récap plan", path: "/payments/subscription" },
+        { step: 2, name: "Moyens de paiement", path: "/payments/subscription" },
+        { step: 3, name: "Confirmation", path: "/payments/subscription" }
+      ]
+    },
     { path: "/subscriptions/active", name: "SubscriptionActiveScreen", description: "Confirmation activation", status: 'placeholder', phase: 'MVP', lot: "Onboarding" },
 
     // Lot 3 — Profils & Sous-comptes
