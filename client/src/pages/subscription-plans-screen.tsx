@@ -200,11 +200,13 @@ const SubscriptionPlansScreen = () => {
               key={plan.id}
               className={`
                 relative rounded-3xl p-8 border-2 transition-all duration-300 cursor-pointer
-                ${plan.recommended 
-                  ? 'bg-orange-50 border-club-o-orange shadow-lg' 
-                  : selectedPlan === plan.id 
-                    ? 'bg-white border-club-o-purple shadow-lg'
-                    : 'bg-white border-gray-200 hover:border-club-o-purple hover:shadow-lg'
+                ${plan.id === 'premium'
+                  ? 'bg-purple-50 border-club-o-purple shadow-lg'
+                  : plan.id === 'pro'
+                    ? 'bg-orange-50 border-club-o-orange shadow-lg'
+                    : selectedPlan === plan.id 
+                      ? 'bg-white border-club-o-purple shadow-lg'
+                      : 'bg-white border-gray-200 hover:border-club-o-purple hover:shadow-lg'
                 }
                 hover:scale-105
               `}
