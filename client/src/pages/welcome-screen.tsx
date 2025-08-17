@@ -216,16 +216,16 @@ const WelcomeScreen = () => {
         {/* CTA Section */}
         <section className="text-center">
           <motion.div 
-            className="bg-white bg-opacity-10 backdrop-blur-sm border border-white border-opacity-20 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto shadow-xl"
+            className="bg-white border border-purple-100 rounded-3xl p-8 md:p-10 max-w-4xl mx-auto shadow-xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             data-testid="cta-section"
           >
-            <h2 className="font-manrope text-3xl font-bold text-white mb-4">
+            <h2 className="font-manrope text-3xl font-bold text-gray-900 mb-4">
               Prêt à commencer votre aventure Club O ?
             </h2>
-            <p className="text-white opacity-90 text-lg mb-6 max-w-2xl mx-auto">
+            <p className="text-gray-600 text-lg mb-6 max-w-2xl mx-auto">
               Rejoignez plus de 50,000 membres qui économisent déjà des milliers de FCFA chaque mois sur leurs dépenses quotidiennes.
             </p>
 
@@ -252,7 +252,7 @@ const WelcomeScreen = () => {
             </div>
 
             <div className="mt-6 text-center">
-              <p className="text-sm text-white opacity-70 flex items-center justify-center gap-2">
+              <p className="text-sm text-gray-500 flex items-center justify-center gap-2">
                 <CheckCircleIcon className="w-4 h-4 text-green-500" />
                 Aucune carte de crédit requise 
                 <span className="mx-2">•</span>
