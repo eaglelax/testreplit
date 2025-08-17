@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface ConsentCategory {
   id: string;
@@ -15,6 +15,11 @@ interface ConsentCategory {
 const ConsentScreen = () => {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+
+  // Scroll vers le haut au chargement de la page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   
   const [categories, setCategories] = useState<ConsentCategory[]>([
     {

@@ -7,6 +7,11 @@ const MaintenanceScreen = () => {
   const [isRetrying, setIsRetrying] = useState(false);
   const [timeAgo, setTimeAgo] = useState("il y a 30s");
 
+  // Scroll vers le haut au chargement de la page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   // Mise à jour automatique du temps
   useEffect(() => {
     const updateLastCheck = () => {

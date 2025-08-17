@@ -6,6 +6,11 @@ const ErrorBoundaryScreen = () => {
   const [timestamp, setTimestamp] = useState("");
   const [copySuccess, setCopySuccess] = useState(false);
 
+  // Scroll vers le haut au chargement de la page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   useEffect(() => {
     setTimestamp(new Date().toISOString());
   }, []);

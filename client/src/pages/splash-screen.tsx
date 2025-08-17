@@ -7,6 +7,11 @@ import logoClubO from "@assets/LOGO O 2025_Plan de travail 1 copie copy 6_175541
 const SplashScreen = () => {
   const [loadingComplete, setLoadingComplete] = useState(false);
 
+  // Scroll vers le haut au chargement de la page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   // Timer pour le chargement complet (10 secondes)
   useEffect(() => {
     const timer = setTimeout(() => {
