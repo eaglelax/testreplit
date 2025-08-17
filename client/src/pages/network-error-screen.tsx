@@ -117,7 +117,7 @@ const NetworkErrorScreen = () => {
       <div className="w-full max-w-md mx-auto">
         {/* Card principale */}
         <motion.div 
-          className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 text-center relative overflow-hidden"
+          className="bg-white rounded-3xl shadow-2xl p-8 sm:p-10 text-center relative overflow-hidden"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
@@ -127,7 +127,7 @@ const NetworkErrorScreen = () => {
 
           {/* Icône WiFi avec animation */}
           <motion.div 
-            className="flex justify-center mb-6 sm:mb-8"
+            className="flex justify-center mb-8 sm:mb-10"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.5 }}
@@ -143,7 +143,7 @@ const NetworkErrorScreen = () => {
               }}
             >
               <WifiOff 
-                size={screenSize === 'small' ? 72 : 96} 
+                size={screenSize === 'small' ? 80 : 104} 
                 className="text-gray-400"
               />
             </motion.div>
@@ -151,7 +151,7 @@ const NetworkErrorScreen = () => {
 
           {/* Titre */}
           <motion.h1 
-            className="font-manrope text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4"
+            className="font-manrope text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 sm:mb-6"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.5 }}
@@ -162,7 +162,7 @@ const NetworkErrorScreen = () => {
 
           {/* Description */}
           <motion.p 
-            className="text-gray-600 text-sm sm:text-base leading-5 sm:leading-6 mb-6 sm:mb-8 max-w-xs mx-auto"
+            className="text-gray-600 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-sm mx-auto px-4"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.5 }}
@@ -182,13 +182,13 @@ const NetworkErrorScreen = () => {
 
           {/* État de reconnexion */}
           <motion.div 
-            className="mb-4 sm:mb-6"
+            className="mb-6 sm:mb-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.5 }}
             data-testid="connection-status"
           >
-            <div className="text-sm text-gray-500">
+            <div className="text-base text-gray-500">
               <motion.span 
                 className={`${isRetrying || connectionStatus.includes('Vérification') ? 'text-club-o-orange' : connectionStatus.includes('échouée') || connectionStatus.includes('Impossible') ? 'text-red-500' : 'text-gray-500'}`}
                 animate={{ opacity: isRetrying || connectionStatus.includes('Vérification') ? [1, 0.5, 1] : 1 }}
@@ -197,20 +197,20 @@ const NetworkErrorScreen = () => {
                 ● {connectionStatus}
               </motion.span>
             </div>
-            <div className="text-xs text-gray-400 mt-1">
+            <div className="text-sm text-gray-400 mt-2">
               Dernière tentative : il y a {timeAgo}
             </div>
           </motion.div>
 
           {/* Actions */}
           <motion.div 
-            className="space-y-3"
+            className="space-y-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.5 }}
           >
             <motion.button 
-              className={`w-full h-11 sm:h-12 rounded-xl text-white font-semibold text-sm sm:text-base transition-all duration-150 flex items-center justify-center ${
+              className={`w-full h-12 sm:h-14 rounded-xl text-white font-semibold text-base sm:text-lg transition-all duration-150 flex items-center justify-center ${
                 retryCount >= maxRetries ? 'bg-gray-400 cursor-not-allowed' : 'bg-club-o-purple hover:bg-club-o-orange'
               }`}
               onClick={retryConnection}
@@ -219,31 +219,31 @@ const NetworkErrorScreen = () => {
               whileTap={{ scale: retryCount >= maxRetries || isRetrying ? 1 : 0.98 }}
               data-testid="retry-button"
             >
-              <RotateCcw size={16} className="mr-2" />
+              <RotateCcw size={18} className="mr-3" />
               Réessayer
             </motion.button>
 
             <motion.button 
-              className="w-full h-11 sm:h-12 rounded-xl font-semibold text-sm sm:text-base bg-transparent border-2 border-club-o-purple text-club-o-purple hover:bg-club-o-purple hover:text-white transition-all duration-150 flex items-center justify-center"
+              className="w-full h-12 sm:h-14 rounded-xl font-semibold text-base sm:text-lg bg-transparent border-2 border-club-o-purple text-club-o-purple hover:bg-club-o-purple hover:text-white transition-all duration-150 flex items-center justify-center"
               onClick={openSettings}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               data-testid="settings-button"
             >
-              <Settings size={16} className="mr-2" />
+              <Settings size={18} className="mr-3" />
               Paramètres réseau
             </motion.button>
           </motion.div>
 
           {/* Footer informatif */}
           <motion.div 
-            className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-100"
+            className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-gray-100"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1, duration: 0.5 }}
           >
-            <div className="flex items-center justify-center text-xs text-gray-400">
-              <Info size={14} className="mr-2" />
+            <div className="flex items-center justify-center text-sm text-gray-400">
+              <Info size={16} className="mr-2" />
               Support disponible 24/7
             </div>
           </motion.div>
@@ -251,33 +251,33 @@ const NetworkErrorScreen = () => {
 
         {/* Alternatives hors-ligne */}
         <motion.div 
-          className="mt-4 sm:mt-6 text-center"
+          className="mt-6 sm:mt-8 text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2, duration: 0.5 }}
         >
-          <p className="text-white text-sm opacity-75 mb-3 sm:mb-4">
+          <p className="text-white text-base opacity-75 mb-4 sm:mb-6">
             Alternatives disponibles :
           </p>
-          <div className="flex justify-center space-x-4 sm:space-x-6">
+          <div className="flex justify-center space-x-6 sm:space-x-8">
             <motion.button 
               onClick={openCache}
-              className="flex items-center text-white text-sm opacity-75 hover:opacity-100 transition-opacity"
+              className="flex items-center text-white text-base opacity-75 hover:opacity-100 transition-opacity"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               data-testid="offline-button"
             >
-              <BookOpen size={14} className="mr-2" />
+              <BookOpen size={16} className="mr-2" />
               Mode hors-ligne
             </motion.button>
             <motion.button 
               onClick={contactSupport}
-              className="flex items-center text-white text-sm opacity-75 hover:opacity-100 transition-opacity"
+              className="flex items-center text-white text-base opacity-75 hover:opacity-100 transition-opacity"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               data-testid="support-button"
             >
-              <MessageCircle size={14} className="mr-2" />
+              <MessageCircle size={16} className="mr-2" />
               Nous contacter
             </motion.button>
           </div>
