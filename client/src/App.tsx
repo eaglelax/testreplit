@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import SplashScreen from "@/pages/splash-screen";
+import MaintenanceScreen from "@/pages/maintenance-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 function Router() {
@@ -12,6 +13,9 @@ function Router() {
     <Switch>
       {/* Splash Screen - Default route */}
       <Route path="/" component={SplashScreen} />
+      
+      {/* PAGE 2 - MaintenanceScreen */}
+      <Route path="/maintenance" component={MaintenanceScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

@@ -8,6 +8,8 @@ Club O is a premium services application that provides users with a unified plat
 
 - **Page 1 - SplashScreen statique** (August 17, 2025): Écran de démarrage fixe avec le logo Club O 2025 en taille doublée. Animation de fondu du logo (3 secondes) et message de bienvenue (à 6 secondes). Pas de redirection automatique - l'utilisateur reste sur cet écran. Page home supprimée selon les instructions utilisateur.
 
+- **Page 2 - MaintenanceScreen** (August 17, 2025): Page de maintenance Club O entièrement fonctionnelle convertie depuis HTML vers React TypeScript. Interface responsive avec logo, statut des services, timer de vérification automatique, boutons d'action avec animations Framer Motion. Gestion des états isRetrying et timeAgo avec mise à jour en temps réel. Animations pulse-glow pour les éléments interactifs.
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.

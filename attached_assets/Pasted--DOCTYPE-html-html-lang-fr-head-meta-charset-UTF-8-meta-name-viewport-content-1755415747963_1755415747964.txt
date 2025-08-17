@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 2 - MaintenanceScreen (/maintenance)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--club-o-bg) 0%, #2A1D4B 100%);
+            min-height: 100vh;
+        }
+        
+        .card-glow {
+            box-shadow: 0 4px 16px rgba(73, 40, 132, 0.15), 0 0 0 1px rgba(73, 40, 132, 0.1);
+        }
+        
+        .orbital-rotation {
+            animation: orbital-spin 4s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+        
+        .orbital-rotation:hover {
+            animation-play-state: paused;
+        }
+        
+        @keyframes orbital-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-circle {
+            fill: none;
+            stroke: #E5E7EB;
+            stroke-width: 3;
+        }
+        
+        .progress-bar {
+            fill: none;
+            stroke: var(--club-o-purple);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 251.2;
+            stroke-dashoffset: 251.2;
+            animation: progress-animation 30s linear infinite;
+        }
+        
+        .progress-dot {
+            fill: var(--club-o-orange);
+            animation: dot-orbital 30s linear infinite;
+        }
+        
+        @keyframes progress-animation {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        
+        @keyframes dot-orbital {
+            from {
+                transform: rotate(0deg) translateX(40px) rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg) translateX(40px) rotate(-360deg);
+            }
+        }
+        
+        .card-entrance {
+            animation: card-enter 600ms ease-out;
+        }
+        
+        @keyframes card-enter {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 4px 16px rgba(73, 40, 132, 0.15), 0 0 0 1px rgba(73, 40, 132, 0.1);
+            }
+            50% {
+                box-shadow: 0 4px 20px rgba(73, 40, 132, 0.25), 0 0 0 1px rgba(73, 40, 132, 0.2);
+            }
+        }
+        
+        .btn-primary {
+            background: var(--club-o-purple);
+            color: white;
+            transition: all 150ms ease-out;
+        }
+        
+        .btn-primary:hover {
+            background: var(--club-o-orange);
+            transform: scale(1.02);
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: var(--club-o-purple);
+            border: 2px solid var(--club-o-purple);
+            transition: all 150ms ease-out;
+        }
+        
+        .btn-ghost:hover {
+            background: var(--club-o-purple);
+            color: white;
+            transform: scale(1.02);
+        }
+        
+        .status-dot {
+            animation: blink 2s ease-in-out infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+        
+        .logo-club-o {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--club-o-purple) 0%, var(--club-o-orange) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <!-- Card principale -->
+            <div class="bg-white rounded-3xl card-glow pulse-glow card-entrance p-8 text-center">
+                
+                <!-- Logo Club O -->
+                <div class="flex justify-center mb-6">
+                    <div class="logo-club-o">O</div>
+                </div>
+                
+                <!-- Icône maintenance avec animation orbitale -->
+                <div class="flex justify-center mb-6">
+                    <div class="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-purple-600 orbital-rotation" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Titre -->
+                <h1 class="text-2xl font-bold text-gray-900 mb-4" style="font-family: 'Manrope', sans-serif;">
+                    Maintenance en cours
+                </h1>
+                
+                <!-- Description -->
+                <p class="text-gray-600 text-base leading-6 mb-6 max-w-sm mx-auto">
+                    Nous mettons à jour Club O pour vous offrir une expérience encore meilleure. La reprise du service est imminente.
+                </p>
+                
+                <!-- Statut avec progress ring -->
+                <div class="flex items-center justify-center mb-6">
+                    <div class="relative">
+                        <svg class="w-20 h-20 progress-ring" viewBox="0 0 84 84">
+                            <circle class="progress-circle" cx="42" cy="42" r="40"></circle>
+                            <circle class="progress-bar" cx="42" cy="42" r="40"></circle>
+                            <circle class="progress-dot" cx="82" cy="42" r="3"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Informations de statut -->
+                <div class="text-sm text-gray-500 mb-6 space-y-2">
+                    <div class="flex items-center justify-center">
+                        <span>Maintenance en cours</span>
+                        <span class="ml-2 w-2 h-2 bg-orange-500 rounded-full status-dot"></span>
+                    </div>
+                    <div>Temps estimé : ~15 minutes</div>
+                    <div>Dernière vérification : <span id="lastCheck">il y a 30s</span></div>
+                </div>
+                
+                <!-- Actions -->
+                <div class="space-y-3 mb-6">
+                    <button class="w-full h-12 btn-primary rounded-xl font-semibold text-base flex items-center justify-center" onclick="retryConnection()">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Réessayer maintenant
+                    </button>
+                    <button class="w-full h-12 btn-ghost rounded-xl font-semibold text-base">
+                        Nous contacter
+                    </button>
+                </div>
+                
+                <!-- Footer -->
+                <div class="text-xs text-gray-400 leading-5">
+                    Merci pour votre patience • Support disponible 24/7
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let retryCount = 0;
+        let lastCheckTime = new Date();
+        
+        function updateLastCheck() {
+            const now = new Date();
+            const diffSeconds = Math.floor((now - lastCheckTime) / 1000);
+            const lastCheckElement = document.getElementById('lastCheck');
+            
+            if (diffSeconds < 60) {
+                lastCheckElement.textContent = `il y a ${diffSeconds}s`;
+            } else {
+                const diffMinutes = Math.floor(diffSeconds / 60);
+                lastCheckElement.textContent = `il y a ${diffMinutes}min`;
+            }
+        }
+        
+        function retryConnection() {
+            const button = event.target;
+            const originalText = button.innerHTML;
+            
+            // Animation de loading
+            button.innerHTML = '<svg class="animate-spin w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Vérification...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+                retryCount++;
+                lastCheckTime = new Date();
+                updateLastCheck();
+                
+                // Simulation : après 5 tentatives, suggérer le contact support
+                if (retryCount >= 5) {
+                    alert('Service toujours indisponible. Notre équipe support est notifiée. Vous pouvez nous contacter pour plus d\'informations.');
+                }
+            }, 2000);
+        }
+        
+        // Mise à jour automatique du temps
+        setInterval(updateLastCheck, 1000);
+        
+        // Auto-retry toutes les 30 secondes
+        setInterval(() => {
+            if (retryCount < 10) {
+                lastCheckTime = new Date();
+                // Simulation d'une vérification en arrière-plan
+                console.log('Vérification automatique du service...');
+            }
+        }, 30000);
+    </script>
+</body>
+</html>

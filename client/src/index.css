@@ -124,6 +124,15 @@
   .font-manrope {
     font-family: 'Manrope', sans-serif;
   }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 4px 16px rgba(73, 40, 132, 0.15), 0 0 0 1px rgba(73, 40, 132, 0.1);
+    }
+    50% {
+      box-shadow: 0 4px 20px rgba(73, 40, 132, 0.25), 0 0 0 1px rgba(73, 40, 132, 0.2);
+    }
+  }
   
   .font-inter {
     font-family: 'Inter', sans-serif;

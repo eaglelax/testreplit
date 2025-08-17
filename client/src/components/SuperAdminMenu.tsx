@@ -37,7 +37,7 @@ const SuperAdminMenu = () => {
     // PHASE 1 - MVP CORE (88 écrans)
     // Lot 1 — Fondations & Infrastructure
     { path: "/", name: "SplashScreen", description: "Animation Tennis Ball Genesis", status: 'created', phase: 'MVP', lot: "Fondations" },
-    { path: "/maintenance", name: "MaintenanceScreen", description: "Page maintenance/mise à jour", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
+    { path: "/maintenance", name: "MaintenanceScreen", description: "Page maintenance/mise à jour", status: 'created', phase: 'MVP', lot: "Fondations" },
     { path: "/error", name: "ErrorBoundaryScreen", description: "Gestion erreurs critiques", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
     { path: "/consent", name: "ConsentScreen", description: "Consentement RGPD/cookies", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
     { path: "/permissions", name: "PermissionsScreen", description: "Permissions système", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
