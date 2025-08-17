@@ -63,24 +63,30 @@ const WelcomeScreen = () => {
     <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-gray-100 relative overflow-hidden" data-testid="welcome-screen">
       {/* Image de fond en filigrane responsive */}
       <div 
-        className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat sm:hidden"
+        className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat sm:hidden h-full"
         style={{
           backgroundImage: `url(${welcomeBackgroundMobileUrl})`,
-          filter: 'blur(1px)'
+          filter: 'blur(1px)',
+          backgroundSize: 'cover',
+          minHeight: '100vh'
         }}
       />
       <div 
-        className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden"
+        className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden h-full"
         style={{
           backgroundImage: `url(${welcomeBackgroundTabletUrl})`,
-          filter: 'blur(1px)'
+          filter: 'blur(1px)',
+          backgroundSize: 'cover',
+          minHeight: '100vh'
         }}
       />
       <div 
-        className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat hidden md:block"
+        className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat hidden md:block h-full"
         style={{
           backgroundImage: `url(${welcomeBackgroundDesktopUrl})`,
-          filter: 'blur(1px)'
+          filter: 'blur(1px)',
+          backgroundSize: 'cover',
+          minHeight: '100vh'
         }}
       />
       {/* Header minimal */}
