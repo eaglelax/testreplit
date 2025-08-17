@@ -137,8 +137,7 @@ const SubscriptionPlansScreen = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center">
               <div>
-                <h1 className="font-manrope font-bold text-2xl text-gray-900">leclub</h1>
-                <p className="text-sm text-gray-500">Choisissez votre plan</p>
+                <p className="text-lg font-inter font-medium text-gray-700">Choisissez votre plan</p>
               </div>
             </div>
             
