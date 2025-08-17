@@ -147,7 +147,7 @@ const WelcomeScreen = () => {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             data-testid="welcome-description"
           >
-            Découvrez une nouvelle façon de profiter des meilleurs services de Côte d'Ivoire avec des{" "}
+            Découvrez une nouvelle façon de profiter des meilleurs services en Côte d'Ivoire avec des{" "}
             <span className="text-club-o-orange font-semibold">économies exceptionnelles</span>
           </motion.p>
           
