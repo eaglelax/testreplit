@@ -2,15 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  InformationCircleIcon,
-  HeartIcon,
-  HomeIcon,
-  ShoppingCartIcon,
-  SparklesIcon,
-  WrenchScrewdriverIcon,
-  TruckIcon,
-  TvIcon,
-  BuildingOfficeIcon
+  InformationCircleIcon
 } from '@heroicons/react/24/outline';
 import { FireIcon } from '@heroicons/react/24/solid';
 
@@ -62,7 +54,7 @@ const AppDiscoveryScreen: React.FC = () => {
       partners: 145,
       discount: '-50%',
       color: '#E94B0D',
-      icon: HeartIcon,
+      icon: 'utensils',
       accessible: true,
       items: [
         { name: 'Restaurant Premium', discount: '35% off' },
@@ -75,7 +67,7 @@ const AppDiscoveryScreen: React.FC = () => {
       partners: 89,
       discount: '-50%',
       color: '#00B04F',
-      icon: ShoppingCartIcon,
+      icon: 'shopping-cart',
       accessible: true,
       items: [
         { name: 'Grande surface', discount: '40% off' },
@@ -88,7 +80,7 @@ const AppDiscoveryScreen: React.FC = () => {
       partners: 67,
       discount: '-30%',
       color: '#00A3E0',
-      icon: HomeIcon,
+      icon: 'bed',
       accessible: true,
       items: [
         { name: 'Hôtel 4 étoiles', discount: '25% off' }
@@ -100,7 +92,7 @@ const AppDiscoveryScreen: React.FC = () => {
       partners: 54,
       discount: '-35%',
       color: '#8B5CF6',
-      icon: SparklesIcon,
+      icon: 'spa',
       accessible: false,
       items: [
         { name: 'Salon premium', discount: '30% off' },
@@ -113,7 +105,7 @@ const AppDiscoveryScreen: React.FC = () => {
       partners: 43,
       discount: '-35%',
       color: '#003F7F',
-      icon: BuildingOfficeIcon,
+      icon: 'cocktail',
       accessible: false,
       items: [
         { name: 'Club VIP', discount: '30% off' },
@@ -126,7 +118,7 @@ const AppDiscoveryScreen: React.FC = () => {
       partners: 78,
       discount: '-20%',
       color: '#FF8C00',
-      icon: WrenchScrewdriverIcon,
+      icon: 'hammer',
       accessible: false,
       items: [
         { name: 'Matériaux BTP', discount: '15% off' },
@@ -139,7 +131,7 @@ const AppDiscoveryScreen: React.FC = () => {
       partners: 92,
       discount: '-25%',
       color: '#6C757D',
-      icon: TruckIcon,
+      icon: 'car',
       accessible: false,
       items: [
         { name: 'Garage certifié', discount: '20% off' },
@@ -152,7 +144,7 @@ const AppDiscoveryScreen: React.FC = () => {
       partners: 65,
       discount: '-30%',
       color: '#5A7C8A',
-      icon: TvIcon,
+      icon: 'plug',
       accessible: false,
       items: [
         { name: 'Appareils neufs', discount: '25% off' },
@@ -165,7 +157,7 @@ const AppDiscoveryScreen: React.FC = () => {
       partners: 87,
       discount: '-40%',
       color: '#E91E63',
-      icon: SparklesIcon,
+      icon: 'tshirt',
       accessible: false,
       items: [
         { name: 'Collections tendance', discount: '35% off' },
@@ -178,7 +170,7 @@ const AppDiscoveryScreen: React.FC = () => {
       partners: 56,
       discount: '-25%',
       color: '#FFC107',
-      icon: TvIcon,
+      icon: 'calendar-alt',
       accessible: false,
       items: [
         { name: 'Spectacles', discount: '20% off' },
@@ -279,14 +271,14 @@ const AppDiscoveryScreen: React.FC = () => {
                 </div>
               )}
               
-              <div className={`${!service.accessible ? 'blur-sm' : ''}`}>
+              <div className={`${!service.accessible ? '' : ''}`}>
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center space-x-3">
                     <div 
                       className="w-10 h-10 rounded-xl flex items-center justify-center"
                       style={{ backgroundColor: service.color }}
                     >
-                      <service.icon className="w-5 h-5 text-white" />
+                      <i className={`fas fa-${service.icon} text-sm text-white`}></i>
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900">{service.name}</h3>
@@ -308,7 +300,7 @@ const AppDiscoveryScreen: React.FC = () => {
                       className={`flex items-center justify-between p-2 bg-gray-50 rounded-lg cursor-pointer transition-all ${
                         service.accessible 
                           ? 'hover:bg-gray-100' 
-                          : 'blur-sm'
+                          : ''
                       }`}
                       onClick={service.accessible ? () => {} : handleSignupModal}
                       data-testid={`service-item-${service.id}-${itemIndex}`}
@@ -330,16 +322,17 @@ const AppDiscoveryScreen: React.FC = () => {
               {/* Overlay pour les services verrouillés */}
               {!service.accessible && (
                 <div 
-                  className="absolute inset-0 bg-gray-100 bg-opacity-30 backdrop-blur-sm rounded-2xl flex items-center justify-center cursor-pointer"
+                  className="absolute inset-0 bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl flex items-center justify-center cursor-pointer"
                   onClick={handleSignupModal}
                 >
                   <div className="text-center">
-                    <div className="w-8 h-8 mx-auto mb-2 bg-gray-500 rounded-full flex items-center justify-center">
-                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <div className="w-12 h-12 mx-auto mb-3 bg-white bg-opacity-20 rounded-xl flex items-center justify-center">
+                      <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                       </svg>
                     </div>
-                    <p className="text-xs text-gray-600 font-medium">Cliquer pour débloquer</p>
+                    <p className="text-sm text-white font-semibold mb-1">{service.name}</p>
+                    <p className="text-xs text-gray-200">Cliquer pour débloquer</p>
                   </div>
                 </div>
               )}
@@ -427,6 +420,8 @@ const AppDiscoveryScreen: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      {/* FontAwesome CSS */}
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
     </div>
   );
 };
