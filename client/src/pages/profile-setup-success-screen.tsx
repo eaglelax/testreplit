@@ -20,7 +20,7 @@ const ProfileSetupSuccessScreen: React.FC = () => {
   const [, setLocation] = useLocation();
   const [confetti, setConfetti] = useState<Confetti[]>([]);
   const [showExplosion, setShowExplosion] = useState(false);
-  const [progressValue, setProgressValue] = useState(0);
+
 
   // Génération des confettis depuis le centre avec explosion circulaire
   const generateConfetti = () => {
@@ -65,22 +65,8 @@ const ProfileSetupSuccessScreen: React.FC = () => {
       generateConfetti();
     }, 300);
 
-    // Démarrer l'animation de progression
-    const progressTimer = setTimeout(() => {
-      const interval = setInterval(() => {
-        setProgressValue(prev => {
-          if (prev >= 100) {
-            clearInterval(interval);
-            return 100;
-          }
-          return prev + 3.33; // 100% en 3 secondes
-        });
-      }, 100);
-    }, 2000);
-
     return () => {
       clearTimeout(confettiTimer);
-      clearTimeout(progressTimer);
     };
   }, [setLocation]);
 
@@ -202,62 +188,7 @@ const ProfileSetupSuccessScreen: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Progress vers la suite */}
-        <motion.div 
-          className="mb-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.4 }}
-        >
-          <div className="w-24 h-24 mx-auto relative">
-            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-              {/* Track */}
-              <circle
-                cx="50"
-                cy="50"
-                r="45"
-                fill="none"
-                stroke="#E5E7EB"
-                strokeWidth="6"
-              />
-              {/* Progress */}
-              <motion.circle
-                cx="50"
-                cy="50"
-                r="45"
-                fill="none"
-                stroke="#EC681F"
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray="283"
-                initial={{ strokeDashoffset: 283 }}
-                animate={{ strokeDashoffset: 283 - (283 * progressValue) / 100 }}
-                transition={{ duration: 0.1 }}
-              />
-            </svg>
-            {/* Point orbital */}
-            <motion.div 
-              className="absolute top-1/2 left-1/2 w-3 h-3 bg-orange-500 rounded-full transform -translate-x-1/2 -translate-y-1/2"
-              animate={{ rotate: 360 }}
-              transition={{ 
-                duration: 3, 
-                repeat: Infinity, 
-                ease: "linear" 
-              }}
-            />
-          </div>
-        </motion.div>
 
-        {/* Texte de progression */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.0 }}
-        >
-          <p className="font-inter text-sm text-gray-500">
-            Redirection automatique en cours...
-          </p>
-        </motion.div>
       </div>
     </div>
   );
