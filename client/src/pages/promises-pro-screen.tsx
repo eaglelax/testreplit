@@ -9,6 +9,9 @@ import {
   SparklesIcon
 } from "@heroicons/react/24/outline";
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755425312923.png';
+import roiBackgroundUrl from '@assets/generated_images/ROI_Business_Analytics_Dashboard_510e9d9f.png';
+import teamBackgroundUrl from '@assets/generated_images/Team_Management_Dashboard_Interface_a81ea556.png';
+import aiBackgroundUrl from '@assets/generated_images/AI_Business_Intelligence_Dashboard_5af2a3e8.png';
 
 
 
@@ -159,9 +162,16 @@ const PromisesProScreen = () => {
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
                 style={{
-                  backgroundImage: 'none'
+                  backgroundImage: slide.id === 'roi' ? `url(${roiBackgroundUrl})` :
+                                 slide.id === 'equipe' ? `url(${teamBackgroundUrl})` :
+                                 slide.id === 'ia' ? `url(${aiBackgroundUrl})` : 'none',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat'
                 }}
               >
+                {/* Overlay pour améliorer la lisibilité du texte sur l'image */}
+                <div className="absolute inset-0 bg-gray-300/75 backdrop-blur-[1px] z-0"></div>
                 
                 {/* Icône principale */}
                 <motion.div 
@@ -183,7 +193,7 @@ const PromisesProScreen = () => {
                 </motion.div>
 
                 {/* Contenu du slide */}
-                <div className="max-w-2xl px-4">
+                <div className="max-w-2xl px-4 relative z-10">
                   <h2 className="font-manrope font-bold text-3xl md:text-4xl text-club-o-purple mb-6">
                     {slide.title}
                   </h2>
