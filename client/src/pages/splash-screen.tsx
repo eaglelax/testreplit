@@ -2,14 +2,11 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 
-// Import des assets officiels Club O
-import logoOSansPoint from "@assets/LOGO O sans POINT ORBITE ORANGE_1755412268066.png";
-import pointOrbiteOrange from "@assets/POINT ORBITE ORANGE_1755412268067.png";
-import texteLeClub from "@assets/TEXTE LE CLUB_1755412268067.png";
+// Import du nouveau logo Club O
+import logoClubO from "@assets/LOGO O 2025_Plan de travail 1 copie copy 6_1755414254711.png";
 
 const SplashScreen = () => {
   const [, setLocation] = useLocation();
-  const [animationComplete, setAnimationComplete] = useState(false);
 
   // Lancer l'animation automatiquement et rediriger après 10 secondes
   useEffect(() => {
@@ -27,58 +24,27 @@ const SplashScreen = () => {
 
   // Variantes d'animation pour le logo
   const logoVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
+    hidden: { opacity: 0, scale: 0.9 },
     visible: { 
       opacity: 1, 
-      scale: 1,
-      transition: { duration: 1.5, ease: "easeOut" }
-    }
-  };
-
-  // Variantes d'animation pour la balle de tennis
-  const ballVariants = {
-    hidden: { 
-      opacity: 0, 
-      x: -800, 
-      y: 0 
-    },
-    bouncing: {
-      opacity: 1,
-      x: [
-        -800, -600, -450, -330, -240, -170, -120, -80, -50, -30, -15, 0
-      ],
-      y: [
-        0, -120, 0, -100, 0, -80, 0, -60, 0, -40, 0, 0
-      ],
-      transition: {
-        duration: 5.5,
-        delay: 1.5,
-        ease: "easeOut",
-        times: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 1]
-      }
-    },
-    orbiting: {
-      x: [0, 50, 80, 50, -20, -50, -50],
-      y: [0, -50, 0, 50, 80, 50, 50],
-      transition: {
-        duration: 1.5,
-        delay: 7,
-        ease: "easeInOut",
-        times: [0, 0.2, 0.4, 0.6, 0.8, 0.9, 1]
-      }
-    }
-  };
-
-  // Variantes d'animation pour le texte
-  const textVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.9 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
       scale: 1,
       transition: { 
-        duration: 1.5, 
-        delay: 8.5,
+        duration: 3, 
+        ease: "easeOut",
+        delay: 1
+      }
+    }
+  };
+
+  // Variantes d'animation pour le message de bienvenue
+  const welcomeVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { 
+        duration: 2, 
+        delay: 6,
         ease: "easeOut" 
       }
     }
@@ -117,52 +83,39 @@ const SplashScreen = () => {
         </motion.div>
       </motion.div>
 
-      {/* Container principal du logo */}
-      <div className="relative mb-8 flex items-center justify-center" style={{ width: '200px', height: '200px' }}>
-        {/* Logo O sans point */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={logoVariants}
-          className="absolute inset-0 flex items-center justify-center z-10"
-          data-testid="logo-base"
-        >
-          <img 
-            src={logoOSansPoint}
-            alt="Logo Club O"
-            className="w-32 h-32 md:w-40 md:h-40 drop-shadow-2xl"
-          />
-        </motion.div>
-
-        {/* Point orange animé (balle de tennis) */}
-        <motion.div
-          initial="hidden"
-          animate={["bouncing", "orbiting"]}
-          variants={ballVariants}
-          className="absolute top-1/2 left-1/2 z-20"
-          style={{ transform: 'translate(-50%, -50%)' }}
-          data-testid="orange-point"
-        >
-          <img 
-            src={pointOrbiteOrange}
-            alt="Point orange"
-            className="w-8 h-8 md:w-10 md:h-10 drop-shadow-lg"
-          />
-        </motion.div>
-      </div>
-
-      {/* Texte "leclub" */}
+      {/* Logo Club O avec animation de fondu */}
       <motion.div
         initial="hidden"
         animate="visible"
-        variants={textVariants}
-        data-testid="club-text"
+        variants={logoVariants}
+        className="mb-12 flex items-center justify-center"
+        data-testid="logo-container"
       >
         <img 
-          src={texteLeClub}
-          alt="leclub"
-          className="w-32 h-8 md:w-40 md:h-10"
+          src={logoClubO}
+          alt="Club O - leclub"
+          className="w-64 h-auto md:w-80 lg:w-96 drop-shadow-2xl"
         />
+      </motion.div>
+
+      {/* Message de bienvenue */}
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={welcomeVariants}
+        className="text-center space-y-4"
+        data-testid="welcome-message"
+      >
+        <h1 className="text-white text-2xl md:text-3xl font-manrope font-bold">
+          Bienvenue dans Club O
+        </h1>
+        <p className="text-white/80 text-lg md:text-xl font-inter">
+          Votre application de services premium
+        </p>
+        <div className="flex items-center justify-center space-x-2 text-white/60">
+          <div className="w-2 h-2 bg-club-o-orange rounded-full animate-pulse"></div>
+          <span className="text-sm font-inter">Chargement en cours...</span>
+        </div>
       </motion.div>
 
       {/* Barre de progression */}
@@ -181,9 +134,9 @@ const SplashScreen = () => {
       {/* Debug Info (Development only) */}
       {process.env.NODE_ENV === 'development' && (
         <div className="absolute bottom-4 left-4 text-white/40 text-xs font-mono">
-          <div>Animation: Tennis Ball Genesis</div>
+          <div>Animation: Simple Logo Fade</div>
           <div>Durée: 10 secondes</div>
-          <div>Assets: Officiels Club O</div>
+          <div>Logo: Club O 2025</div>
         </div>
       )}
     </div>
