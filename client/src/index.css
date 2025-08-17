@@ -133,6 +133,21 @@
       box-shadow: 0 4px 20px rgba(73, 40, 132, 0.25), 0 0 0 1px rgba(73, 40, 132, 0.2);
     }
   }
+
+  .rotating-gradient-circle {
+    background: conic-gradient(
+      from 0deg,
+      rgba(73, 40, 132, 0.8) 0deg,
+      rgba(73, 40, 132, 0.4) 60deg,
+      rgba(236, 104, 31, 0.6) 120deg,
+      rgba(236, 104, 31, 0.9) 180deg,
+      rgba(73, 40, 132, 0.8) 240deg,
+      rgba(73, 40, 132, 0.3) 300deg,
+      rgba(73, 40, 132, 0.8) 360deg
+    );
+    filter: blur(8px);
+    opacity: 0.7;
+  }
   
   .font-inter {
     font-family: 'Inter', sans-serif;

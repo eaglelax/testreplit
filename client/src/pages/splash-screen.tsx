@@ -81,20 +81,19 @@ const SplashScreen = () => {
               alt="Club O - leclub"
               className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw] mt-[-73px] mb-[-73px]"
             />
-            {/* Effet pulse sur le cercle violet */}
+            {/* Effet dégradé rotatif sur le cercle violet */}
             <motion.div
               className="absolute top-[20%] left-[20%] w-[60%] h-[60%] pointer-events-none"
               animate={{
-                scale: [1, 1.1, 1],
-                opacity: [0.4, 0.8, 0.4]
+                rotate: 360
               }}
               transition={{
-                duration: 3,
+                duration: 4,
                 repeat: Infinity,
-                ease: "easeInOut"
+                ease: "linear"
               }}
             >
-              <div className="w-full h-full bg-club-o-purple/30 rounded-full blur-sm" />
+              <div className="w-full h-full rounded-full rotating-gradient-circle" />
             </motion.div>
           </div>
         </motion.div>
