@@ -20,6 +20,7 @@ import SignUpScreen from "@/pages/sign-up-screen";
 import OTPVerificationScreen from "@/pages/otp-verification-screen";
 import AuthSuccessScreen from "@/pages/auth-success-screen";
 import ServiceFamiliesScreen from "@/pages/service-families-screen";
+import AppDiscoveryScreen from "@/pages/app-discovery-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 // Composant pour gérer le scroll vers le haut lors des changements de route
@@ -82,6 +83,9 @@ function Router() {
       
       {/* PAGE 15 - ServiceFamiliesScreen */}
       <Route path="/onboarding/services" component={ServiceFamiliesScreen} />
+      
+      {/* PAGE 16 - AppDiscoveryScreen */}
+      <Route path="/onboarding/discovery" component={AppDiscoveryScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
