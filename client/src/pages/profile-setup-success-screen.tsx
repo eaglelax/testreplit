@@ -118,7 +118,7 @@ const ProfileSetupSuccessScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#492884] to-[#1C1636] flex items-center justify-center p-4">
       {/* Container de confettis */}
       <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
         <AnimatePresence>
@@ -149,7 +149,7 @@ const ProfileSetupSuccessScreen: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
         >
-          <h1 className="font-manrope font-bold text-3xl text-gray-900">Bienvenue John !</h1>
+          <h1 className="font-manrope font-bold text-3xl text-white">Bienvenue John !</h1>
         </motion.div>
 
         {/* Message de succès */}
@@ -159,7 +159,7 @@ const ProfileSetupSuccessScreen: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.0 }}
         >
-          <p className="font-inter text-lg text-gray-600 leading-relaxed">
+          <p className="font-inter text-lg text-white/80 leading-relaxed">
             Votre profil Club O a été créé avec succès.<br />
             Découvrez maintenant tous vos avantages exclusifs.
           </p>
