@@ -21,11 +21,28 @@ Image optimization: All images must be optimized with responsive variants (mobil
 9. Vêtements / Mode (Pantone 213 C - Rose vif #E91E63)
 10. Événementiel (Pantone 1235 C - Jaune lumineux #FFC107)
 
-### Groupes stylistiques
-- Lifestyle & Expérience : Restauration, Hébergement, By Night, Bien-être & Beauté
-- Consommation & Quotidien : Supermarché & Marché, Vêtements / Mode, Électroménager  
-- Mobilité & Habitat : Automobile, Construction / Matériaux
-- Événement & Communauté : Événementiel (transversal)
+### Groupes stylistiques et orientations graphiques
+**Lifestyle & Expérience** : Restauration, Hébergement, By Night, Bien-être & Beauté
+- Style : Iconographie immersive, atmosphères humaines et conviviales
+- Tons chauds et sensoriels, courbes fluides, visuels gourmands
+
+**Consommation & Quotidien** : Supermarché & Marché, Vêtements / Mode, Électroménager
+- Style : Pictos clairs, univers pratiques et tendances, visuels "utiles" et accessibles
+- Couleurs franches et vives, formes nettes, patterns mode
+
+**Mobilité & Habitat** : Automobile, Construction / Matériaux  
+- Style : Lignes droites, pictogrammes fonctionnels, univers de robustesse
+- Teintes techniques, motifs géométriques, dynamisme industriel
+
+**Événement & Communauté** : Événementiel (transversal)
+- Style : Éléments dynamiques (confettis, rayons, éclats), rassemblement
+- Jaune lumineux festif, graphismes collectifs et énergiques
+
+### Règles de mise en œuvre
+- Appliquer systématiquement les couleurs Pantone officielles
+- Respecter le style graphique spécifique à chaque groupe  
+- Maintenir la cohérence avec le gradient violet Club O (#492884 → #1C1636)
+- Utiliser les codes couleurs exacts pour tous les nouveaux écrans
 
 # System Architecture
 
@@ -51,7 +68,8 @@ Image optimization: All images must be optimized with responsive variants (mobil
 - **Session Storage**: PostgreSQL-based sessions using connect-pg-simple.
 
 ## Styling and Theming
-- **Design System**: Custom color system with brand colors and service-specific palettes. Uniform purple radial gradient (`radial-gradient(circle at center, #492884, #1C1636)`) applied across main application pages, authentication, onboarding, error, and maintenance screens for visual consistency.
+- **Design System**: Official Club O brand system with Pantone color codes for service families. Uniform purple radial gradient (`radial-gradient(circle at center, #492884, #1C1636)`) applied across main application pages, authentication, onboarding, error, and maintenance screens for visual consistency.
+- **Service Family Colors**: Each service uses official Pantone colors with specific graphic styles per family group (Lifestyle & Expérience, Consommation & Quotidien, Mobilité & Habitat, Événement & Communauté).
 - **Typography**: Inter and Manrope font families.
 - **Responsive Design**: Mobile-first approach with Tailwind breakpoints.
 - **Theme Variants**: Dark mode support.
