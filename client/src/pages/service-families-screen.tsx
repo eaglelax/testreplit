@@ -20,7 +20,7 @@ const ServiceFamiliesScreen: React.FC = () => {
     {
       id: 'restauration',
       title: 'Restauration',
-      description: 'Restaurants classiques',
+      description: 'Réservez dans les meilleurs restaurants d\'Abidjan avec des tarifs préférentiels',
       color: '#E94B0D', // Pantone 7625 C
       savings: '-50%',
       icon: 'utensils'
@@ -28,23 +28,23 @@ const ServiceFamiliesScreen: React.FC = () => {
     {
       id: 'supermarche',
       title: 'Supermarché & Marché',
-      description: 'Courses quotidiennes',
+      description: 'Vos courses quotidiennes optimisées avec livraison et prix négociés',
       color: '#00B04F', // Pantone 361 C
       savings: '-50%',
       icon: 'shopping-cart'
     },
     {
       id: 'hebergement',
-      title: 'Hébergement',
-      description: 'Hôtels et logements',
+      title: 'Hôtels & Hébergement',
+      description: 'Séjours premium dans les meilleurs établissements de la région',
       color: '#00A3E0', // Pantone 2995 C
       savings: '-30%',
       icon: 'bed'
     },
     {
       id: 'beaute',
-      title: 'Bien-être & Beauté',
-      description: 'Salons et spas',
+      title: 'Beauté & Bien-être',
+      description: 'Salons, spas et centres de bien-être avec forfaits privilégiés',
       color: '#8B5CF6', // Pantone 2572 C
       savings: '-35%',
       icon: 'spa'
@@ -52,15 +52,15 @@ const ServiceFamiliesScreen: React.FC = () => {
     {
       id: 'bynight',
       title: 'By Night',
-      description: 'Sorties nocturnes',
+      description: 'Bars, cafés et clubs avec réservations VIP et tarifs négociés',
       color: '#003F7F', // Pantone 2746 C
       savings: '-35%',
       icon: 'cocktail'
     },
     {
       id: 'construction',
-      title: 'Construction / Matériaux',
-      description: 'Matériaux BTP',
+      title: 'Construction & Matériaux',
+      description: 'Matériaux de construction et services BTP avec tarifs professionnels',
       color: '#FF8C00', // Pantone 1375 C
       savings: '-20%',
       icon: 'hammer'
@@ -68,7 +68,7 @@ const ServiceFamiliesScreen: React.FC = () => {
     {
       id: 'automobile',
       title: 'Automobile',
-      description: 'Services auto',
+      description: 'Pièces détachées, entretien et services automobiles à prix négociés',
       color: '#6C757D', // Pantone 430 C
       savings: '-25%',
       icon: 'car'
@@ -76,23 +76,23 @@ const ServiceFamiliesScreen: React.FC = () => {
     {
       id: 'electromenager',
       title: 'Électroménager',
-      description: 'Appareils électriques',
+      description: 'Appareils électroménagers neufs et reconditionnés avec garantie',
       color: '#5A7C8A', // Pantone 7546 C
       savings: '-30%',
       icon: 'plug'
     },
     {
       id: 'mode',
-      title: 'Vêtements / Mode',
-      description: 'Mode et lifestyle',
+      title: 'Mode & Vêtements',
+      description: 'Collections tendance et basiques mode avec personal shopping',
       color: '#E91E63', // Pantone 213 C
       savings: '-40%',
       icon: 'tshirt'
     },
     {
       id: 'events',
-      title: 'Événementiel',
-      description: 'Événements et cinéma',
+      title: 'Events & Cinéma',
+      description: 'Spectacles, concerts et séances cinéma avec billets préférentiels',
       color: '#FFC107', // Pantone 1235 C
       savings: '-25%',
       icon: 'calendar-alt'
