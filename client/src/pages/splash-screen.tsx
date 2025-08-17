@@ -81,20 +81,21 @@ const SplashScreen = () => {
               alt="Club O - leclub"
               className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw] mt-[-73px] mb-[-73px]"
             />
-            {/* Effet pulse sur le cercle violet - plus visible */}
+            {/* Effet pulse comme un battement de cœur */}
             <motion.div
               className="absolute top-[15%] left-[15%] w-[70%] h-[70%] pointer-events-none"
               animate={{
-                scale: [1, 1.2, 1],
-                opacity: [0.6, 1, 0.6]
+                scale: [1, 1.15, 1.05, 1.25, 1],
+                opacity: [0.5, 0.8, 0.6, 1, 0.5]
               }}
               transition={{
-                duration: 2,
+                duration: 1,
                 repeat: Infinity,
-                ease: "easeInOut"
+                ease: "easeInOut",
+                times: [0, 0.2, 0.4, 0.6, 1]
               }}
             >
-              <div className="w-full h-full bg-club-o-purple/50 rounded-full blur-md shadow-lg shadow-club-o-purple/40" />
+              <div className="w-full h-full bg-club-o-purple/60 rounded-full blur-md shadow-lg shadow-club-o-purple/50" />
             </motion.div>
           </div>
         </motion.div>
