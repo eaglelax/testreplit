@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { PhoneIcon, CheckIcon } from "@heroicons/react/24/outline";
-import clubOLogo from "@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755433377845.png";
+import clubOLogo from "@assets/LOGO O 2025_Plan de travail 1 copie copy 16_1755433598546.png";
 
 const SignUpScreen = () => {
   const [phoneNumber, setPhoneNumber] = useState("+225 ");
