@@ -15,7 +15,7 @@ const ProfileTypeScreen: React.FC = () => {
   };
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="min-h-screen" style={{ background: 'radial-gradient(circle at center, #492884, #1C1636)' }}>
       {/* Progress Indicator */}
       <motion.div 
         className="flex justify-center pt-8 pb-4"
@@ -24,11 +24,11 @@ const ProfileTypeScreen: React.FC = () => {
         transition={{ duration: 0.6 }}
       >
         <div className="flex space-x-2">
-          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#492884' }}></div>
-          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#492884' }}></div>
-          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#492884' }}></div>
-          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#492884' }}></div>
-          <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
+          <div className="w-2 h-2 rounded-full bg-white opacity-90"></div>
+          <div className="w-2 h-2 rounded-full bg-white opacity-90"></div>
+          <div className="w-2 h-2 rounded-full bg-white opacity-90"></div>
+          <div className="w-2 h-2 rounded-full bg-white opacity-90"></div>
+          <div className="w-2 h-2 rounded-full bg-white opacity-30"></div>
         </div>
       </motion.div>
 
@@ -42,10 +42,10 @@ const ProfileTypeScreen: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            <h1 className="font-bold text-3xl md:text-4xl lg:text-5xl text-gray-900 mb-4">
+            <h1 className="font-bold text-3xl md:text-4xl lg:text-5xl text-white mb-4">
               Choisissez votre profil
             </h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-200 max-w-2xl mx-auto">
               Sélectionnez le type de compte qui correspond le mieux à vos besoins pour une expérience personnalisée
             </p>
           </motion.div>
