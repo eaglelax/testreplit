@@ -135,7 +135,7 @@ const SubscriptionPlansScreen = () => {
         transition={{ duration: 0.5 }}
       >
         <div className="max-w-6xl mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between mt-[-13px] mb-[-13px]">
             <div className="flex items-center space-x-3">
               <div>
                 <img 
