@@ -89,7 +89,6 @@ const PromisesParticularScreen = () => {
           <div className="text-gray-500 font-inter text-sm">1/3</div>
         </div>
       </header>
-
       {/* Slides Container */}
       <div className="h-screen overflow-hidden">
         <motion.div 
@@ -189,9 +188,8 @@ const PromisesParticularScreen = () => {
           ))}
         </motion.div>
       </div>
-
       {/* Pagination dots */}
-      <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 flex space-x-3">
+      <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 flex space-x-3 mt-[20px] mb-[20px]">
         {Array.from({ length: totalSlides }).map((_, index) => (
           <button
             key={index}
@@ -205,7 +203,6 @@ const PromisesParticularScreen = () => {
           />
         ))}
       </div>
-
       {/* CTA Button */}
       <div className="absolute bottom-6 left-6 right-6">
         <motion.button
