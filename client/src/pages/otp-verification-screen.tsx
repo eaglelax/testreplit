@@ -112,7 +112,7 @@ const OTPVerificationScreen = () => {
   const isComplete = otp.every(digit => digit !== "");
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: "#F9FAFB" }} data-testid="otp-verification-screen">
+    <div className="min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: "#1C1636" }} data-testid="otp-verification-screen">
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
