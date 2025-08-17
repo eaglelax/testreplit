@@ -114,7 +114,7 @@ const PromisesProScreen = () => {
             zIndex: 1
           }}
         >
-          <div className="absolute inset-0 bg-gray-900/90 backdrop-blur-[1px]"></div>
+          <div className="absolute inset-0 bg-club-o-orange/90 backdrop-blur-[1px]"></div>
         </div>
       ))}
       {/* Header avec logo */}
