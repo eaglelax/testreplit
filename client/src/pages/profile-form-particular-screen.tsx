@@ -143,7 +143,7 @@ const ProfileFormParticularScreen: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen" style={{ background: 'radial-gradient(circle at center, #492884, #1C1636)' }}>
+    <div className="min-h-screen flex flex-col" style={{ background: 'radial-gradient(circle at center, #492884, #1C1636)' }}>
       {/* Header avec logo et progress */}
       <div className="bg-white/10 backdrop-blur-sm border-b border-white/20">
         <div className="max-w-md mx-auto px-4 py-6">
@@ -175,9 +175,10 @@ const ProfileFormParticularScreen: React.FC = () => {
         </div>
       </div>
       {/* Formulaire principal */}
-      <div className="max-w-md mx-auto px-4 py-8">
-        <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 min-h-[520px] flex flex-col">
-          <AnimatePresence mode="wait">
+      <div className="flex-1 flex items-center justify-center px-4 py-8">
+        <div className="w-full max-w-md">
+          <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 min-h-[520px] flex flex-col">
+            <AnimatePresence mode="wait">
             {/* Section 1: Identité */}
             {currentStep === 1 && (
               <motion.div
@@ -453,6 +454,7 @@ const ProfileFormParticularScreen: React.FC = () => {
             >
               {currentStep === 4 ? 'Finaliser' : 'Continuer'}
             </motion.button>
+          </div>
           </div>
         </div>
       </div>
