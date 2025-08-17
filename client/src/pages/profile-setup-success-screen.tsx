@@ -118,7 +118,12 @@ const ProfileSetupSuccessScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#492884] to-[#1C1636] flex items-center justify-center p-4">
+    <div 
+      className="min-h-screen flex items-center justify-center p-4"
+      style={{ 
+        background: `radial-gradient(circle at center, #492884, #1C1636)` 
+      }}
+    >
       {/* Container de confettis */}
       <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
         <AnimatePresence>
