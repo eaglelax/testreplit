@@ -33,17 +33,24 @@ const ProfileSetupSuccessScreen: React.FC = () => {
     const shapes: ('circle' | 'square' | 'triangle')[] = ['circle', 'square', 'triangle'];
     
     const newConfetti: Confetti[] = [];
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
     
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 80; i++) {
+      // Angle pour la propagation circulaire
+      const angle = (i / 80) * 2 * Math.PI;
+      const radius = Math.random() * 300 + 100; // Distance de propagation
+      const speed = Math.random() * 8 + 6; // Vitesse de propagation
+      
       newConfetti.push({
         id: i,
-        x: Math.random() * window.innerWidth,
-        y: window.innerHeight / 2,
+        x: centerX, // Départ du centre
+        y: centerY, // Départ du centre
         color: colors[Math.floor(Math.random() * colors.length)],
         rotation: Math.random() * 360,
-        size: Math.random() * 8 + 4,
-        velocityX: (Math.random() - 0.5) * 20,
-        velocityY: Math.random() * -15 - 5,
+        size: Math.random() * 10 + 6,
+        velocityX: Math.cos(angle) * speed,
+        velocityY: Math.sin(angle) * speed,
         shape: shapes[Math.floor(Math.random() * shapes.length)]
       });
     }
@@ -142,17 +149,20 @@ const ProfileSetupSuccessScreen: React.FC = () => {
           x: confetti.x,
           y: confetti.y,
           rotate: confetti.rotation,
-          opacity: 1
+          opacity: 0,
+          scale: 0
         }}
         animate={{
-          x: confetti.x + confetti.velocityX * 4,
-          y: confetti.y + confetti.velocityY * 4 + 400, // Gravité
-          rotate: confetti.rotation + 720,
-          opacity: 0
+          x: confetti.x + confetti.velocityX * 50, // Propagation circulaire plus large
+          y: confetti.y + confetti.velocityY * 50,
+          rotate: confetti.rotation + 1080, // Plus de rotation
+          opacity: [0, 1, 1, 0], // Apparition puis disparition
+          scale: [0, 1.2, 1, 0] // Effet d'expansion
         }}
         transition={{
-          duration: 3,
-          ease: "easeOut"
+          duration: 4,
+          ease: "easeOut",
+          times: [0, 0.1, 0.7, 1] // Timing pour opacity et scale
         }}
       >
         {getShape()}
@@ -162,8 +172,8 @@ const ProfileSetupSuccessScreen: React.FC = () => {
 
   return (
     <div className="min-h-screen relative bg-white overflow-hidden">
-      {/* Explosion de confettis */}
-      <div className="absolute inset-0 pointer-events-none z-10">
+      {/* Explosion de confettis - Derrière le contenu */}
+      <div className="absolute inset-0 pointer-events-none z-0">
         <AnimatePresence>
           {showExplosion && confetti.map((piece) => (
             <ConfettiPiece key={piece.id} confetti={piece} />
