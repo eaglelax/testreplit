@@ -13,20 +13,6 @@ function Router() {
       {/* Splash Screen - Default route */}
       <Route path="/" component={SplashScreen} />
       
-      {/* Home placeholder route */}
-      <Route path="/home">
-        <div className="min-h-screen flex items-center justify-center bg-club-o-bg">
-          <div className="text-center">
-            <h1 className="text-white text-2xl font-manrope font-bold mb-4">
-              Bienvenue sur Club O
-            </h1>
-            <p className="text-white/60 font-inter">
-              L'application se charge...
-            </p>
-          </div>
-        </div>
-      </Route>
-      
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>

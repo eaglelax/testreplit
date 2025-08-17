@@ -6,11 +6,12 @@ Club O is a premium services application that provides users with a unified plat
 
 - **Menu SUPER ADMIN complet** (August 17, 2025): Menu flottant déplaçable avec toutes les 191 pages de l'application Club O organisées par Phase (MVP/Extension/Optimisation) et Lot. Interface compacte avec statuts visuels (✓ créé, ○ en attente, ○ prévu) et navigation directe vers chaque page. Le menu se met automatiquement à jour quand une nouvelle page est créée.
 
-- **Page 1 - SplashScreen simplifié** (August 17, 2025): Animation simplifiée avec le nouveau logo Club O 2025. Le logo apparaît en fondu au centre (3 secondes), suivi du message de bienvenue (à 6 secondes). Animation totale de 10 secondes avec barre de progression et possibilité de passer l'animation en cliquant.
+- **Page 1 - SplashScreen statique** (August 17, 2025): Écran de démarrage fixe avec le logo Club O 2025 en taille doublée. Animation de fondu du logo (3 secondes) et message de bienvenue (à 6 secondes). Pas de redirection automatique - l'utilisateur reste sur cet écran. Page home supprimée selon les instructions utilisateur.
 
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
+Development approach: Create pages only when user provides specific code and instructions - no preemptive development.
 
 # System Architecture
 
