@@ -184,7 +184,7 @@ const ServiceFamiliesScreen = () => {
           </div>
           
           {/* Hero Content - Mobile-First */}
-          <div className="text-center mb-8 sm:mb-12">
+          <div className="text-center mb-12 sm:mb-16">
             <motion.h1 
               className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4 px-2"
               initial={{ y: 20, opacity: 0 }}
@@ -204,7 +204,7 @@ const ServiceFamiliesScreen = () => {
             
             {/* Métriques d'économies - Mobile Stack */}
             <motion.div 
-              className="grid grid-cols-3 sm:grid-cols-3 gap-2 sm:gap-4 max-w-sm sm:max-w-2xl mx-auto px-4"
+              className="grid grid-cols-3 sm:grid-cols-3 gap-2 sm:gap-4 max-w-sm sm:max-w-2xl mx-auto px-4 relative"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.4, duration: 0.6 }}
@@ -220,7 +220,7 @@ const ServiceFamiliesScreen = () => {
                 <div className="text-xs sm:text-sm text-gray-600">Économies</div>
               </div>
               <div 
-                className="rounded-xl sm:rounded-2xl p-3 sm:p-6 transition-all duration-300 hover:scale-105"
+                className="rounded-xl sm:rounded-2xl p-3 sm:p-6 transition-all duration-300 hover:scale-105 relative"
                 style={{ 
                   background: 'rgba(255, 255, 255, 0.95)',
                   border: '1px solid rgba(236, 104, 31, 0.2)'
@@ -228,6 +228,28 @@ const ServiceFamiliesScreen = () => {
               >
                 <div className="text-xl sm:text-3xl font-bold mb-1 sm:mb-2" style={{ color: '#EC681F' }}>120+</div>
                 <div className="text-xs sm:text-sm text-gray-600">Partenaires</div>
+                
+                {/* Preview économies - Cercle orange centré sous cette carte */}
+                <motion.div 
+                  className="absolute -bottom-12 sm:-bottom-14 left-1/2 transform -translate-x-1/2 rounded-full shadow-xl z-40 w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center"
+                  style={{ 
+                    background: 'linear-gradient(135deg, #EC681F, #FF8A4C)',
+                    boxShadow: '0 8px 25px rgba(236, 104, 31, 0.4)'
+                  }}
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 1.2, duration: 0.6 }}
+                >
+                  <div className="text-xs text-white text-center opacity-80 leading-tight mb-0.5">Économies</div>
+                  <motion.div 
+                    className="text-xs sm:text-sm font-bold text-white text-center leading-tight"
+                    animate={{ scale: [1, 1.1, 1] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    2.5k FCFA
+                  </motion.div>
+                  <div className="text-xs text-white opacity-60 text-center leading-tight">/mois</div>
+                </motion.div>
               </div>
               <div 
                 className="rounded-xl sm:rounded-2xl p-3 sm:p-6 transition-all duration-300 hover:scale-105"
@@ -375,27 +397,7 @@ const ServiceFamiliesScreen = () => {
         </button>
       </motion.div>
 
-      {/* Preview économies Mobile - Cercle orange */}
-      <motion.div 
-        className="fixed top-4 right-4 sm:top-20 sm:right-6 rounded-full shadow-xl z-40 w-20 h-20 sm:w-24 sm:h-24 flex flex-col items-center justify-center"
-        style={{ 
-          background: 'linear-gradient(135deg, #EC681F, #FF8A4C)',
-          boxShadow: '0 8px 25px rgba(236, 104, 31, 0.4)'
-        }}
-        initial={{ opacity: 0, x: 100 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
-      >
-        <div className="text-xs text-white text-center opacity-80 leading-tight mb-1">Économies</div>
-        <motion.div 
-          className="text-sm sm:text-base font-bold text-white text-center leading-tight"
-          animate={{ scale: [1, 1.1, 1] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          2.5k FCFA
-        </motion.div>
-        <div className="text-xs text-white opacity-60 text-center leading-tight">/mois</div>
-      </motion.div>
+
 
       {/* FontAwesome CSS */}
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
