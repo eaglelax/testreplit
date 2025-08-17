@@ -167,9 +167,9 @@ const AuthSuccessScreen = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.5, duration: 0.8 }}
-        className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 mt-32 sm:mt-36"
+        className="absolute bottom-6 left-1/2 transform -translate-x-1/2"
       >
-        <p className="text-white opacity-60 text-sm flex items-center justify-center">
+        <p className="text-white opacity-60 text-sm flex items-center">
           <HandRaisedIcon className="w-4 h-4 mr-2" />
           Touchez pour continuer
         </p>
