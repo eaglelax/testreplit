@@ -251,7 +251,7 @@ const AppDiscoveryScreen: React.FC = () => {
               className="w-full h-full object-contain scale-150"
             />
           </div>
-          <h1 className="font-bold text-2xl mb-2 text-[#ec691d]">Découvrez Le Club</h1>
+          <h1 className="font-bold text-2xl mb-2 text-[#ec691d]">Découvrez nos services</h1>
           <p className="text-gray-600 text-sm leading-relaxed">
             Explorez nos services premium et découvrez les économies qui vous attendent
           </p>
