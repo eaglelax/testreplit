@@ -79,7 +79,7 @@ const SplashScreen = () => {
             <img 
               src={logoClubO}
               alt="Club O - leclub"
-              className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw]"
+              className="w-[512px] h-auto md:w-[640px] lg:w-[768px] drop-shadow-2xl max-w-[90vw] mt-[-73px] mb-[-73px]"
             />
             {/* Effet pulse sur le cercle violet */}
             <motion.div
@@ -115,7 +115,6 @@ const SplashScreen = () => {
           </p>
         </motion.div>
       </div>
-
       {/* Barre de progression */}
       <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 w-80 max-w-[90vw]">
         <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden mb-4">
@@ -131,7 +130,6 @@ const SplashScreen = () => {
           Chargement en cours...
         </div>
       </div>
-
       {/* Bouton PASSER (apparaît après 10 secondes) */}
       {loadingComplete && (
         <motion.button
