@@ -40,7 +40,7 @@ const SuperAdminMenu = () => {
     { path: "/maintenance", name: "MaintenanceScreen", description: "Page maintenance/mise à jour", status: 'created', phase: 'MVP', lot: "Fondations" },
     { path: "/error", name: "ErrorBoundaryScreen", description: "Gestion erreurs critiques", status: 'created', phase: 'MVP', lot: "Fondations" },
     { path: "/consent", name: "ConsentScreen", description: "Consentement RGPD/cookies", status: 'created', phase: 'MVP', lot: "Fondations" },
-    { path: "/permissions", name: "PermissionsScreen", description: "Permissions système", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
+    { path: "/permissions", name: "PermissionsScreen", description: "Permissions système", status: 'created', phase: 'MVP', lot: "Fondations" },
     { path: "/errors/network", name: "NetworkErrorScreen", description: "Erreur réseau avec retry", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
     { path: "/errors/payment", name: "PaymentErrorScreen", description: "Échec paiement avec alternatives", status: 'placeholder', phase: 'MVP', lot: "Fondations" },
 
