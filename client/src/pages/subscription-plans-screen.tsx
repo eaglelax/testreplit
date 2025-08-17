@@ -143,7 +143,7 @@ const SubscriptionPlansScreen = () => {
                   alt="Le Club Logo" 
                   className="h-16 object-contain mb-1"
                 />
-                <p className="text-sm text-gray-500">Choisissez votre plan</p>
+                <p className="text-sm text-gray-500 mt-[-17px] mb-[-17px] ml-[10px] mr-[10px]">Choisissez votre plan</p>
               </div>
             </div>
             
@@ -160,7 +160,6 @@ const SubscriptionPlansScreen = () => {
           </div>
         </div>
       </motion.header>
-
       {/* Main Content */}
       <main className="max-w-6xl mx-auto px-4 py-12">
         {/* Hero Section */}
@@ -436,7 +435,6 @@ const SubscriptionPlansScreen = () => {
           </div>
         </motion.div>
       </main>
-
       {/* Footer */}
       <motion.footer 
         className="bg-gray-50 mt-20"
