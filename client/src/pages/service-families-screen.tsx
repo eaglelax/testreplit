@@ -231,7 +231,7 @@ const ServiceFamiliesScreen = () => {
                 
                 {/* Preview économies - Cercle orange centré sous cette carte */}
                 <motion.div 
-                  className="absolute -bottom-12 sm:-bottom-14 left-1/2 transform -translate-x-1/2 rounded-full shadow-xl z-40 w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center mt-[-19px] mb-[-19px]"
+                  className="absolute -bottom-12 sm:-bottom-14 left-1/2 transform -translate-x-1/2 rounded-full shadow-xl z-40 w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center mt-[-23px] mb-[-23px] pt-[2px] pb-[2px] ml-[1px] mr-[1px]"
                   style={{ 
                     background: 'linear-gradient(135deg, #EC681F, #FF8A4C)',
                     boxShadow: '0 8px 25px rgba(236, 104, 31, 0.4)'
