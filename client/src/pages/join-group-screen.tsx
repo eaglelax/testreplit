@@ -44,7 +44,7 @@ const JoinGroupScreen = () => {
       <div className="w-full max-w-md mx-auto">
         {/* Header avec icône et titre */}
         <motion.div 
-          className="text-center mb-8"
+          className="text-center mt-[29px] mb-[29px]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
