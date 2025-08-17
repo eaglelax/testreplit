@@ -79,7 +79,7 @@ const PaymentErrorScreen = () => {
     <div className="min-h-screen bg-club-o-bg bg-opacity-50 backdrop-blur-md flex items-center justify-center p-4 z-50" data-testid="payment-error-backdrop">
       {/* Modal Container */}
       <motion.div 
-        className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 sm:p-8 relative"
+        className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 sm:p-10 relative"
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3, ease: [0.68, -0.55, 0.265, 1.55] }}
@@ -98,13 +98,13 @@ const PaymentErrorScreen = () => {
 
         {/* Error Icon */}
         <motion.div 
-          className="flex justify-center mb-4 sm:mb-6"
+          className="flex justify-center mb-6 sm:mb-8"
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ delay: 0.2, duration: 0.5, type: "spring", bounce: 0.4 }}
         >
           <motion.div 
-            className="bg-red-50 rounded-full p-3 sm:p-4 relative"
+            className="bg-red-50 rounded-full p-4 sm:p-5 relative"
             animate={{ 
               x: [0, -2, 2, 0]
             }}
@@ -115,7 +115,7 @@ const PaymentErrorScreen = () => {
           >
             <div className="relative">
               <CreditCard 
-                size={screenSize === 'small' ? 48 : 64} 
+                size={screenSize === 'small' ? 56 : 72} 
                 className="text-club-o-orange"
               />
               {/* X Overlay */}
@@ -126,7 +126,7 @@ const PaymentErrorScreen = () => {
                 transition={{ delay: 0.4, duration: 0.3 }}
               >
                 <X 
-                  size={screenSize === 'small' ? 24 : 32} 
+                  size={screenSize === 'small' ? 28 : 36} 
                   className="text-red-500 stroke-[3]"
                 />
               </motion.div>
@@ -136,7 +136,7 @@ const PaymentErrorScreen = () => {
 
         {/* Title */}
         <motion.h2 
-          className="font-manrope text-xl sm:text-2xl font-bold text-gray-900 text-center mb-3 sm:mb-4"
+          className="font-manrope text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-4 sm:mb-6"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.5 }}
@@ -147,7 +147,7 @@ const PaymentErrorScreen = () => {
 
         {/* Description */}
         <motion.p 
-          className="text-gray-600 text-center mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base"
+          className="text-gray-600 text-center mb-6 sm:mb-8 leading-relaxed text-base sm:text-lg px-2"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.5 }}
@@ -158,18 +158,18 @@ const PaymentErrorScreen = () => {
 
         {/* Payment Alternatives */}
         <motion.div 
-          className="mb-4 sm:mb-6"
+          className="mb-6 sm:mb-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.5 }}
         >
-          <h3 className="text-sm font-medium text-gray-700 mb-3">Essayer avec un autre moyen :</h3>
+          <h3 className="text-base font-medium text-gray-700 mb-4">Essayer avec un autre moyen :</h3>
           
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-4">
             {paymentMethods.map((method, index) => (
               <motion.div
                 key={method.id}
-                className="bg-gray-50 rounded-xl p-3 flex items-center justify-center cursor-pointer hover:shadow-lg transition-all duration-150"
+                className="bg-gray-50 rounded-xl p-4 flex items-center justify-center cursor-pointer hover:shadow-lg transition-all duration-150"
                 onClick={() => selectPaymentMethod(method.id)}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
@@ -179,7 +179,7 @@ const PaymentErrorScreen = () => {
                 data-testid={`payment-method-${method.id}`}
               >
                 <div className="text-center">
-                  <div className="w-8 h-8 rounded mx-auto mb-2 flex items-center justify-center overflow-hidden">
+                  <div className="w-10 h-10 rounded mx-auto mb-3 flex items-center justify-center overflow-hidden">
                     {method.logo === 'wave' ? (
                       <img src={waveLogoUrl} alt="Wave" className="w-full h-full object-cover" />
                     ) : method.logo === 'orange' ? (
@@ -190,11 +190,11 @@ const PaymentErrorScreen = () => {
                       <img src={visaLogoUrl} alt="Visa" className="w-full h-full object-cover" />
                     ) : (
                       <div className={`w-full h-full ${method.color} rounded flex items-center justify-center`}>
-                        <span className="text-white text-xs font-bold">{method.letter}</span>
+                        <span className="text-white text-sm font-bold">{method.letter}</span>
                       </div>
                     )}
                   </div>
-                  <span className="text-xs text-gray-600">{method.name}</span>
+                  <span className="text-sm text-gray-600">{method.name}</span>
                 </div>
               </motion.div>
             ))}
@@ -203,7 +203,7 @@ const PaymentErrorScreen = () => {
 
         {/* Actions */}
         <motion.div 
-          className="space-y-3"
+          className="space-y-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.5 }}
@@ -212,7 +212,7 @@ const PaymentErrorScreen = () => {
           <motion.button 
             onClick={retryPayment}
             disabled={isRetrying}
-            className={`w-full h-11 sm:h-12 rounded-xl text-white font-semibold text-sm sm:text-base transition-all duration-150 ${
+            className={`w-full h-12 sm:h-14 rounded-xl text-white font-semibold text-base sm:text-lg transition-all duration-150 ${
               isRetrying ? 'bg-gray-400 cursor-not-allowed' : 'bg-club-o-purple hover:bg-club-o-orange'
             }`}
             whileHover={{ scale: isRetrying ? 1 : 1.02 }}
@@ -222,7 +222,7 @@ const PaymentErrorScreen = () => {
             {isRetrying ? (
               <span className="flex items-center justify-center">
                 <motion.div
-                  className="w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2"
+                  className="w-5 h-5 border-2 border-white border-t-transparent rounded-full mr-3"
                   animate={{ rotate: 360 }}
                   transition={{ duration: 1, ease: "linear", repeat: Infinity }}
                 />
@@ -236,36 +236,36 @@ const PaymentErrorScreen = () => {
           {/* Secondary CTA */}
           <motion.button 
             onClick={contactSupport}
-            className="w-full h-11 sm:h-12 rounded-xl bg-transparent border-2 border-club-o-purple text-club-o-purple hover:bg-club-o-purple hover:text-white font-semibold text-sm sm:text-base transition-all duration-150 flex items-center justify-center"
+            className="w-full h-12 sm:h-14 rounded-xl bg-transparent border-2 border-club-o-purple text-club-o-purple hover:bg-club-o-purple hover:text-white font-semibold text-base sm:text-lg transition-all duration-150 flex items-center justify-center"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             data-testid="support-button"
           >
-            <MessageCircle size={16} className="mr-2" />
+            <MessageCircle size={18} className="mr-3" />
             Contacter le support
           </motion.button>
         </motion.div>
 
         {/* Error Details Toggle */}
         <motion.div 
-          className="mt-4 sm:mt-6"
+          className="mt-6 sm:mt-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9, duration: 0.5 }}
         >
           <motion.button
             onClick={toggleErrorDetails}
-            className="w-full flex items-center justify-center text-gray-600 hover:text-gray-800 text-sm font-medium py-2 transition-colors"
+            className="w-full flex items-center justify-center text-gray-600 hover:text-gray-800 text-base font-medium py-3 transition-colors"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             data-testid="error-details-toggle"
           >
-            <AlertTriangle size={16} className="mr-2" />
+            <AlertTriangle size={18} className="mr-2" />
             Détails de l'erreur
             {showErrorDetails ? (
-              <ChevronUp size={16} className="ml-1" />
+              <ChevronUp size={18} className="ml-2" />
             ) : (
-              <ChevronDown size={16} className="ml-1" />
+              <ChevronDown size={18} className="ml-2" />
             )}
           </motion.button>
 
@@ -280,13 +280,13 @@ const PaymentErrorScreen = () => {
             className="overflow-hidden"
           >
             <motion.div 
-              className="bg-gray-50 rounded-xl p-4 mt-3 border border-gray-200"
+              className="bg-gray-50 rounded-xl p-5 mt-4 border border-gray-200"
               initial={{ y: -10 }}
               animate={{ y: 0 }}
               transition={{ delay: 0.1 }}
               data-testid="error-details-panel"
             >
-              <div className="space-y-2 text-xs">
+              <div className="space-y-3 text-sm">
                 <div className="flex justify-between">
                   <span className="font-medium text-gray-700">Code d'erreur:</span>
                   <span className="text-gray-600 font-mono">{errorDetails.code}</span>
@@ -315,7 +315,7 @@ const PaymentErrorScreen = () => {
                   navigator.clipboard.writeText(errorDetails.reference);
                   console.log('Référence copiée:', errorDetails.reference);
                 }}
-                className="w-full mt-3 py-2 bg-white border border-gray-300 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                className="w-full mt-4 py-3 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 data-testid="copy-reference-button"
@@ -328,13 +328,13 @@ const PaymentErrorScreen = () => {
 
         {/* Info */}
         <motion.div 
-          className="mt-4 sm:mt-6 text-center"
+          className="mt-6 sm:mt-8 text-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.5 }}
         >
-          <p className="text-xs text-gray-500 flex items-center justify-center">
-            <CheckCircle size={14} className="mr-1" />
+          <p className="text-sm text-gray-500 flex items-center justify-center">
+            <CheckCircle size={16} className="mr-2" />
             Paiement sécurisé • Support 24/7
           </p>
         </motion.div>
