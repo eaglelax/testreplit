@@ -83,6 +83,18 @@
   --radius: 0.75rem;
 }
 
+/* Animation de confettis pour subscription-active-screen */
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
 .dark {
   --background: hsl(248, 51%, 16%);
   --foreground: hsl(0, 0%, 98%);

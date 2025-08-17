@@ -31,6 +31,7 @@ import JoinGroupScreen from "@/pages/join-group-screen";
 import GroupIntegrationSuccessScreen from "@/pages/group-integration-success-screen";
 import SubscriptionPlansScreen from "@/pages/subscription-plans-screen";
 import PaymentSubscriptionScreen from "@/pages/payment-subscription-screen";
+import SubscriptionActiveScreen from "@/pages/subscription-active-screen";
 import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 // Composant pour gérer le scroll vers le haut lors des changements de route
@@ -126,6 +127,9 @@ function Router() {
       
       {/* PAGE 26 - PaymentSubscriptionScreen */}
       <Route path="/payments/subscription" component={PaymentSubscriptionScreen} />
+      
+      {/* PAGE 27 - SubscriptionActiveScreen */}
+      <Route path="/subscriptions/active" component={SubscriptionActiveScreen} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
