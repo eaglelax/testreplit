@@ -164,35 +164,38 @@ const PromisesProScreen = () => {
                   <>
                     {/* Mobile (414x896) - qualité 75% */}
                     <div 
-                      className="absolute inset-0 bg-cover bg-center bg-no-repeat sm:hidden"
+                      className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat sm:hidden z-0"
                       style={{
                         backgroundImage: `url(${businessWomanMobile})`,
-                        minHeight: '100vh'
+                        minHeight: '100vh',
+                        minWidth: '100vw'
                       }}
                     />
                     {/* Tablet (768x1024) - qualité 80% */}
                     <div 
-                      className="absolute inset-0 bg-cover bg-center bg-no-repeat hidden sm:block md:hidden"
+                      className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat hidden sm:block md:hidden z-0"
                       style={{
                         backgroundImage: `url(${businessWomanTablet})`,
-                        minHeight: '100vh'
+                        minHeight: '100vh',
+                        minWidth: '100vw'
                       }}
                     />
                     {/* Desktop (1920x1080) - qualité 85% */}
                     <div 
-                      className="absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block"
+                      className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat hidden md:block z-0"
                       style={{
                         backgroundImage: `url(${businessWomanDesktop})`,
-                        minHeight: '100vh'
+                        minHeight: '100vh',
+                        minWidth: '100vw'
                       }}
                     />
                     {/* Overlay pour améliorer la lisibilité */}
-                    <div className="absolute inset-0 bg-black/30" />
+                    <div className="fixed inset-0 w-full h-full bg-black/30 z-10" />
                   </>
                 )}
 
                 {/* Icône principale - Position fixe */}
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2">
+                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 z-20">
                   <motion.div 
                     className="w-32 h-32 mx-auto rounded-full bg-gray-50 flex items-center justify-center"
                     animate={{
@@ -213,7 +216,7 @@ const PromisesProScreen = () => {
                 </div>
 
                 {/* Contenu du slide - Position fixe */}
-                <div className="absolute top-36 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4">
+                <div className="absolute top-36 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4 z-20">
                   <div className="space-y-6">
                     <h2 className={`font-manrope font-bold text-3xl md:text-4xl ${slide.id === 'roi' ? 'text-white' : 'text-club-o-purple'}`}>
                       {slide.title}
