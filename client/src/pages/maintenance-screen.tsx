@@ -124,17 +124,7 @@ const MaintenanceScreen = () => {
                   animate={{ strokeDashoffset: "0" }}
                   transition={{ duration: 30, ease: "linear", repeat: Infinity }}
                 />
-                <motion.circle 
-                  className="fill-club-o-orange" 
-                  cx="82" 
-                  cy="42" 
-                  r="3"
-                  animate={{ 
-                    transform: "rotate(360deg) translateX(40px) rotate(-360deg)"
-                  }}
-                  transition={{ duration: 30, ease: "linear", repeat: Infinity }}
-                  style={{ transformOrigin: "42px 42px" }}
-                />
+
               </svg>
               <div className="absolute inset-0 flex items-center justify-center">
                 <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
