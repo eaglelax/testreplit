@@ -8,6 +8,9 @@ import {
 } from '@heroicons/react/24/outline';
 import { CheckIcon } from '@heroicons/react/24/solid';
 import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755421580168.png';
+import economiesBackgroundUrl from '@assets/generated_images/Money_savings_background_illustration_14d676da.png';
+import iaBackgroundUrl from '@assets/generated_images/AI_technology_background_illustration_68170985.png';
+import familleBackgroundUrl from '@assets/generated_images/Family_protection_background_illustration_c4e1c17b.png';
 
 const PromisesParticularScreen = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -30,7 +33,8 @@ const PromisesParticularScreen = () => {
       icon: BanknotesIcon,
       gradient: 'from-club-o-purple to-purple-800',
       badge: '-50%',
-      badgeColor: 'bg-club-o-orange'
+      badgeColor: 'bg-club-o-orange',
+      backgroundImage: economiesBackgroundUrl
     },
     {
       id: 'ia',
@@ -39,7 +43,8 @@ const PromisesParticularScreen = () => {
       icon: CpuChipIcon,
       gradient: 'from-club-o-orange to-orange-700',
       badge: 'IA',
-      badgeColor: 'bg-white text-club-o-orange'
+      badgeColor: 'bg-white text-club-o-orange',
+      backgroundImage: iaBackgroundUrl
     },
     {
       id: 'famille',
@@ -48,7 +53,8 @@ const PromisesParticularScreen = () => {
       icon: UserGroupIcon,
       gradient: 'from-blue-500 to-blue-700',
       badge: null,
-      badgeColor: ''
+      badgeColor: '',
+      backgroundImage: familleBackgroundUrl
     }
   ];
 
@@ -99,8 +105,16 @@ const PromisesParticularScreen = () => {
           {slides.map((slide, index) => (
             <div
               key={slide.id}
-              className={`min-w-full h-full bg-gradient-to-br ${slide.gradient} flex flex-col items-center justify-center text-center px-8 relative`}
+              className={`min-w-full h-full bg-gradient-to-br ${slide.gradient} flex flex-col items-center justify-center text-center px-8 relative overflow-hidden`}
             >
+              {/* Image de fond en filigrane */}
+              <div 
+                className="absolute inset-0 opacity-10 bg-cover bg-center bg-no-repeat"
+                style={{
+                  backgroundImage: `url(${slide.backgroundImage})`,
+                  filter: 'blur(1px)'
+                }}
+              />
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ 
@@ -108,7 +122,7 @@ const PromisesParticularScreen = () => {
                   y: currentSlide === index ? 0 : 30
                 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="flex flex-col items-center"
+                className="flex flex-col items-center relative z-10"
               >
                 {/* Icône avec badge */}
                 <div className="relative mb-8">
