@@ -58,11 +58,11 @@ const SubscriptionActiveScreen = () => {
   };
 
   const handleCreateSubAccounts = () => {
-    setLocation("/team-management");
+    setLocation("/profile/home");
   };
 
   const handleExploreServices = () => {
-    setLocation("/home");
+    setLocation("/profile/home");
   };
 
   const benefits = [

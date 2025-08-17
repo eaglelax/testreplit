@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE 28 - UserProfileScreen (/profile/home)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --club-o-bg: #1C1636;
+            --club-o-purple: #492884;
+            --club-o-orange: #EC681F;
+        }
+        
+        .club-purple { color: var(--club-o-purple); }
+        .club-orange { color: var(--club-o-orange); }
+        .bg-club-purple { background-color: var(--club-o-purple); }
+        .bg-club-orange { background-color: var(--club-o-orange); }
+        .border-club-orange { border-color: var(--club-o-orange); }
+        
+        .animate-pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(73, 40, 132, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(73, 40, 132, 0.6); }
+        }
+        
+        .animate-counter {
+            animation: counter 2s ease-out;
+        }
+        
+        @keyframes counter {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 50;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .fab:active {
+            transform: scale(0.95);
+        }
+        
+        .card-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .avatar-hover:hover {
+            box-shadow: 0 0 25px var(--club-o-purple);
+        }
+        
+        .swipeable {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .swipeable > * {
+            scroll-snap-align: start;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="bg-white shadow-sm sticky top-0 z-40 glass-effect">
+        <div class="max-w-4xl mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <!-- Avatar avec badge plan -->
+                    <div class="relative avatar-hover transition-all duration-300">
+                        <div class="w-20 h-20 bg-club-purple rounded-full flex items-center justify-center text-white font-bold text-2xl border-4 border-club-orange">
+                            JD
+                        </div>
+                        <!-- Badge Plan -->
+                        <div class="absolute -bottom-1 -right-1 bg-club-orange text-white px-2 py-1 rounded-full text-xs font-semibold animate-pulse-glow">
+                            <svg class="w-3 h-3 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732L14.146 12.8l-1.179 4.456a1 1 0 01-1.934 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732L9.854 7.2l1.179-4.456A1 1 0 0112 2z" clip-rule="evenodd"></path>
+                            </svg>
+                            PRO
+                        </div>
+                    </div>
+                    
+                    <!-- Informations utilisateur -->
+                    <div class="space-y-1">
+                        <h1 class="text-2xl font-bold text-gray-900">Jean Dupont</h1>
+                        <p class="text-sm text-gray-600">jean.dupont@email.com</p>
+                        <p class="text-sm text-gray-600">+225 07 12 34 56 78</p>
+                    </div>
+                </div>
+                
+                <!-- Plan et économies -->
+                <div class="text-right space-y-2">
+                    <div class="bg-club-purple text-white px-4 py-2 rounded-lg shadow-lg animate-pulse-glow">
+                        <div class="text-sm font-semibold">Plan Professionnel</div>
+                        <div class="text-xs opacity-90">Expire le 15/03/2024</div>
+                    </div>
+                    <div class="bg-green-50 text-green-700 px-4 py-2 rounded-lg animate-counter">
+                        <div class="text-lg font-bold">127 500 F</div>
+                        <div class="text-xs">Total économisé</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenu principal -->
+    <div class="max-w-4xl mx-auto px-4 py-8 space-y-8">
+        
+        <!-- Section Sous-comptes -->
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-semibold text-gray-900">Sous-comptes</h2>
+                <span class="text-sm text-gray-500">4 comptes actifs</span>
+            </div>
+            
+            <!-- Cards sous-comptes swipables -->
+            <div class="flex space-x-4 overflow-x-auto pb-4 swipeable">
+                <!-- Sous-compte Adulte Actif -->
+                <div class="flex-none w-72 bg-white rounded-xl border-2 border-green-500 p-6 shadow-lg card-hover transition-all duration-300">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Marie Dupont</h3>
+                                <p class="text-sm text-gray-600">Adulte</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium">Actif</span>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="text-sm text-gray-600">Économies ce mois: <span class="font-semibold text-club-orange">25 000 F</span></div>
+                        <div class="text-sm text-gray-600">Dernière utilisation: Il y a 2h</div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="flex-1 bg-club-purple text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-opacity-90 transition-colors">
+                            Modifier
+                        </button>
+                        <button class="flex-1 border border-gray-300 text-gray-700 py-2 px-3 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors">
+                            Suspendre
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Sous-compte Enfant Actif -->
+                <div class="flex-none w-72 bg-white rounded-xl border-2 border-green-500 p-6 shadow-lg card-hover transition-all duration-300">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Lucas Dupont</h3>
+                                <p class="text-sm text-gray-600">Enfant (12 ans)</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium">Actif</span>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="text-sm text-gray-600">Limite mensuelle: <span class="font-semibold">50 000 F</span></div>
+                        <div class="text-sm text-gray-600">Utilisé: <span class="font-semibold text-club-orange">15 000 F</span></div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="flex-1 bg-club-purple text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-opacity-90 transition-colors">
+                            Gérer
+                        </button>
+                        <button class="flex-1 border border-gray-300 text-gray-700 py-2 px-3 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors">
+                            Limites
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Sous-compte Pro Inactif -->
+                <div class="flex-none w-72 bg-white rounded-xl border-2 border-gray-400 p-6 shadow-lg card-hover transition-all duration-300 opacity-70">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Équipe Marketing</h3>
+                                <p class="text-sm text-gray-600">Professionnel</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full font-medium">Suspendu</span>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="text-sm text-gray-600">Membres: <span class="font-semibold">5 collaborateurs</span></div>
+                        <div class="text-sm text-gray-600">Suspendu depuis: 2 jours</div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="flex-1 bg-green-600 text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
+                            Réactiver
+                        </button>
+                        <button class="flex-1 border border-red-300 text-red-700 py-2 px-3 rounded-lg text-sm font-medium hover:bg-red-50 transition-colors">
+                            Supprimer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Statistiques -->
+        <section>
+            <h2 class="text-xl font-semibold text-gray-900 mb-6">Statistiques du compte</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Économies totales -->
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover transition-all duration-300">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-club-orange bg-opacity-10 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-club-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-gray-900">127 500 F</div>
+                            <div class="text-sm text-gray-600">Économies totales</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Transactions ce mois -->
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover transition-all duration-300">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-club-purple bg-opacity-10 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-club-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-gray-900">47</div>
+                            <div class="text-sm text-gray-600">Transactions ce mois</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Temps d'activité -->
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover transition-all duration-300">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-gray-900">8 mois</div>
+                            <div class="text-sm text-gray-600">Membre depuis</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Paramètres rapides -->
+        <section>
+            <h2 class="text-xl font-semibold text-gray-900 mb-6">Paramètres rapides</h2>
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="divide-y divide-gray-100">
+                    <div class="p-6 hover:bg-gray-50 transition-colors cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <svg class="w-6 h-6 text-club-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5V9a7.002 7.002 0 00-13.46-2.511M3 7h5l-5-5L8 7H3v8a7.002 7.002 0 0013.46 2.511"></path>
+                                </svg>
+                                <div>
+                                    <div class="font-medium text-gray-900">Gérer l'abonnement</div>
+                                    <div class="text-sm text-gray-600">Plan Pro • Renouvellement automatique</div>
+                                </div>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 hover:bg-gray-50 transition-colors cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <svg class="w-6 h-6 text-club-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                                </svg>
+                                <div>
+                                    <div class="font-medium text-gray-900">Sécurité et confidentialité</div>
+                                    <div class="text-sm text-gray-600">PIN, biométrie, permissions</div>
+                                </div>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 hover:bg-gray-50 transition-colors cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <svg class="w-6 h-6 text-club-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path>
+                                </svg>
+                                <div>
+                                    <div class="font-medium text-gray-900">Support et aide</div>
+                                    <div class="text-sm text-gray-600">FAQ, contact, signalement</div>
+                                </div>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FAB Ajouter sous-compte -->
+    <button class="fab w-14 h-14 bg-club-orange rounded-full shadow-xl flex items-center justify-center text-white hover:shadow-2xl">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+        </svg>
+    </button>
+
+    <!-- Bottom padding pour le FAB -->
+    <div class="h-20"></div>
+
+    <script>
+        // Animation du compteur d'économies
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString('fr-FR') + ' F';
+            }, 20);
+        }
+
+        // Démarrer l'animation au chargement
+        window.addEventListener('load', () => {
+            const counterElement = document.querySelector('.animate-counter .text-lg');
+            if (counterElement) {
+                animateCounter(counterElement, 127500);
+            }
+        });
+
+        // Effet ripple sur le FAB
+        document.querySelector('.fab').addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+    </script>
+
+    <style>
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+</html>

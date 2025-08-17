@@ -201,7 +201,19 @@ const SuperAdminMenu = () => {
     },
 
     // Lot 3 — Profils & Sous-comptes
-    { path: "/profile/home", name: "UserProfileScreen", description: "Dashboard profil", status: 'placeholder', phase: 'MVP', lot: "Profils" },
+    { 
+      path: "/profile/home", 
+      name: "PAGE 28 - UserProfileScreen", 
+      description: "Dashboard profil utilisateur avec sous-comptes et statistiques", 
+      status: 'created', 
+      phase: 'MVP', 
+      lot: "Profils",
+      slides: [
+        { step: 1, name: "Profil principal", path: "/profile/home" },
+        { step: 2, name: "Gestion sous-comptes", path: "/profile/home" },
+        { step: 3, name: "Statistiques", path: "/profile/home" }
+      ]
+    },
     { path: "/profile/subaccounts/adult/new", name: "CreateSubAccountAdultScreen", description: "Création sous-compte adulte", status: 'placeholder', phase: 'MVP', lot: "Profils" },
     { path: "/profile/subaccounts/child/new", name: "CreateSubAccountChildScreen", description: "Création sous-compte enfant", status: 'placeholder', phase: 'MVP', lot: "Profils" },
     { path: "/profile/collaborators/new", name: "CreateCollaboratorScreen", description: "Création collaborateur pro", status: 'placeholder', phase: 'MVP', lot: "Profils" },
