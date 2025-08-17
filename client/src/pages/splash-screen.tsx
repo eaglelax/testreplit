@@ -63,9 +63,7 @@ const SplashScreen = () => {
           className="text-center space-y-3"
           data-testid="welcome-message"
         >
-          <h1 className="text-white text-2xl md:text-3xl font-manrope font-bold">
-            Bienvenue dans Club O
-          </h1>
+          <h1 className="text-white text-2xl md:text-3xl font-manrope font-bold">Bienvenue dans Le Club O</h1>
           <p className="text-white/80 text-lg md:text-xl font-inter">
             Votre application de services premium
           </p>
