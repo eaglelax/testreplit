@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useDragControls } from "framer-motion";
 import { useLocation } from "wouter";
 import { 
@@ -28,10 +28,20 @@ interface Page {
 
 const SuperAdminMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(() => {
+    // Récupérer la préférence sauvegardée dans localStorage
+    const saved = localStorage.getItem('superAdminMenuVisible');
+    return saved !== null ? JSON.parse(saved) : true;
+  });
   const [currentLocation, setLocation] = useLocation();
   const [position, setPosition] = useState({ x: 16, y: 16 });
   const dragControls = useDragControls();
   const constraintsRef = useRef(null);
+
+  // Sauvegarder la préférence de visibilité dans localStorage
+  useEffect(() => {
+    localStorage.setItem('superAdminMenuVisible', JSON.stringify(isVisible));
+  }, [isVisible]);
 
   // Liste complète des 191 pages de l'application Club O
   const pages: Page[] = [
@@ -469,29 +479,61 @@ const SuperAdminMenu = () => {
 
   return (
     <>
-      {/* Bouton flottant SUPER ADMIN déplaçable */}
+      {/* Bouton toggle pour masquer/afficher le menu */}
       <motion.button
-        drag
-        dragElastic={0.1}
-        dragMomentum={false}
-        initial={{ x: 16, y: 16 }}
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-4 left-4 z-50 bg-red-600 hover:bg-red-700 text-white p-3 rounded-full shadow-lg transition-colors cursor-move"
-        whileHover={{ scale: 1.1 }}
+        onClick={() => setIsVisible(!isVisible)}
+        className={`fixed top-2 right-2 z-60 p-2 rounded-lg shadow-lg transition-all duration-200 text-xs font-mono ${
+          isVisible 
+            ? 'bg-red-600 hover:bg-red-700 text-white' 
+            : 'bg-gray-600 hover:bg-gray-500 text-gray-300'
+        }`}
+        whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        whileDrag={{ scale: 1.05 }}
-        data-testid="super-admin-toggle"
+        data-testid="menu-visibility-toggle"
+        title={isVisible ? "Masquer le menu admin" : "Afficher le menu admin"}
       >
-        {isOpen ? (
-          <XMarkIcon className="w-6 h-6" />
+        {isVisible ? (
+          <EyeIcon className="w-4 h-4" />
         ) : (
-          <CogIcon className="w-6 h-6" />
+          <div className="relative">
+            <EyeIcon className="w-4 h-4 opacity-50" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-5 h-0.5 bg-gray-300 rotate-45"></div>
+            </div>
+          </div>
         )}
       </motion.button>
 
+      {/* Bouton flottant SUPER ADMIN déplaçable */}
+      <AnimatePresence>
+        {isVisible && (
+          <motion.button
+            drag
+            dragElastic={0.1}
+            dragMomentum={false}
+            initial={{ x: 16, y: 16, opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.3 }}
+            onClick={() => setIsOpen(!isOpen)}
+            className="fixed top-4 left-4 z-50 bg-red-600 hover:bg-red-700 text-white p-3 rounded-full shadow-lg transition-colors cursor-move"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            whileDrag={{ scale: 1.05 }}
+            data-testid="super-admin-toggle"
+          >
+            {isOpen ? (
+              <XMarkIcon className="w-6 h-6" />
+            ) : (
+              <CogIcon className="w-6 h-6" />
+            )}
+          </motion.button>
+        )}
+      </AnimatePresence>
+
       {/* Menu déroulant */}
       <AnimatePresence>
-        {isOpen && (
+        {isVisible && isOpen && (
           <motion.div
             initial={{ opacity: 0, x: -400 }}
             animate={{ opacity: 1, x: 0 }}
@@ -643,7 +685,7 @@ const SuperAdminMenu = () => {
 
       {/* Overlay pour fermer le menu */}
       <AnimatePresence>
-        {isOpen && (
+        {isVisible && isOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
