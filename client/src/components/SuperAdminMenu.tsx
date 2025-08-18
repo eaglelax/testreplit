@@ -153,11 +153,7 @@ const SuperAdminMenu = () => {
       description: "Rejoindre groupe DIAMANT ou personnalisé", 
       status: 'created', 
       phase: 'MVP', 
-      lot: "Onboarding",
-      slides: [
-        { step: 1, name: "Sélection groupe", path: "/groups/join" },
-        { step: 2, name: "Confirmation", path: "/groups/join" }
-      ]
+      lot: "Onboarding"
     },
     { 
       path: "/group/integration/success", 
