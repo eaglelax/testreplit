@@ -1,19 +1,19 @@
 # Overview
 
-Club O is a premium services application designed to provide users with a unified platform for accessing various lifestyle services across 10 service families. The application features 259 complete screens across comprehensive user journeys (Nouveaux utilisateurs, Particuliers, Professionnels, Utilisation quotidienne). Key features include family account management with up to 14 sub-accounts, professional team management, and integrated payment solutions via Mobile Money and Visa cards.
+Club O is a premium services application designed to provide users with a unified platform for accessing various lifestyle services across 10 service families. The application features 191 complete screens organized in 3 development phases with precise chronology and lot structure. Key features include family account management with up to 14 sub-accounts, professional team management, and integrated payment solutions via Mobile Money and Visa cards.
 
-## Application Structure (259 Écrans Total)
-- **Phase I - Onboarding**: Nouveaux utilisateurs (écrans 1-10)
-- **Phase II - Parcours Particuliers**: Configuration et gestion familiale (écrans 11-24)  
-- **Phase III - Parcours Professionnels**: Configuration entreprise et équipe (écrans 25-34)
-- **Phase IV - Utilisation Quotidienne**: Interface principale et services
+## Application Structure (191 Écrans Total)
+- **PHASE 1 - MVP CORE (Must Have)**: 88 écrans - 10 semaines (8 lots)
+- **PHASE 2 - EXTENSION SERVICES (Should Have)**: 50 écrans - 8 semaines (7 lots)  
+- **PHASE 3 - OPTIMISATION & EXPANSION (Could Have)**: 53 écrans - 6 semaines (6 lots)
 - **10 Familles de Services**: Restauration, Hébergement, Supermarché, Bien-être, By Night, Construction, Automobile, Électroménager, Vêtements, Événementiel
 
 ## Recent Changes
-- **Document de Référence Intégré**: Tableau complet des 259 écrans Club O avec parcours utilisateur détaillés, types d'utilisateur, formules d'abonnement et informations système clés ajouté au replit.md
+- **Chronologie Officielle Intégrée**: Structure complète des 191 écrans Club O organisés en 3 phases de développement (MVP Core 88 écrans, Extension Services 50 écrans, Optimisation 53 écrans) avec lots précis et timing
+- **Animation Splash Screen**: Modifié texte "Bienvenue dans Le Club O" → "Bienvenue !" et optimisé comportement de chargement (barre disparaît quand bouton PASSER apparaît)
+- **Animation Intelligence Artificielle**: Supprimé animations orbitales problématiques de la slide 2 page PromisesParticularScreen
 - PAGE 28 (UserProfileScreen): Updated with white background and full orange theme conversion; comprehensive user profile dashboard with header showing user info, plan status, and total savings; sub-accounts management with swipeable cards for active/suspended accounts; statistics section with savings, transactions, and account metrics; recent activity feed; FAB for quick account creation
 - PAGE 27 (SubscriptionActiveScreen): Updated navigation to redirect to UserProfileScreen for both "Create Sub-accounts" and "Explore Services" buttons
-- SuperAdminMenu: Updated with PAGE 28 complete status, description, and slide structure
 
 # User Preferences
 
@@ -58,33 +58,44 @@ SuperAdmin Menu: Always update the floating menu (SuperAdminMenu.tsx) systematic
 - Maintenir la cohérence avec le gradient violet Club O (#492884 → #1C1636)
 - Utiliser les codes couleurs exacts pour tous les nouveaux écrans
 
-## Document de Référence - Écrans Club O
+## Chronologie Officielle des Écrans Club O (191 Écrans)
 
-### Types d'Utilisateur Définis
-- **Nouveau**: Utilisateur en cours d'onboarding (écrans 1-10)
-- **Particulier**: Compte familial avec jusqu'à 4 sous-comptes (écrans 11-24)
-- **Professionnel**: Compte entreprise avec jusqu'à 10 collaborateurs (écrans 25-34)
-- **Abonné**: Utilisateur actif avec abonnement validé
-- **Tous**: Fonctionnalités transversales
+### PHASE 1 - MVP CORE (Must Have) - 88 écrans - 10 semaines
 
-### Informations Clés du Système
-- **259 écrans identifiés** au total dans l'application
-- **14 sous-comptes maximum** par compte principal
-- **10 familles de services** intégrées
-- **2 parcours utilisateur principaux** (Particulier/Professionnel)
-- **Paiements**: Mobile Money et Carte Visa (pas d'espèces)
-- **Formules Particulier**: 5k, 10k, 20k FCFA avec essai gratuit
+#### Lot 1 — Fondations & Infrastructure (Semaine 1)
+- **SplashScreen** (/splash) - Écran de démarrage avec logo Club O
+- **MaintenanceScreen** (/maintenance) - Page maintenance/mise à jour obligatoire  
+- **ErrorBoundaryScreen** (/error) - Gestion erreurs critiques avec CTA retry
+- **ConsentScreen** (/consent) - Consentement RGPD/cookies avec gestion granulaire
+- **PermissionsScreen** (/permissions) - Gestion permissions système
+- **NetworkErrorScreen** (/errors/network) - Erreur réseau avec retry automatique
+- **PaymentErrorScreen** (/errors/payment) - Échec paiement avec alternatives
+
+#### Lot 2 — Onboarding Complet (Semaines 1-2)
+- **WelcomeScreen** (/welcome) - Page d'accueil première visite
+- **PromisesParticularScreen** (/onboarding/promesses-particulier) - Promesses pour particuliers
+- **PromisesProScreen** (/onboarding/promesses-pro) - Promesses pour professionnels
+- **NotificationPermissionScreen** (/permissions/notifications) - Autorisation notifications (non bloquant)
+- **SignUpScreen** (/auth/register) - Création compte (téléphone/SSO Apple/Google/Facebook)
+- **OTPVerificationScreen** (/auth/verify-otp) - Vérification code SMS 4-6 caractères
+- **AuthSuccessScreen** (/auth/success) - Confirmation authentification réussie
+- **ServiceFamiliesScreen** (/onboarding/services) - Présentation 10 familles + simulateur + CTA "Rejoindre"
+- **AppDiscoveryScreen** (/onboarding/discovery) - Navigation libre limitée avec invitation inscription
+- **ProfileTypeScreen** (/onboarding/profile-type) - Choix Particulier/Professionnel
+
+#### Lot 3 — Profils & Sous-comptes (Semaine 2)
+- **UserProfileScreen** (/profile/home) - Dashboard profil + gestion sous-comptes
+- **CreateSubAccountAdultScreen** (/profile/subaccounts/adult/new) - Création sous-compte adulte (4 max particulier)
+- **CreateSubAccountChildScreen** (/profile/subaccounts/child/new) - Création sous-compte enfant (contrôle parental, 14+ ans)
+- **CreateCollaboratorScreen** (/profile/collaborators/new) - Création collaborateur pro (10 max, habilitations)
+
+#### Informations Système Clés
+- **191 écrans total** organisés en 21 lots sur 24 semaines
+- **4 sous-comptes max particulier**, **10 collaborateurs max professionnel**
+- **Paiements**: Mobile Money et Carte Visa uniquement
+- **Formules Particulier**: 5k, 10k, 20k FCFA avec essai gratuit  
 - **Formules Professionnel**: 25k, 50k, 100k FCFA avec validation admin
-
-### Parcours Utilisateur Détaillés
-#### I. Onboarding Nouveaux Utilisateurs (Écrans 1-10)
-1. Page téléchargement → 2. Page ouverture → 3a/3b. Présentation promesses → 4. Autorisation notifications → 5. Création compte → 6. Vérification compte → 7. Authentification réussie → 8. Présentation familles services → 9. Découverte application → 10. Choix profil utilisateur
-
-#### II. Parcours Particuliers (Écrans 11-24)
-11. Configuration profil particulier → 12. Création mot de passe → 13. Configuration réussie → 14. Rejoindre groupe → 15. Intégration réussie → 16. Souscription abonnement → 17. Règlement abonnement → 18. Activation abonnement → 19. Profil utilisateur → 20. Création sous-compte adulte → 22. Création sous-compte enfant → 24. Page d'accueil particulier
-
-#### III. Parcours Professionnels (Écrans 25-34)
-25. Configuration profil pro → 26. Création mot de passe pro → 27. Configuration réussie pro → 28. Souscription abonnement pro → 29. Règlement abonnement pro → 30. Activation abonnement pro → 31. Profil utilisateur pro → 32. Création collaborateur → 34. Page d'accueil pro
+- **10 Familles de Services**: Restauration, Hébergement, Supermarché, Bien-être, By Night, Construction, Automobile, Électroménager, Vêtements, Événementiel
 
 # System Architecture
 
