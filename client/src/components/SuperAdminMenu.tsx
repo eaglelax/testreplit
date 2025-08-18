@@ -171,9 +171,9 @@ const SuperAdminMenu = () => {
       phase: 'MVP', 
       lot: "Onboarding",
       slides: [
-        { step: 1, name: "Animation succès", path: "/group/integration/success" },
-        { step: 2, name: "Avantages groupe", path: "/group/integration/success" },
-        { step: 3, name: "Transition abonnement", path: "/group/integration/success" }
+        { step: 1, name: "Animation succès", path: "/group/integration/success?step=1" },
+        { step: 2, name: "Avantages groupe", path: "/group/integration/success?step=2" },
+        { step: 3, name: "Transition abonnement", path: "/group/integration/success?step=3" }
       ]
     },
     { 

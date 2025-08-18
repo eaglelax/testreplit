@@ -51,6 +51,25 @@ const GroupIntegrationSuccessScreen = () => {
   const [, setLocation] = useLocation();
   const [showConfetti, setShowConfetti] = useState(true);
   const [showMessage, setShowMessage] = useState(false);
+  
+  // Gestion des étapes via les paramètres d'URL
+  const [currentStep, setCurrentStep] = useState(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const step = urlParams.get('step');
+    return step ? parseInt(step, 10) : 1;
+  });
+
+  // Écouter les changements d'URL pour la navigation par étapes
+  useEffect(() => {
+    const handlePopState = () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const step = urlParams.get('step');
+      setCurrentStep(step ? parseInt(step, 10) : 1);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const handleChooseSubscription = () => {
     setLocation("/subscriptions/plans");
@@ -64,6 +83,54 @@ const GroupIntegrationSuccessScreen = () => {
     setShowMessage(!showMessage);
   };
 
+  // Fonction pour déterminer le contenu affiché selon l'étape
+  const getStepContent = () => {
+    switch(currentStep) {
+      case 1:
+        return {
+          title: "Animation succès",
+          showAnimation: true,
+          showConfetti: true,
+          showStatus: true,
+          showMessage: true,
+          showBenefits: false,
+          showSubscriptionButton: false
+        };
+      case 2:
+        return {
+          title: "Avantages groupe",
+          showAnimation: false,
+          showConfetti: false,
+          showStatus: true,
+          showMessage: false,
+          showBenefits: true,
+          showSubscriptionButton: false
+        };
+      case 3:
+        return {
+          title: "Transition abonnement",
+          showAnimation: false,
+          showConfetti: false,
+          showStatus: true,
+          showMessage: false,
+          showBenefits: true,
+          showSubscriptionButton: true
+        };
+      default:
+        return {
+          title: "Animation succès",
+          showAnimation: true,
+          showConfetti: true,
+          showStatus: true,
+          showMessage: true,
+          showBenefits: false,
+          showSubscriptionButton: false
+        };
+    }
+  };
+
+  const stepContent = getStepContent();
+
   // Configuration des particules de confetti avec plus d'éléments festifs
   const confettiParticles = Array.from({ length: 80 }, (_, i) => i);
   const confettiColors = ['#492884', '#EC681F', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4', '#F97316'];
@@ -72,7 +139,8 @@ const GroupIntegrationSuccessScreen = () => {
   return (
     <div className="min-h-screen bg-white flex items-center justify-center p-4 relative overflow-hidden">
       {/* Animation de confetti festive améliorée */}
-      <div className="absolute inset-0 pointer-events-none z-30">
+      {stepContent.showConfetti && (
+        <div className="absolute inset-0 pointer-events-none z-30">
         {confettiParticles.map((particle) => {
           const shape = confettiShapes[Math.floor(Math.random() * confettiShapes.length)];
           const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
@@ -149,7 +217,8 @@ const GroupIntegrationSuccessScreen = () => {
             <HeartIcon className="w-4 h-4 text-red-400" strokeWidth={2} />
           </motion.div>
         ))}
-      </div>
+        </div>
+      )}
 
       <div className="w-full max-w-md mx-auto relative z-10">
 
@@ -207,12 +276,13 @@ const GroupIntegrationSuccessScreen = () => {
           </motion.div>
 
           {/* Message de bienvenue expandable */}
-          <motion.div 
-            className="mb-6"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1, ease: "easeOut" }}
-          >
+          {stepContent.showMessage && (
+            <motion.div 
+              className="mb-6"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 1, ease: "easeOut" }}
+            >
             <button
               onClick={handleReadMessage}
               className="w-full bg-gradient-to-r from-yellow-50 to-orange-50 border border-orange-200 rounded-lg p-4 hover:shadow-md transition-all duration-200"
@@ -272,11 +342,13 @@ const GroupIntegrationSuccessScreen = () => {
                 </div>
               </motion.div>
             )}
-          </motion.div>
+            </motion.div>
+          )}
         </div>
 
         {/* Benefits Cards */}
-        <div className="space-y-4 mb-8">
+        {stepContent.showBenefits && (
+          <div className="space-y-4 mb-8">
           {[
             {
               icon: CurrencyDollarIcon,
@@ -345,10 +417,12 @@ const GroupIntegrationSuccessScreen = () => {
               </div>
             </motion.div>
           ))}
-        </div>
+          </div>
+        )}
 
         {/* CTA Button - Souscription abonnement */}
-        <motion.div
+        {stepContent.showSubscriptionButton && (
+          <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 2.2, ease: "easeOut" }}
@@ -369,7 +443,8 @@ const GroupIntegrationSuccessScreen = () => {
           <p className="text-center text-sm text-gray-500 mt-2">
             Activez vos avantages groupe DIAMANT
           </p>
-        </motion.div>
+          </motion.div>
+        )}
 
         {/* Bouton Suivant */}
         <motion.div 
