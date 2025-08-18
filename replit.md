@@ -10,6 +10,8 @@ Club O is a premium services application designed to provide users with a unifie
 
 ## Recent Changes
 - **Chronologie Officielle Intégrée**: Structure complète des 191 écrans Club O organisés en 3 phases de développement (MVP Core 88 écrans, Extension Services 50 écrans, Optimisation 53 écrans) avec lots précis et timing
+- **Numérotation Pages Corrigée**: PAGE 14 = AuthSuccessScreen (/auth/success) selon chronologie officielle définitive
+- **PAGE 14 (AuthSuccessScreen)**: Intégration image d'arrière-plan avec overlay violet Club O pour préserver lisibilité et identité visuelle
 - **Animation Splash Screen**: Modifié texte "Bienvenue dans Le Club O" → "Bienvenue !" et optimisé comportement de chargement (barre disparaît quand bouton PASSER apparaît)
 - **Animation Intelligence Artificielle**: Supprimé animations orbitales problématiques de la slide 2 page PromisesParticularScreen
 - PAGE 28 (UserProfileScreen): Updated with white background and full orange theme conversion; comprehensive user profile dashboard with header showing user info, plan status, and total savings; sub-accounts management with swipeable cards for active/suspended accounts; statistics section with savings, transactions, and account metrics; recent activity feed; FAB for quick account creation

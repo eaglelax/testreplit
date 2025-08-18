@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CheckIcon, HandRaisedIcon } from "@heroicons/react/24/solid";
+import backgroundImage from "@assets/3_1755497706004.png";
 
 const AuthSuccessScreen = () => {
   const [progress, setProgress] = useState(0);
@@ -64,15 +65,20 @@ const AuthSuccessScreen = () => {
     <div 
       className="min-h-screen flex items-center justify-center relative px-4 cursor-pointer"
       style={{ 
-        background: `radial-gradient(circle at center, #492884, #1C1636)` 
+        backgroundImage: `url(${backgroundImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
       }}
       onClick={handleSkip}
       onKeyDown={handleKeyDown}
       tabIndex={0}
       data-testid="auth-success-screen"
     >
+      {/* Overlay for content readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-purple-900/70 to-purple-950/80 backdrop-blur-sm"></div>
       {/* Container principal */}
-      <div className="text-center relative z-10">
+      <div className="text-center relative z-20">
         
         {/* Animation checkmark */}
         <div className="relative mb-8">
@@ -162,7 +168,7 @@ const AuthSuccessScreen = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.5, duration: 0.8 }}
-        className="absolute bottom-12 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20"
       >
         <p className="text-white opacity-60 text-sm flex items-center justify-center pl-[0px] pr-[0px] ml-[-90px] mr-[-90px]">
           <HandRaisedIcon className="w-4 h-4 mr-2" />
