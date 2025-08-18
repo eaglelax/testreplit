@@ -41,11 +41,11 @@ const UserProfileScreen = () => {
 
   const subAccounts = [
     {
-      id: "fatou",
-      name: "Fatou KOFFI",
-      type: "Adulte",
+      id: "awa",
+      name: "Awa KOFFI",
+      type: "Épouse",
       status: "active",
-      avatar: "FK",
+      avatar: "AK",
       savings: "25 000 F",
       lastActive: "Il y a 2h",
       borderColor: "border-green-500",
@@ -114,14 +114,14 @@ const UserProfileScreen = () => {
       amount: "-15 500 F",
       savings: "+2 500 F",
       time: "Il y a 2h",
-      account: "Fatou KOFFI"
+      account: "Awa KOFFI"
     },
     {
       title: "Restaurant Chez Kader",
       amount: "-8 000 F",
       savings: "+1 200 F",
       time: "Hier",
-      account: "Awa KOFFI"
+      account: "Jean KOFFI"
     },
     {
       title: "Pharmacie Nouvelle",
@@ -152,7 +152,7 @@ const UserProfileScreen = () => {
                 transition={{ duration: 0.5, delay: 0.2, type: "spring" }}
               >
                 <div className="w-20 h-20 bg-club-o-orange rounded-full flex items-center justify-center text-white font-bold text-2xl border-4 border-club-o-orange">
-                  AK
+                  JK
                 </div>
                 {/* Badge Plan */}
                 <motion.div 
@@ -172,10 +172,10 @@ const UserProfileScreen = () => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
               >
-                <h1 className="text-2xl font-manrope font-bold text-gray-900">Awa KOFFI</h1>
+                <h1 className="text-2xl font-manrope font-bold text-gray-900">Jean KOFFI</h1>
                 <p className="text-sm text-gray-600 flex items-center">
                   <PhoneIcon className="w-4 h-4 mr-1" />
-                  awa.koffi@email.com
+                  jean.koffi@email.com
                 </p>
                 <p className="text-sm text-gray-600 flex items-center">
                   <PhoneIcon className="w-4 h-4 mr-1" />

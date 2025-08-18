@@ -35,15 +35,15 @@ const ProfileFormParticularScreen: React.FC = () => {
   
   const [currentStep, setCurrentStep] = useState(getStepFromURL());
   const [formData, setFormData] = useState<FormData>({
-    firstName: 'Awa',
+    firstName: 'Jean',
     lastName: 'KOFFI',
-    birthDate: '1985-03-15',
-    gender: 'femme',
-    email: 'awa.koffi@email.com',
+    birthDate: '1980-08-22',
+    gender: 'homme',
+    email: 'jean.koffi@email.com',
     phone: '+225 07 45 89 32 67',
     address: 'Cocody Riviera Golf',
     city: 'Abidjan',
-    preferences: ['Restauration', 'Supermarché & Marché', 'Bien-être & Beauté']
+    preferences: ['Restauration', 'Supermarché & Marché', 'Construction / Matériaux']
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});

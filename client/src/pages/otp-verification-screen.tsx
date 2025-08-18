@@ -10,7 +10,7 @@ const OTPVerificationScreen = () => {
   const [canResend, setCanResend] = useState(false);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  const phoneNumber = "+225 07 45 89 32 67"; // This would come from previous screen
+  const phoneNumber = "+225 07 45 89 32 67"; // Jean KOFFI - This would come from previous screen
 
   // Timer countdown
   useEffect(() => {
