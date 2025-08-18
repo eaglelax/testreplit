@@ -8,6 +8,7 @@ import {
   CreditCardIcon,
   CheckIcon 
 } from '@heroicons/react/24/outline';
+import backgroundImage from '@assets/13_1755501193323.png';
 
 interface FormData {
   firstName: string;
@@ -163,7 +164,14 @@ const ProfileFormParticularScreen: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'radial-gradient(circle at center, #492884, #1C1636)' }}>
+    <div 
+      className="min-h-screen flex flex-col bg-cover bg-center bg-no-repeat relative"
+      style={{ 
+        backgroundImage: `linear-gradient(rgba(73, 40, 132, 0.7), rgba(28, 22, 54, 0.8)), url(${backgroundImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center'
+      }}
+    >
       {/* Header avec logo et progress */}
       <div className="bg-white/10 backdrop-blur-sm border-b border-white/20">
         <div className="max-w-md mx-auto px-4 py-6">
