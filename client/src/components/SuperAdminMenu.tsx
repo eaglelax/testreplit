@@ -580,19 +580,26 @@ const SuperAdminMenu = () => {
                                   </p>
                                 </motion.button>
                                 
-                                {/* Étapes pour ProfileFormParticularScreen */}
-                                {page.slides && page.slides.length > 1 && (
-                                  <div className="pl-2 text-xs">
-                                    <div className="flex flex-wrap gap-1">
+                                {/* Accès direct aux étapes (SANS CONDITIONS) */}
+                                {page.slides && page.slides.length > 0 && (
+                                  <div className="pl-2 space-y-1">
+                                    <div className="text-xs text-purple-300 font-semibold">Étapes:</div>
+                                    <div className="grid grid-cols-4 gap-1">
                                       {page.slides.map((slide) => (
-                                        <div
+                                        <motion.button
                                           key={slide.step}
-                                          onClick={() => navigateTo(`${page.path}?step=${slide.step}`)}
-                                          className="px-1 py-0.5 bg-gray-600 hover:bg-purple-600 rounded text-white text-xs transition-colors cursor-pointer"
+                                          onClick={() => navigateTo(slide.path || `${page.path}?step=${slide.step}`)}
+                                          className="px-2 py-1 bg-purple-600 hover:bg-purple-500 rounded text-white text-xs transition-all duration-200 font-medium shadow-sm"
+                                          whileHover={{ scale: 1.05 }}
+                                          whileTap={{ scale: 0.95 }}
+                                          data-testid={`step-${slide.step}-${page.name}`}
                                         >
                                           {slide.step}
-                                        </div>
+                                        </motion.button>
                                       ))}
+                                    </div>
+                                    <div className="text-xs text-gray-400 italic">
+                                      Accès direct sans conditions
                                     </div>
                                   </div>
                                 )}
