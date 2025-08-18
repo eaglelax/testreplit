@@ -6,6 +6,7 @@ import backgroundImage from "@assets/3_1755497706004.png";
 const AuthSuccessScreen = () => {
   const [progress, setProgress] = useState(0);
   const [showContent, setShowContent] = useState(false);
+  const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
     // Trigger haptic feedback on load
@@ -26,6 +27,8 @@ const AuthSuccessScreen = () => {
         setProgress(prev => {
           if (prev >= 100) {
             clearInterval(interval);
+            // Mark as complete when progress reaches 100%
+            setIsComplete(true);
             // Auto-redirect after completion
             setTimeout(() => {
               if (navigator.vibrate) {
@@ -156,25 +159,29 @@ const AuthSuccessScreen = () => {
               <p className="text-lg md:text-xl text-white opacity-90 mb-2">
                 Bienvenue dans Club O
               </p>
-              <p className="text-sm md:text-base text-white opacity-70">
-                Préparation de votre espace personnel...
-              </p>
+              {!isComplete && (
+                <p className="text-sm md:text-base text-white opacity-70">
+                  Préparation de votre espace personnel...
+                </p>
+              )}
             </motion.div>
           </>
         )}
       </div>
-      {/* Skip hint */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
-        className="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20"
-      >
-        <p className="text-white opacity-60 text-sm flex items-center justify-center pl-[0px] pr-[0px] ml-[-90px] mr-[-90px]">
-          <HandRaisedIcon className="w-4 h-4 mr-2" />
-          Touchez pour continuer
-        </p>
-      </motion.div>
+      {/* Skip hint - only show when complete */}
+      {isComplete && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20"
+        >
+          <p className="text-white opacity-60 text-sm flex items-center justify-center pl-[0px] pr-[0px] ml-[-90px] mr-[-90px]">
+            <HandRaisedIcon className="w-4 h-4 mr-2" />
+            Touchez pour continuer
+          </p>
+        </motion.div>
+      )}
       {/* Keyframe styles in CSS */}
       <style jsx>{`
         @keyframes checkmarkPulse {
