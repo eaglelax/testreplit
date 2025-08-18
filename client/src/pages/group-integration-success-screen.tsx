@@ -147,7 +147,6 @@ const GroupIntegrationSuccessScreen = () => {
           </motion.div>
         ))}
       </div>
-
       <div className="w-full max-w-md mx-auto relative z-10">
         {/* Success Animation Container */}
         <div className="relative text-center mb-8">
@@ -155,7 +154,7 @@ const GroupIntegrationSuccessScreen = () => {
 
           {/* Group Avatar */}
           <motion.div 
-            className="mb-4"
+            className="mt-[28px] mb-[28px]"
             initial={{ opacity: 0, y: 20, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
