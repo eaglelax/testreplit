@@ -19,16 +19,44 @@ import familleBackgroundTabletUrl from '@assets/famille_tablet_optimized.png';
 import familleBackgroundDesktopUrl from '@assets/famille_desktop_optimized.png';
 
 const PromisesParticularScreen = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  // Gestion des étapes via URL params
+  const getStepFromURL = (): number => {
+    const params = new URLSearchParams(window.location.search);
+    const stepParam = params.get('step');
+    const step = stepParam ? parseInt(stepParam, 10) : 1;
+    return Math.max(1, Math.min(3, step)) - 1; // Convertir en index 0-2
+  };
+  
+  const [currentSlide, setCurrentSlide] = useState(getStepFromURL());
   const totalSlides = 3;
 
-  // Auto-advance slides
+  // Écouter les changements d'URL pour mettre à jour la slide
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 5000);
+    const handleUrlChange = () => {
+      const newSlide = getStepFromURL();
+      if (newSlide !== currentSlide) {
+        setCurrentSlide(newSlide);
+      }
+    };
 
-    return () => clearInterval(interval);
+    window.addEventListener('popstate', handleUrlChange);
+    handleUrlChange(); // Vérifier au montage
+    
+    return () => window.removeEventListener('popstate', handleUrlChange);
+  }, [currentSlide]);
+
+  // Auto-advance slides (désactivé quand navigation manuelle via URL)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const hasStepParam = params.get('step');
+    
+    if (!hasStepParam) {
+      const interval = setInterval(() => {
+        setCurrentSlide((prev) => (prev + 1) % totalSlides);
+      }, 5000);
+
+      return () => clearInterval(interval);
+    }
   }, []);
 
   const slides = [

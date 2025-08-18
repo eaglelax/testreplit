@@ -15,11 +15,40 @@ const PinCreationScreen: React.FC = () => {
   const [, setLocation] = useLocation();
   const [pin, setPin] = useState(['', '', '', '']);
   const [confirmPin, setConfirmPin] = useState(['', '', '', '']);
-  const [step, setStep] = useState<'create' | 'confirm' | 'success'>('create');
+  
+  // Gestion des étapes via URL params
+  const getStepFromURL = (): 'create' | 'confirm' | 'success' => {
+    const params = new URLSearchParams(window.location.search);
+    const stepParam = params.get('step');
+    
+    switch (stepParam) {
+      case '1': return 'create';
+      case '2': return 'confirm';
+      case '3': return 'success';
+      default: return 'create';
+    }
+  };
+  
+  const [step, setStep] = useState<'create' | 'confirm' | 'success'>(getStepFromURL());
   const [error, setError] = useState('');
   const [biometricEnabled, setBiometricEnabled] = useState(false);
   const pinRefs = useRef<(HTMLInputElement | null)[]>([]);
   const confirmPinRefs = useRef<(HTMLInputElement | null)[]>([]);
+
+  // Écouter les changements d'URL pour mettre à jour l'étape
+  useEffect(() => {
+    const handleUrlChange = () => {
+      const newStep = getStepFromURL();
+      if (newStep !== step) {
+        setStep(newStep);
+      }
+    };
+
+    window.addEventListener('popstate', handleUrlChange);
+    handleUrlChange(); // Vérifier au montage
+    
+    return () => window.removeEventListener('popstate', handleUrlChange);
+  }, [step]);
 
   // Focus sur le premier input au montage
   useEffect(() => {
