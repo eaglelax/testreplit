@@ -131,6 +131,8 @@ const PinCreationScreen: React.FC = () => {
       
       setStep('confirm');
       setConfirmPin(['', '', '', '']);
+      // Synchroniser l'URL avec l'étape
+      window.history.pushState(null, '', '/auth/create-pin?step=2');
     } else if (step === 'confirm') {
       if (pin.join('') !== confirmPin.join('')) {
         setError('Les codes PIN ne correspondent pas. Veuillez réessayer.');
@@ -144,6 +146,8 @@ const PinCreationScreen: React.FC = () => {
       // Simuler la sauvegarde du PIN
       setTimeout(() => {
         setStep('success');
+        // Synchroniser l'URL avec l'étape
+        window.history.pushState(null, '', '/auth/create-pin?step=3');
         setTimeout(() => {
           setLocation('/auth/login'); // Redirection vers la page de connexion
         }, 2000);
@@ -156,6 +160,8 @@ const PinCreationScreen: React.FC = () => {
       setStep('create');
       setError('');
       setConfirmPin(['', '', '', '']);
+      // Synchroniser l'URL avec l'étape
+      window.history.pushState(null, '', '/auth/create-pin?step=1');
     } else {
       setLocation('/profile/setup-pro'); // Retour à la page précédente
     }

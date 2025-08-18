@@ -469,7 +469,16 @@ const SuperAdminMenu = () => {
   const navigateToStep = (path: string, step: number) => {
     const fullPath = `${path}?step=${step}`;
     console.log('🎯 SuperAdminMenu Navigation étape vers:', fullPath);
-    setLocation(fullPath);
+    
+    // Forcer la navigation même si on est déjà sur la même page
+    if (window.location.pathname === path.split('?')[0]) {
+      // On est sur la même page, juste changer l'URL et déclencher un événement
+      window.history.pushState(null, '', fullPath);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    } else {
+      // Navigation vers une nouvelle page
+      setLocation(fullPath);
+    }
     setIsOpen(false);
   };
 
