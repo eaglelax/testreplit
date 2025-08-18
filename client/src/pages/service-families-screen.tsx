@@ -135,6 +135,10 @@ const ServiceFamiliesScreen: React.FC = () => {
     setLocation('/profile/setup-particulier');
   };
 
+  const handleExploreApp = () => {
+    setLocation('/onboarding/discovery');
+  };
+
   const handleServiceClick = (serviceId: string) => {
     console.log(`Service sélectionné: ${serviceId}`);
     // Navigation future vers les pages spécifiques des services
@@ -217,13 +221,16 @@ const ServiceFamiliesScreen: React.FC = () => {
                   {dynamicSavings.monthly.toLocaleString()} FCFA/mois
                 </motion.div>
               </div>
-              <button 
-                onClick={handleSimulatorClick}
-                className="text-white px-4 py-2 rounded-lg font-medium text-sm hover:scale-105 transition-transform"
-                style={{ backgroundColor: '#EC681F' }}
-              >
-                Simuler
-              </button>
+              <div className="flex flex-col items-center space-y-1">
+                <button 
+                  onClick={handleSimulatorClick}
+                  className="text-white px-4 py-2 rounded-lg font-medium text-sm hover:scale-105 transition-transform"
+                  style={{ backgroundColor: '#EC681F' }}
+                >
+                  Simuler
+                </button>
+                <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">Accès limité</span>
+              </div>
             </div>
             
             {/* Progress indicator mobile */}
@@ -286,12 +293,15 @@ const ServiceFamiliesScreen: React.FC = () => {
               >{dynamicSavings.monthly.toLocaleString()} FCFA/mois</motion.span>
               <p className="text-gray-600 text-sm">d'économies moyennes</p>
             </motion.div>
-            <button 
-              onClick={handleSimulatorClick}
-              className="text-white px-6 py-2 rounded-xl text-sm font-medium hover:opacity-90 transition-all transform hover:scale-105"
-              style={{ backgroundColor: '#EC681F' }}
-              data-testid="button-simulator"
-            >Simuler</button>
+            <div className="flex flex-col items-center space-y-2">
+              <button 
+                onClick={handleSimulatorClick}
+                className="text-white px-6 py-2 rounded-xl text-sm font-medium hover:opacity-90 transition-all transform hover:scale-105"
+                style={{ backgroundColor: '#EC681F' }}
+                data-testid="button-simulator"
+              >Simuler</button>
+              <span className="text-xs text-gray-400">Accès limité pour non-membres</span>
+            </div>
           </div>
         </motion.div>
 
@@ -393,16 +403,42 @@ const ServiceFamiliesScreen: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Bottom CTA */}
+        {/* Options principales - Explorer/Simuler/S'inscrire */}
         <motion.div
-          className="text-center"
+          className="space-y-4"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5, duration: 0.6 }}
         >
+          {/* Bouton Explorer l'app */}
+          <motion.button 
+            onClick={handleExploreApp}
+            className="w-full text-gray-700 bg-gray-100 px-6 py-4 rounded-2xl text-lg font-semibold flex items-center justify-center space-x-3 hover:bg-gray-200 transition-all duration-300"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            data-testid="button-explore-app"
+          >
+            <i className="fas fa-compass text-gray-600"></i>
+            <span>Explorer l'application</span>
+          </motion.button>
+
+          {/* Bouton Simuler */}
+          <motion.button 
+            onClick={handleSimulatorClick}
+            className="w-full text-white px-6 py-4 rounded-2xl text-lg font-semibold flex items-center justify-center space-x-3 shadow-lg hover:shadow-xl transition-all duration-300"
+            style={{ backgroundColor: '#EC681F' }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            data-testid="button-simulate-main"
+          >
+            <i className="fas fa-calculator text-white"></i>
+            <span>Simuler mes économies</span>
+          </motion.button>
+
+          {/* Bouton S'inscrire principal */}
           <motion.button 
             onClick={handleJoinClub}
-            className="text-white px-8 py-4 rounded-2xl text-lg font-bold flex items-center justify-center space-x-3 mx-auto shadow-xl hover:shadow-2xl transition-all duration-300"
+            className="w-full text-white px-6 py-4 rounded-2xl text-lg font-bold flex items-center justify-center space-x-3 shadow-xl hover:shadow-2xl transition-all duration-300"
             style={{ 
               background: 'linear-gradient(135deg, #492884, #5D3A9A)',
               boxShadow: '0 10px 25px rgba(73, 40, 132, 0.4)'
@@ -413,11 +449,12 @@ const ServiceFamiliesScreen: React.FC = () => {
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             data-testid="button-join-club"
           >
-            <span>Rejoindre le Club</span>
+            <span>S'inscrire au Club O</span>
             <div className="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
               <ArrowRightIcon className="w-4 h-4" />
             </div>
           </motion.button>
+
           <p className="text-center text-gray-500 text-sm mt-4">
             Plus de 50 000 membres nous font déjà confiance
           </p>
