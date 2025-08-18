@@ -14,6 +14,7 @@ Club O is a premium services application designed to provide users with a unifie
 - **PAGE 19 Correction**: Confirmé que ProfileFormProScreen est un écran unique sans étapes multiples - boutons d'étapes supprimés du menu admin
 - **PAGE 17 Correction**: ProfileTypeScreen confirmée comme écran unique de sélection (pas d'étapes navigables) - boutons d'étapes supprimés
 - **Menu Flottant Toggle**: Ajout fonctionnalité masquer/afficher icône menu admin avec bouton toggle violet déplaçable et persistance localStorage
+- **Menu Flottant Amélioré**: Slide active surlignée en orange, ouverture automatique sur la page active avec scroll centré
 - **Menu Flottant Amélioré**: Accès direct à toutes les étapes via boutons navigables sans conditions depuis SuperAdminMenu avec animations et code couleur
 - **Navigation Directe Étapes**: Système de navigation immédiate vers n'importe quelle étape des pages multi-étapes depuis menu admin
 - **Composant StepProgressBar**: Barre progression réutilisable avec animation Framer Motion, couleurs personnalisables, support étapes multiples avec indicateur textuel centré

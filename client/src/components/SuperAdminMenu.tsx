@@ -43,6 +43,24 @@ const SuperAdminMenu = () => {
     localStorage.setItem('superAdminMenuVisible', JSON.stringify(isVisible));
   }, [isVisible]);
 
+  // Faire défiler automatiquement vers la page active quand le menu s'ouvre
+  useEffect(() => {
+    if (isOpen && constraintsRef.current) {
+      const activePage = findActivePage();
+      if (activePage) {
+        const activeElement = document.querySelector(`[data-testid="admin-nav-${activePage.path.replace(/\//g, '-')}"]`);
+        if (activeElement) {
+          setTimeout(() => {
+            activeElement.scrollIntoView({ 
+              behavior: 'smooth', 
+              block: 'center' 
+            });
+          }, 300); // Délai pour permettre à l'animation d'ouverture de se terminer
+        }
+      }
+    }
+  }, [isOpen, currentLocation]);
+
   // Liste complète des 191 pages de l'application Club O
   const pages: Page[] = [
     // PHASE 1 - MVP CORE (88 écrans)
@@ -459,6 +477,16 @@ const SuperAdminMenu = () => {
     return currentLocation === pagePath;
   };
 
+  const isActiveStep = (pagePath: string, step: number) => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentStep = parseInt(urlParams.get('step') || '1');
+    return currentLocation === pagePath && currentStep === step;
+  };
+
+  const findActivePage = () => {
+    return pages.find(page => isActivePage(page.path));
+  };
+
   const getStatusColor = (status: Page['status']) => {
     switch (status) {
       case 'created': return 'text-green-400';
@@ -576,7 +604,7 @@ const SuperAdminMenu = () => {
             </div>
 
             {/* Navigation par phase et lot */}
-            <div className="p-2 space-y-3 max-h-96 overflow-y-auto">
+            <div className="p-2 space-y-3 max-h-96 overflow-y-auto" ref={constraintsRef}>
               {phases.map(phase => (
                 <div key={phase}>
                   <h3 className="text-xs font-bold text-white mb-2 bg-gray-700 px-2 py-1 rounded">
@@ -640,7 +668,11 @@ const SuperAdminMenu = () => {
                                               navigateToStep(page.path, slide.step);
                                             }
                                           }}
-                                          className="px-2 py-1 bg-purple-600 hover:bg-purple-500 rounded text-white text-xs transition-all duration-200 font-medium shadow-sm cursor-pointer"
+                                          className={`px-2 py-1 rounded text-xs transition-all duration-200 font-medium shadow-sm cursor-pointer ${
+                                            isActiveStep(page.path, slide.step)
+                                              ? 'bg-orange-600 hover:bg-orange-500 text-white border-2 border-orange-400'
+                                              : 'bg-purple-600 hover:bg-purple-500 text-white'
+                                          }`}
                                           whileHover={{ scale: 1.05 }}
                                           whileTap={{ scale: 0.95 }}
                                           data-testid={`step-${slide.step}-${page.name}`}
