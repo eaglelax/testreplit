@@ -235,11 +235,13 @@ const ProfileFormProScreen: React.FC = () => {
             
             
             <div 
-              className="px-4 py-2 rounded-full text-white font-semibold text-sm shadow-lg animate-pulse"
+              className="px-4 py-2 rounded-full text-white font-semibold text-sm shadow-lg"
               style={{ backgroundColor: '#EC681F' }}
             >
               PRO
             </div>
+            
+            <div className="w-10 h-10"></div>
           </div>
         </div>
         
