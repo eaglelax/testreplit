@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useLocation } from "wouter";
 import { 
   UsersIcon, 
   CheckIcon, 
@@ -11,6 +12,17 @@ import {
 const JoinGroupScreen = () => {
   const [selectedOption, setSelectedOption] = useState<'diamant' | 'custom'>('diamant');
   const [groupId, setGroupId] = useState('');
+  const [currentStep, setCurrentStep] = useState(1);
+  const [location] = useLocation();
+
+  // Gestion des étapes via URL
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const step = searchParams.get('step');
+    if (step) {
+      setCurrentStep(parseInt(step, 10) || 1);
+    }
+  }, [location]);
 
   const handleSelectDiamant = () => {
     setSelectedOption('diamant');
@@ -39,30 +51,84 @@ const JoinGroupScreen = () => {
     // Navigation vers la page suivante
   };
 
-  return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-4">
-      <div className="w-full max-w-md mx-auto">
-        {/* Header avec icône et titre */}
+  const renderConfirmationStep = () => (
+    <>
+      {/* Header avec icône et titre */}
+      <motion.div 
+        className="text-center mt-[29px] mb-[29px]"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
         <motion.div 
-          className="text-center mt-[29px] mb-[29px]"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          className="w-16 h-16 mx-auto mb-4 bg-green-50 rounded-full flex items-center justify-center"
+          animate={{ scale: [1, 1.1, 1] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
-          <motion.div 
-            className="w-16 h-16 mx-auto mb-4 bg-purple-50 rounded-full flex items-center justify-center"
-            animate={{ scale: [1, 1.1, 1] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <UsersIcon className="w-8 h-8 text-club-o-purple" strokeWidth={2} />
-          </motion.div>
-          <h1 className="font-manrope text-2xl font-bold text-gray-900 mb-2">
-            Rejoindre un groupe
-          </h1>
-          <p className="text-gray-600 text-sm">
-            Optimisez vos économies en groupe et bénéficiez d'avantages collectifs exclusifs
-          </p>
+          <CheckIcon className="w-8 h-8 text-green-600" strokeWidth={2} />
         </motion.div>
+        <h1 className="font-manrope text-2xl font-bold text-gray-900 mb-2">
+          Confirmation d'adhésion
+        </h1>
+        <p className="text-gray-600 text-sm">
+          Confirmez votre adhésion au groupe {selectedOption === 'diamant' ? 'DIAMANT' : 'personnalisé'}
+        </p>
+      </motion.div>
+
+      {/* Message de confirmation */}
+      <motion.div 
+        className="mb-8 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl border border-green-200"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      >
+        <div className="text-center">
+          <CheckIcon className="w-12 h-12 mx-auto mb-4 text-green-600" strokeWidth={2} />
+          <h3 className="font-manrope font-semibold text-lg text-gray-900 mb-2">
+            Prêt à rejoindre !
+          </h3>
+          <p className="text-gray-600 text-sm">
+            Votre demande d'adhésion sera traitée sous 24h. Vous recevrez une notification dès validation.
+          </p>
+        </div>
+      </motion.div>
+    </>
+  );
+
+  const renderStepContent = () => {
+    switch (currentStep) {
+      case 1:
+        return renderSelectionStep();
+      case 2:
+        return renderConfirmationStep();
+      default:
+        return renderSelectionStep();
+    }
+  };
+
+  const renderSelectionStep = () => (
+    <>
+      {/* Header avec icône et titre */}
+      <motion.div 
+        className="text-center mt-[29px] mb-[29px]"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <motion.div 
+          className="w-16 h-16 mx-auto mb-4 bg-purple-50 rounded-full flex items-center justify-center"
+          animate={{ scale: [1, 1.1, 1] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <UsersIcon className="w-8 h-8 text-club-o-purple" strokeWidth={2} />
+        </motion.div>
+        <h1 className="font-manrope text-2xl font-bold text-gray-900 mb-2">
+          Rejoindre un groupe
+        </h1>
+        <p className="text-gray-600 text-sm">
+          Optimisez vos économies en groupe et bénéficiez d'avantages collectifs exclusifs
+        </p>
+      </motion.div>
 
         {/* Option DIAMANT Recommandée */}
         <motion.div 
@@ -253,6 +319,13 @@ const JoinGroupScreen = () => {
             </div>
           </div>
         </motion.div>
+      </>
+    );
+
+  return (
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
+      <div className="w-full max-w-md mx-auto">
+        {renderStepContent()}
       </div>
     </div>
   );
