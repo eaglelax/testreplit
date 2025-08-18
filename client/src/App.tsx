@@ -1,55 +1,39 @@
 import { Switch, Route, useLocation } from "wouter";
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-
-// Import immédiat pour les pages critiques
-import SplashScreen from "@/pages/splash-screen";
 import NotFound from "@/pages/not-found";
-
-// Lazy loading pour les autres pages
-const MaintenanceScreen = lazy(() => import("@/pages/maintenance-screen"));
-const ErrorBoundaryScreen = lazy(() => import("@/pages/error-boundary-screen"));
-const ConsentScreen = lazy(() => import("@/pages/consent-screen"));
-const PermissionsScreen = lazy(() => import("@/pages/permissions-screen"));
-const NetworkErrorScreen = lazy(() => import("@/pages/network-error-screen"));
-const PaymentErrorScreen = lazy(() => import("@/pages/payment-error-screen"));
-const WelcomeScreen = lazy(() => import("@/pages/welcome-screen"));
-const PromisesParticularScreen = lazy(() => import("@/pages/promises-particular-screen"));
-const PromisesProScreen = lazy(() => import("@/pages/promises-pro-screen"));
-const NotificationPermissionScreen = lazy(() => import("@/pages/notification-permission-screen"));
-const SignUpScreen = lazy(() => import("@/pages/sign-up-screen"));
-const OTPVerificationScreen = lazy(() => import("@/pages/otp-verification-screen"));
-const AuthSuccessScreen = lazy(() => import("@/pages/auth-success-screen"));
-const ServiceFamiliesScreen = lazy(() => import("@/pages/service-families-screen"));
-const AppDiscoveryScreen = lazy(() => import("@/pages/app-discovery-screen"));
-const ProfileTypeScreen = lazy(() => import("@/pages/profile-type-screen"));
-const ProfileFormParticularScreen = lazy(() => import("@/pages/profile-form-particular-screen"));
-const ProfileFormProScreen = lazy(() => import("@/pages/profile-form-pro-screen"));
-const PinCreationScreen = lazy(() => import("@/pages/pin-creation-screen"));
-const PinCreationProScreen = lazy(() => import("@/pages/pin-creation-pro-screen"));
-const ProfileSetupSuccessScreen = lazy(() => import("@/pages/profile-setup-success-screen"));
-const JoinGroupScreen = lazy(() => import("@/pages/join-group-screen"));
-const GroupIntegrationSuccessScreen = lazy(() => import("@/pages/group-integration-success-screen"));
-const SubscriptionPlansScreen = lazy(() => import("@/pages/subscription-plans-screen"));
-const PaymentSubscriptionScreen = lazy(() => import("@/pages/payment-subscription-screen"));
-const SubscriptionActiveScreen = lazy(() => import("@/pages/subscription-active-screen"));
-const UserProfileScreen = lazy(() => import("@/pages/user-profile-screen"));
-const SuperAdminMenu = lazy(() => import("@/components/SuperAdminMenu"));
-
-// Composant de loading optimisé
-function LoadingFallback() {
-  return (
-    <div className="min-h-screen flex items-center justify-center" style={{ background: 'radial-gradient(circle at center, #492884, #1C1636)' }}>
-      <div className="flex flex-col items-center space-y-4">
-        <div className="w-12 h-12 border-4 border-white/20 border-t-white rounded-full animate-spin"></div>
-        <p className="text-white text-sm">Chargement...</p>
-      </div>
-    </div>
-  );
-}
+import SplashScreen from "@/pages/splash-screen";
+import MaintenanceScreen from "@/pages/maintenance-screen";
+import ErrorBoundaryScreen from "@/pages/error-boundary-screen";
+import ConsentScreen from "@/pages/consent-screen";
+import PermissionsScreen from "@/pages/permissions-screen";
+import NetworkErrorScreen from "@/pages/network-error-screen";
+import PaymentErrorScreen from "@/pages/payment-error-screen";
+import WelcomeScreen from "@/pages/welcome-screen";
+import PromisesParticularScreen from "@/pages/promises-particular-screen";
+import PromisesProScreen from "@/pages/promises-pro-screen";
+import NotificationPermissionScreen from "@/pages/notification-permission-screen";
+import SignUpScreen from "@/pages/sign-up-screen";
+import OTPVerificationScreen from "@/pages/otp-verification-screen";
+import AuthSuccessScreen from "@/pages/auth-success-screen";
+import ServiceFamiliesScreen from "@/pages/service-families-screen";
+import AppDiscoveryScreen from "@/pages/app-discovery-screen";
+import ProfileTypeScreen from "@/pages/profile-type-screen";
+import ProfileFormParticularScreen from "@/pages/profile-form-particular-screen";
+import ProfileFormProScreen from "@/pages/profile-form-pro-screen";
+import PinCreationScreen from "@/pages/pin-creation-screen";
+import PinCreationProScreen from "@/pages/pin-creation-pro-screen";
+import ProfileSetupSuccessScreen from "@/pages/profile-setup-success-screen";
+import JoinGroupScreen from "@/pages/join-group-screen";
+import GroupIntegrationSuccessScreen from "@/pages/group-integration-success-screen";
+import SubscriptionPlansScreen from "@/pages/subscription-plans-screen";
+import PaymentSubscriptionScreen from "@/pages/payment-subscription-screen";
+import SubscriptionActiveScreen from "@/pages/subscription-active-screen";
+import UserProfileScreen from "@/pages/user-profile-screen";
+import SuperAdminMenu from "@/components/SuperAdminMenu";
 
 // Composant pour gérer le scroll vers le haut lors des changements de route
 function ScrollToTop() {
@@ -66,8 +50,7 @@ function Router() {
   return (
     <>
       <ScrollToTop />
-      <Suspense fallback={<LoadingFallback />}>
-        <Switch>
+      <Switch>
       {/* Splash Screen - Default route */}
       <Route path="/" component={SplashScreen} />
       
@@ -154,11 +137,7 @@ function Router() {
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
-        </Switch>
-      </Suspense>
-      <Suspense fallback={null}>
-        <SuperAdminMenu />
-      </Suspense>
+    </Switch>
     </>
   );
 }
@@ -169,6 +148,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <SuperAdminMenu />
       </TooltipProvider>
     </QueryClientProvider>
   );
