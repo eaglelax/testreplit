@@ -232,12 +232,7 @@ const ProfileFormProScreen: React.FC = () => {
               <ArrowLeftIcon className="w-6 h-6 text-white" />
             </button>
             
-            <img 
-              src="/attached_assets/13_1755542723122.png" 
-              alt="Club O" 
-              className="h-6 w-auto object-contain"
-              style={{ filter: 'brightness(0) invert(1)' }}
-            />
+            
             
             <div 
               className="px-4 py-2 rounded-full text-white font-semibold text-sm shadow-lg animate-pulse"
