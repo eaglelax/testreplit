@@ -15,6 +15,7 @@ import {
   PhoneIcon,
   CloudArrowUpIcon
 } from '@heroicons/react/24/outline';
+import StepProgressBar from '../components/StepProgressBar';
 
 
 interface ProFormData {
@@ -243,6 +244,17 @@ const ProfileFormProScreen: React.FC = () => {
           </div>
         </div>
         
+        {/* Progress Bar */}
+        <div className="max-w-md mx-auto px-4 py-6">
+          <StepProgressBar 
+            currentStep={1} 
+            totalSteps={1} 
+            stepLabel="Configuration"
+            completedColor="bg-white"
+            stepColor="bg-white/30"
+            textColor="text-white/80"
+          />
+        </div>
 
       </div>
 
