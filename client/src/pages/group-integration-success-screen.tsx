@@ -276,7 +276,7 @@ const GroupIntegrationSuccessScreen = () => {
 
           {/* Adhésion communauté */}
           <motion.div 
-            className="mb-8 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl border border-purple-200"
+            className="mb-6 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl border border-purple-200"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 1.4, ease: "easeOut" }}
@@ -289,6 +289,69 @@ const GroupIntegrationSuccessScreen = () => {
               Vous faites désormais partie de notre communauté de 15 000+ membres actifs
             </p>
           </motion.div>
+        </div>
+
+        {/* Benefits Cards - Section restaurée */}
+        <div className="space-y-4 mb-8">
+          {[
+            {
+              icon: CurrencyDollarIcon,
+              iconBg: 'bg-green-100',
+              iconColor: 'text-green-600',
+              title: 'Économies Collectives',
+              description: "Jusqu'à 60% de remise sur vos achats",
+              badge: '-60%',
+              badgeColor: 'text-club-o-orange',
+              delay: 1.6
+            },
+            {
+              icon: SparklesIcon,
+              iconBg: 'bg-purple-100',
+              iconColor: 'text-purple-600',
+              title: 'IA Premium',
+              description: 'Recommandations personnalisées avancées',
+              badge: null,
+              delay: 1.8
+            },
+            {
+              icon: BoltIcon,
+              iconBg: 'bg-blue-100',
+              iconColor: 'text-blue-600',
+              title: 'Accès Prioritaire',
+              description: 'Nouvelles offres en avant-première',
+              badge: null,
+              delay: 2.0
+            }
+          ].map((benefit, index) => (
+            <motion.div 
+              key={index}
+              className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: benefit.delay, ease: "easeOut" }}
+              data-testid={`benefit-card-${index}`}
+            >
+              <div className="flex items-center space-x-3">
+                <div className={`w-10 h-10 ${benefit.iconBg} rounded-xl flex items-center justify-center`}>
+                  <benefit.icon className={`w-5 h-5 ${benefit.iconColor}`} strokeWidth={1.5} />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-medium text-gray-900">{benefit.title}</h3>
+                  <p className="text-sm text-gray-600">{benefit.description}</p>
+                </div>
+                {benefit.badge ? (
+                  <div className={`font-bold text-lg ${benefit.badgeColor}`}>
+                    {benefit.badge}
+                  </div>
+                ) : (
+                  <div className="w-6 h-6 bg-club-o-purple rounded-full flex items-center justify-center">
+                    <CheckIcon className="w-3 h-3 text-white" strokeWidth={2} />
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </div>
         </div>
 
         {/* Benefits Cards */}
@@ -357,7 +420,7 @@ const GroupIntegrationSuccessScreen = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 2, ease: "easeOut" }}
+          transition={{ duration: 0.5, delay: 2.2, ease: "easeOut" }}
         >
           <motion.button 
             onClick={handleChooseSubscription}
