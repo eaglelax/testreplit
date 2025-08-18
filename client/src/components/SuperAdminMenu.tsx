@@ -525,8 +525,8 @@ const SuperAdminMenu = () => {
         onClick={() => setIsVisible(!isVisible)}
         className={`fixed top-2 right-2 z-[9999] p-2 rounded-lg shadow-lg transition-all duration-200 text-xs font-mono cursor-move ${
           isVisible 
-            ? 'bg-purple-600/70 hover:bg-purple-700/80 text-white backdrop-blur-sm' 
-            : 'bg-gray-600/50 hover:bg-gray-500/60 text-gray-300 backdrop-blur-sm'
+            ? 'bg-purple-600/30 hover:bg-purple-700/40 text-white backdrop-blur-sm border border-purple-400/50' 
+            : 'bg-gray-600/20 hover:bg-gray-500/30 text-gray-300 backdrop-blur-sm border border-gray-400/30'
         }`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
