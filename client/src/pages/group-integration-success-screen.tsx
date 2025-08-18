@@ -55,6 +55,11 @@ const GroupIntegrationSuccessScreen = () => {
     setLocation("/subscriptions/plans");
   };
 
+  const handleContinueWithoutSubscription = () => {
+    // Navigation vers la page principale de l'application ou dashboard
+    setLocation("/dashboard");
+  };
+
   const handleReadMessage = () => {
     setShowMessage(!showMessage);
   };
@@ -371,6 +376,31 @@ const GroupIntegrationSuccessScreen = () => {
           
           <p className="text-center text-sm text-gray-500 mt-2">
             Activez vos avantages groupe DIAMANT
+          </p>
+        </motion.div>
+
+        {/* Alternative Button - Continuer sans abonnement */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 2.4, ease: "easeOut" }}
+          className="mt-4"
+        >
+          <motion.button 
+            onClick={handleContinueWithoutSubscription}
+            className="w-full bg-gray-100 text-gray-700 font-medium py-3 px-6 rounded-2xl hover:bg-gray-200 transition-all duration-200 border border-gray-300"
+            whileHover={{ 
+              scale: 1.01,
+              boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)'
+            }}
+            whileTap={{ scale: 0.99 }}
+            data-testid="continue-without-subscription-button"
+          >
+            Continuer avec les avantages gratuits
+          </motion.button>
+          
+          <p className="text-center text-xs text-gray-400 mt-2">
+            Accès limité aux services de base du groupe
           </p>
         </motion.div>
       </div>
