@@ -8,7 +8,7 @@ import {
   CreditCardIcon,
   CheckIcon 
 } from '@heroicons/react/24/outline';
-import backgroundImage from '@assets/13_1755501193323.png';
+import backgroundImage from '@assets/LOGO O OFFICIEL_1755412268066.png';
 import StepProgressBar from '../components/StepProgressBar';
 
 interface FormData {

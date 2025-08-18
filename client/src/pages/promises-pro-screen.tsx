@@ -8,10 +8,10 @@ import {
   CurrencyDollarIcon,
   SparklesIcon
 } from "@heroicons/react/24/outline";
-import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 16_1755430926169.png';
-import roiBackgroundUrl from '@assets/10_1755430177959.png';
-import teamBackgroundUrl from '@assets/11_1755430285903.png';
-import aiBackgroundUrl from '@assets/12_1755430410343.png';
+import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 6_1755414254711.png';
+import roiBackgroundUrl from '@assets/generated_images/ROI_Business_Analytics_Dashboard_510e9d9f.png';
+import teamBackgroundUrl from '@assets/generated_images/Team_Management_Dashboard_Interface_a81ea556.png';
+import aiBackgroundUrl from '@assets/generated_images/AI_technology_background_illustration_68170985.png';
 
 
 

@@ -6,10 +6,14 @@ import {
   SparklesIcon,
   BoltIcon,
   CheckIcon,
-  StarIcon
+  StarIcon,
+  EnvelopeOpenIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  UserIcon
 } from "@heroicons/react/24/outline";
 import { useLocation } from "wouter";
-import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 16_1755430926169.png";
+import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 6_1755414254711.png";
 
 // Composant Confetti animé
 const ConfettiParticle = ({ delay, color, startX }: { delay: number; color: string; startX: number }) => (
@@ -45,6 +49,7 @@ const ConfettiParticle = ({ delay, color, startX }: { delay: number; color: stri
 const GroupIntegrationSuccessScreen = () => {
   const [, setLocation] = useLocation();
   const [showConfetti, setShowConfetti] = useState(true);
+  const [showMessage, setShowMessage] = useState(false);
 
   const handleChooseSubscription = () => {
     setLocation("/subscriptions/plans");
@@ -52,6 +57,10 @@ const GroupIntegrationSuccessScreen = () => {
 
   const handleNext = () => {
     setLocation("/subscriptions/plans");
+  };
+
+  const handleReadMessage = () => {
+    setShowMessage(!showMessage);
   };
 
   // Configuration des particules de confetti avec plus d'éléments festifs
@@ -170,19 +179,105 @@ const GroupIntegrationSuccessScreen = () => {
             </div>
           </motion.div>
 
-          {/* Celebration Text */}
+          {/* Confirmation et statut */}
           <motion.div 
-            className="space-y-2 mb-8"
+            className="space-y-3 mb-6"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.8, ease: "easeOut" }}
           >
+            <div className="flex items-center justify-center space-x-2 mb-2">
+              <UserIcon className="w-5 h-5 text-club-o-purple" />
+              <span className="text-sm font-medium text-club-o-purple bg-purple-50 px-3 py-1 rounded-full">
+                Profil Particulier
+              </span>
+            </div>
+            
             <h1 className="font-manrope font-bold text-2xl text-gray-900">
-              Bienvenue dans le groupe !
+              Intégration réussie !
             </h1>
+            
+            <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
+              <div className="flex items-center justify-center space-x-2">
+                <CheckIcon className="w-5 h-5 text-green-600" />
+                <span className="font-medium text-green-800">Confirmation groupe</span>
+              </div>
+              <p className="text-center text-green-700 text-sm mt-1">
+                Adhésion communauté DIAMANT confirmée
+              </p>
+            </div>
+
             <p className="text-gray-600 text-base">
-              Vous faites maintenant partie du groupe DIAMANT. Profitez d'avantages exclusifs et d'économies maximales.
+              Bienvenue dans le groupe DIAMANT ! Vous faites maintenant partie de notre communauté premium.
             </p>
+          </motion.div>
+
+          {/* Message de bienvenue expandable */}
+          <motion.div 
+            className="mb-6"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 1, ease: "easeOut" }}
+          >
+            <button
+              onClick={handleReadMessage}
+              className="w-full bg-gradient-to-r from-yellow-50 to-orange-50 border border-orange-200 rounded-lg p-4 hover:shadow-md transition-all duration-200"
+              data-testid="read-message-button"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <EnvelopeOpenIcon className="w-6 h-6 text-orange-600" />
+                  <div className="text-left">
+                    <h3 className="font-medium text-gray-900">Message de bienvenue du groupe</h3>
+                    <p className="text-sm text-gray-600">Lire le message de l'administrateur</p>
+                  </div>
+                </div>
+                {showMessage ? (
+                  <ChevronUpIcon className="w-5 h-5 text-orange-600" />
+                ) : (
+                  <ChevronDownIcon className="w-5 h-5 text-orange-600" />
+                )}
+              </div>
+            </button>
+            
+            {showMessage && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3 }}
+                className="mt-3 bg-white border border-orange-200 rounded-lg p-4"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold text-sm">AD</span>
+                    </div>
+                    <div>
+                      <p className="font-medium text-gray-900">Administrateur DIAMANT</p>
+                      <p className="text-xs text-gray-500">Il y a 2 minutes</p>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-gray-50 rounded-lg p-3">
+                    <p className="text-gray-700 text-sm leading-relaxed">
+                      🎉 <strong>Félicitations et bienvenue !</strong>
+                      <br /><br />
+                      Vous venez de rejoindre le groupe DIAMANT, notre communauté la plus exclusive. En tant que membre particulier, vous bénéficiez désormais de :
+                      <br /><br />
+                      • Remises collectives jusqu'à 60%
+                      • Accès prioritaire aux nouvelles offres
+                      • Support client dédié 24/7
+                      • IA Premium pour vos recommandations
+                      <br /><br />
+                      Votre prochaine étape : choisir votre formule d'abonnement pour activer tous vos avantages.
+                      <br /><br />
+                      Encore bienvenue dans la famille Club O ! 💎
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            )}
           </motion.div>
         </div>
 
@@ -194,10 +289,20 @@ const GroupIntegrationSuccessScreen = () => {
               iconBg: 'bg-green-100',
               iconColor: 'text-green-600',
               title: 'Économies Collectives',
-              description: "Jusqu'à 60% de remise sur vos achats",
+              description: "Jusqu'à 60% de remise sur vos achats groupés",
               badge: '-60%',
               badgeColor: 'text-club-o-orange',
-              delay: 1.2
+              delay: 1.4
+            },
+            {
+              icon: UsersIcon,
+              iconBg: 'bg-yellow-100',
+              iconColor: 'text-yellow-600',
+              title: 'Adhésion Communauté',
+              description: 'Membre actif du groupe DIAMANT',
+              badge: '💎',
+              badgeColor: 'text-yellow-600',
+              delay: 1.6
             },
             {
               icon: SparklesIcon,
@@ -206,7 +311,7 @@ const GroupIntegrationSuccessScreen = () => {
               title: 'IA Premium',
               description: 'Recommandations personnalisées avancées',
               badge: null,
-              delay: 1.4
+              delay: 1.8
             },
             {
               icon: BoltIcon,
@@ -215,7 +320,7 @@ const GroupIntegrationSuccessScreen = () => {
               title: 'Accès Prioritaire',
               description: 'Nouvelles offres en avant-première',
               badge: null,
-              delay: 1.6
+              delay: 2
             }
           ].map((benefit, index) => (
             <motion.div 
@@ -248,15 +353,15 @@ const GroupIntegrationSuccessScreen = () => {
           ))}
         </div>
 
-        {/* CTA Button */}
+        {/* CTA Button - Souscription abonnement */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 2, ease: "easeOut" }}
+          transition={{ duration: 0.5, delay: 2.2, ease: "easeOut" }}
         >
           <motion.button 
             onClick={handleChooseSubscription}
-            className="w-full bg-club-o-purple text-white font-medium py-4 px-6 rounded-2xl hover:bg-club-o-orange transition-all duration-200"
+            className="w-full bg-club-o-purple text-white font-medium py-4 px-6 rounded-2xl hover:bg-club-o-orange transition-all duration-200 shadow-lg"
             whileHover={{ 
               scale: 1.02,
               boxShadow: '0 8px 25px rgba(73, 40, 132, 0.3)'
@@ -264,8 +369,12 @@ const GroupIntegrationSuccessScreen = () => {
             whileTap={{ scale: 0.98 }}
             data-testid="choose-subscription-button"
           >
-            Choisir mon abonnement
+            → Souscription abonnement
           </motion.button>
+          
+          <p className="text-center text-sm text-gray-500 mt-2">
+            Activez vos avantages groupe DIAMANT
+          </p>
         </motion.div>
 
         {/* Bouton Suivant */}
@@ -273,11 +382,11 @@ const GroupIntegrationSuccessScreen = () => {
           className="text-center mt-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 3, ease: "easeOut" }}
+          transition={{ duration: 0.5, delay: 2.4, ease: "easeOut" }}
         >
           <motion.button 
             onClick={handleNext}
-            className="w-full bg-club-o-orange text-white font-medium py-4 px-6 rounded-2xl hover:bg-club-o-purple transition-all duration-200"
+            className="w-full bg-club-o-orange text-white font-medium py-3 px-6 rounded-xl hover:bg-club-o-purple transition-all duration-200"
             whileHover={{ 
               scale: 1.02,
               boxShadow: '0 8px 25px rgba(236, 104, 31, 0.3)'
@@ -285,7 +394,7 @@ const GroupIntegrationSuccessScreen = () => {
             whileTap={{ scale: 0.98 }}
             data-testid="next-button"
           >
-            Suivant
+            Continuer
           </motion.button>
         </motion.div>
       </div>

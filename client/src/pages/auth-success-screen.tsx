@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CheckIcon, HandRaisedIcon } from "@heroicons/react/24/solid";
-import backgroundImage from "@assets/3_1755497706004.png";
+import backgroundImage from "@assets/LOGO O OFFICIEL_1755412268066.png";
 
 const AuthSuccessScreen = () => {
   const [progress, setProgress] = useState(0);

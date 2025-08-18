@@ -5,7 +5,7 @@ import {
   InformationCircleIcon
 } from '@heroicons/react/24/outline';
 import { FireIcon } from '@heroicons/react/24/solid';
-import clubOLogo from '@assets/LOGO O 2025_Plan de travail 1 copie copy 12_1755442663888.png';
+import clubOLogo from '@assets/LOGO O 2025_Plan de travail 1 copie copy 6_1755414254711.png';
 
 const AppDiscoveryScreen: React.FC = () => {
   const [, setLocation] = useLocation();

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import clubOLogo from '@assets/11_1755500168431.png';
+import clubOLogo from '@assets/LOGO O OFFICIEL_1755412268066.png';
 
 interface ServiceFamily {
   id: string;

@@ -7,10 +7,10 @@ import {
   ShieldCheckIcon
 } from "@heroicons/react/24/outline";
 import { useLocation } from "wouter";
-import waveLogoUrl from "@assets/LOGO MOBILE MONEY-04_1755466388118.jpg";
-import orangeMoneyLogoUrl from "@assets/LOGO MOBILE MONEY-03_1755466538206.jpg";
-import mtnMomoLogoUrl from "@assets/LOGO MOBILE MONEY-05_1755466664210.jpg";
-import visaLogoUrl from "@assets/LOGO MOBILE MONEY-01_1755466770344.jpg";
+import waveLogoUrl from "@assets/LOGO MOBILE MONEY-04_1755419086999.jpg";
+import orangeMoneyLogoUrl from "@assets/LOGO MOBILE MONEY-03_1755419163518.jpg";
+import mtnMomoLogoUrl from "@assets/LOGO MOBILE MONEY-05_1755419241002.jpg";
+import visaLogoUrl from "@assets/LOGO MOBILE MONEY-01_1755419300072.jpg";
 
 const PaymentSubscriptionScreen = () => {
   const [, setLocation] = useLocation();

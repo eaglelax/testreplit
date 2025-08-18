@@ -14,7 +14,7 @@ import {
   PhoneIcon
 } from "@heroicons/react/24/outline";
 import { useLocation } from "wouter";
-import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 13_1755470124609.png";
+import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 6_1755414254711.png";
 
 const UserProfileScreen = () => {
   const [, setLocation] = useLocation();

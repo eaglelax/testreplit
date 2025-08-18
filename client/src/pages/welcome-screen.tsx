@@ -9,10 +9,10 @@ import {
   BuildingStorefrontIcon, 
   TruckIcon 
 } from "@heroicons/react/24/outline";
-import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 16_1755443985113.png";
-import welcomeBackgroundMobileUrl from "@assets/welcome_background_mobile.png";
-import welcomeBackgroundTabletUrl from "@assets/welcome_background_tablet.png";
-import welcomeBackgroundDesktopUrl from "@assets/welcome_background_desktop.png";
+import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 6_1755414254711.png";
+import welcomeBackgroundMobileUrl from "@assets/generated_images/Family_protection_background_illustration_c4e1c17b.png";
+import welcomeBackgroundTabletUrl from "@assets/generated_images/Family_protection_background_illustration_c4e1c17b.png";
+import welcomeBackgroundDesktopUrl from "@assets/generated_images/Family_protection_background_illustration_c4e1c17b.png";
 
 const WelcomeScreen = () => {
   // Scroll vers le haut au chargement de la page

@@ -7,16 +7,16 @@ import {
   ShieldCheckIcon
 } from '@heroicons/react/24/outline';
 import { CheckIcon } from '@heroicons/react/24/solid';
-import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 15_1755424395837.png';
-import economiesBackgroundMobileUrl from '@assets/economies_mobile_optimized.png';
-import economiesBackgroundTabletUrl from '@assets/economies_tablet_optimized.png';
-import economiesBackgroundDesktopUrl from '@assets/economies_desktop_optimized.png';
-import iaBackgroundMobileUrl from '@assets/ia_mobile_optimized.png';
-import iaBackgroundTabletUrl from '@assets/ia_tablet_optimized.png';
-import iaBackgroundDesktopUrl from '@assets/ia_desktop_optimized.png';
-import familleBackgroundMobileUrl from '@assets/famille_mobile_optimized.png';
-import familleBackgroundTabletUrl from '@assets/famille_tablet_optimized.png';
-import familleBackgroundDesktopUrl from '@assets/famille_desktop_optimized.png';
+import clubOLogoUrl from '@assets/LOGO O 2025_Plan de travail 1 copie copy 6_1755414254711.png';
+import economiesBackgroundMobileUrl from '@assets/generated_images/Money_savings_background_illustration_14d676da.png';
+import economiesBackgroundTabletUrl from '@assets/generated_images/Money_savings_background_illustration_14d676da.png';
+import economiesBackgroundDesktopUrl from '@assets/generated_images/Money_savings_background_illustration_14d676da.png';
+import iaBackgroundMobileUrl from '@assets/generated_images/AI_technology_background_illustration_68170985.png';
+import iaBackgroundTabletUrl from '@assets/generated_images/AI_technology_background_illustration_68170985.png';
+import iaBackgroundDesktopUrl from '@assets/generated_images/AI_technology_background_illustration_68170985.png';
+import familleBackgroundMobileUrl from '@assets/generated_images/Family_protection_background_illustration_c4e1c17b.png';
+import familleBackgroundTabletUrl from '@assets/generated_images/Family_protection_background_illustration_c4e1c17b.png';
+import familleBackgroundDesktopUrl from '@assets/generated_images/Family_protection_background_illustration_c4e1c17b.png';
 
 const PromisesParticularScreen = () => {
   // Gestion des étapes via URL params
