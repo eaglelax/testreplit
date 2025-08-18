@@ -58,13 +58,10 @@ const SuperAdminMenu = () => {
     { 
       path: "/profile/type", 
       name: "PAGE 17 - ProfileTypeScreen", 
-      description: "Choix Particulier/Professionnel", 
+      description: "Choix Particulier/Professionnel (écran unique)", 
       status: 'created', 
       phase: 'MVP', 
-      lot: "Onboarding",
-      slides: [
-        { step: 1, name: "Sélection profil", path: "/profile/type" }
-      ]
+      lot: "Onboarding"
     },
     { 
       path: "/profile/setup-particulier", 
