@@ -17,6 +17,7 @@ Club O is a premium services application designed to provide users with a unifie
 - PAGE 28 (UserProfileScreen): Updated with white background and full orange theme conversion; comprehensive user profile dashboard with header showing user info, plan status, and total savings; sub-accounts management with swipeable cards for active/suspended accounts; statistics section with savings, transactions, and account metrics; recent activity feed; FAB for quick account creation
 - PAGE 27 (SubscriptionActiveScreen): Updated navigation to redirect to UserProfileScreen for both "Create Sub-accounts" and "Explore Services" buttons
 - PAGE 15 (ServiceFamiliesScreen): Ajout options manquantes - Explorer/Simuler/S'inscrire avec accès limité simulateur pour non-membres selon spécifications officielles
+- PAGE 16 (AppDiscoveryScreen): Ajout options manquantes - Navigation libre limitée, exploration services, choix profil utilisateur, invitation inscription, exploration avant engagement selon spécifications
 
 # User Preferences
 

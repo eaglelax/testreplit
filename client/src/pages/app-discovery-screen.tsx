@@ -48,6 +48,15 @@ const AppDiscoveryScreen: React.FC = () => {
     setShowModal(false);
   };
 
+  const handleProfileChoice = () => {
+    setLocation('/onboarding/profile-type');
+  };
+
+  const handleExploreServices = () => {
+    // Navigation libre limitée - cycle à travers les services accessibles
+    console.log('Exploration services avancée');
+  };
+
   const services = [
     {
       id: 'restauration',
@@ -339,13 +348,40 @@ const AppDiscoveryScreen: React.FC = () => {
           </div>
         </div>
 
-        {/* CTA Principal */}
+        {/* Options de découverte et navigation */}
         <motion.div 
-          className="max-w-md mx-auto pt-6"
+          className="max-w-md mx-auto pt-6 space-y-4"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.6 }}
         >
+          {/* Explorer les services (navigation libre limitée) */}
+          <motion.button 
+            onClick={handleExploreServices}
+            className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 px-6 rounded-xl transition-all duration-150 flex items-center justify-center space-x-2"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            data-testid="button-explore-services"
+          >
+            <i className="fas fa-compass text-gray-600"></i>
+            <span>Découvrir les services</span>
+            <span className="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full">Exploration libre</span>
+          </motion.button>
+
+          {/* Choix profil utilisateur */}
+          <motion.button 
+            onClick={handleProfileChoice}
+            className="w-full text-white font-semibold py-3 px-6 rounded-xl transition-all duration-150 flex items-center justify-center space-x-2"
+            style={{ backgroundColor: '#EC681F' }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            data-testid="button-profile-choice"
+          >
+            <i className="fas fa-user-circle text-white"></i>
+            <span>Choisir mon profil</span>
+          </motion.button>
+
+          {/* Inscription principale */}
           <motion.button 
             onClick={handleSignupModal}
             className="w-full text-white font-semibold py-4 px-6 rounded-xl transition-all duration-150 transform hover:scale-105"
@@ -359,9 +395,15 @@ const AppDiscoveryScreen: React.FC = () => {
           >
             Débloquer tous les avantages
           </motion.button>
-          <p className="text-center text-xs text-gray-500 mt-2">
-            Plus de {services.reduce((total, service) => total + service.partners, 0)} partenaires vous attendent
-          </p>
+
+          <div className="text-center space-y-2">
+            <p className="text-xs text-gray-500">
+              Plus de {services.reduce((total, service) => total + service.partners, 0)} partenaires vous attendent
+            </p>
+            <p className="text-xs text-orange-600 font-medium">
+              Exploration avant engagement • Abonné potentiel
+            </p>
+          </div>
         </motion.div>
 
       </div>
@@ -406,13 +448,24 @@ const AppDiscoveryScreen: React.FC = () => {
                     S'inscrire maintenant
                   </button>
                   <button 
+                    onClick={handleProfileChoice}
+                    className="w-full text-white font-medium py-3 px-6 rounded-xl transition-all duration-150"
+                    style={{ backgroundColor: '#EC681F' }}
+                    data-testid="button-choose-profile"
+                  >
+                    Choisir mon profil d'abord
+                  </button>
+                  <button 
                     onClick={handleContinueDiscovery}
                     className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 px-6 rounded-xl transition-all duration-150"
                     data-testid="button-continue-discovery"
                   >
-                    Continuer la découverte
+                    Continuer l'exploration libre
                   </button>
                 </div>
+                <p className="text-center text-xs text-gray-500 mt-4">
+                  Exploration avant engagement • Navigation libre limitée
+                </p>
               </div>
             </motion.div>
           </motion.div>
