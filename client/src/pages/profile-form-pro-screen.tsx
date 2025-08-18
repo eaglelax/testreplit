@@ -221,7 +221,7 @@ const ProfileFormProScreen: React.FC = () => {
   return (
     <div className="min-h-screen" style={{ background: 'radial-gradient(circle at center, #EC681F, #B8460F)' }}>
       {/* Header avec Badge PRO */}
-      <div className="bg-white/10 backdrop-blur-sm border-b border-white/20">
+      <div>
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <button 
