@@ -39,15 +39,35 @@ const PinCreationScreen: React.FC = () => {
   useEffect(() => {
     const handleUrlChange = () => {
       const newStep = getStepFromURL();
+      console.log('🔄 PAGE 20 - Changement URL détecté, nouvelle étape:', newStep);
       if (newStep !== step) {
         setStep(newStep);
       }
     };
 
     window.addEventListener('popstate', handleUrlChange);
+    
+    // Vérifier aussi les changements de URL via History API
+    const originalPushState = window.history.pushState;
+    const originalReplaceState = window.history.replaceState;
+    
+    window.history.pushState = function(...args) {
+      originalPushState.apply(window.history, args);
+      setTimeout(handleUrlChange, 0);
+    };
+    
+    window.history.replaceState = function(...args) {
+      originalReplaceState.apply(window.history, args);
+      setTimeout(handleUrlChange, 0);
+    };
+    
     handleUrlChange(); // Vérifier au montage
     
-    return () => window.removeEventListener('popstate', handleUrlChange);
+    return () => {
+      window.removeEventListener('popstate', handleUrlChange);
+      window.history.pushState = originalPushState;
+      window.history.replaceState = originalReplaceState;
+    };
   }, [step]);
 
   // Focus sur le premier input au montage

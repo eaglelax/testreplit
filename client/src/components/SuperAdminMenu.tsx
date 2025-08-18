@@ -121,9 +121,9 @@ const SuperAdminMenu = () => {
       phase: 'MVP', 
       lot: "Onboarding",
       slides: [
-        { step: 1, name: "Création PIN", path: "/auth/create-pin?step=1" },
-        { step: 2, name: "Confirmation", path: "/auth/create-pin?step=2" },
-        { step: 3, name: "Succès", path: "/auth/create-pin?step=3" }
+        { step: 1, name: "Création PIN" },
+        { step: 2, name: "Confirmation" },
+        { step: 3, name: "Succès" }
       ]
     },
     { 
