@@ -156,40 +156,7 @@ const PromisesParticularScreen = () => {
                   <div className="w-32 h-32 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4 relative">
                     <slide.icon className="w-16 h-16 text-white" strokeWidth={1.5} />
                     
-                    {/* Animations orbitales pour IA */}
-                    {slide.id === 'ia' && (
-                      <>
-                        <motion.div 
-                          className="absolute w-4 h-4 bg-white rounded-full opacity-80"
-                          animate={{
-                            rotate: [0, 360]
-                          }}
-                          transition={{
-                            duration: 4,
-                            ease: "linear",
-                            repeat: Infinity
-                          }}
-                          style={{
-                            transformOrigin: '50% 60px'
-                          }}
-                        />
-                        <motion.div 
-                          className="absolute w-3 h-3 bg-white rounded-full opacity-60"
-                          animate={{
-                            rotate: [0, 360]
-                          }}
-                          transition={{
-                            duration: 6,
-                            ease: "linear",
-                            repeat: Infinity,
-                            delay: -2
-                          }}
-                          style={{
-                            transformOrigin: '50% 45px'
-                          }}
-                        />
-                      </>
-                    )}
+
                   </div>
                   
 
