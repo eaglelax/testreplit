@@ -53,20 +53,20 @@ const ProfileFormProScreen: React.FC = () => {
   
   const [formData, setFormData] = useState<ProFormData>({
     raisonSociale: 'KONAN DIGITAL SARL',
-    rccm: 'CI-ABJ-01-2024-B12-12345',
-    ifu: '1234567890',
+    rccm: 'CI-ABJ-01-2024-B12-34567',
+    ifu: '2024567890123',
     secteurActivite: 'Services informatiques',
     prenomResponsable: 'Pierre',
     nomResponsable: 'KONAN',
     fonctionResponsable: 'Directeur Général',
     emailResponsable: 'pierre.konan@konandigi.ci',
-    adresseComplete: 'Cocody Angré 8ème Tranche',
+    adresseComplete: 'Cocody Angré 8ème Tranche, Villa 142',
     ville: 'Abidjan',
     contactPrincipal: '+225 07 89 45 23 67',
     nombreEmployes: '6-20 employés',
     chiffreAffaires: '50M - 200M FCFA',
-    budgetMensuel: 500000,
-    servicesSouhaites: ['Services informatiques', 'Construction / Matériaux', 'Automobile'],
+    budgetMensuel: 75000,
+    servicesSouhaites: ['Construction / Matériaux', 'Automobile', 'Électroménager'],
     logoEntreprise: null,
     documentRccm: null
   });
