@@ -193,9 +193,7 @@ const GroupIntegrationSuccessScreen = () => {
               </span>
             </div>
             
-            <h1 className="font-manrope font-bold text-2xl text-gray-900">
-              Intégration réussie !
-            </h1>
+            
             
             <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
               <div className="flex items-center justify-center space-x-2">
