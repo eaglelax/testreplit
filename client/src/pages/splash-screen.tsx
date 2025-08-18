@@ -133,21 +133,27 @@ const SplashScreen = () => {
           </motion.button>
         )}
       </div>
-      {/* Barre de progression */}
-      <div className="absolute bottom-16 sm:bottom-20 left-1/2 transform -translate-x-1/2 w-64 sm:w-80 max-w-[85vw] sm:max-w-[90vw]">
-        <div className="w-full h-1.5 sm:h-2 bg-white/20 rounded-full overflow-hidden mb-3 sm:mb-4">
-          <motion.div
-            className="h-full bg-gradient-to-r from-club-o-purple to-club-o-orange rounded-full"
-            initial={{ width: "0%" }}
-            animate={{ width: "100%" }}
-            transition={{ duration: 10, ease: "linear" }}
-            data-testid="progress-bar"
-          />
-        </div>
-        <div className="text-center text-white/60 text-xs sm:text-sm font-inter">
-          Chargement en cours...
-        </div>
-      </div>
+      {/* Barre de progression - disparaît quand le chargement est terminé */}
+      {!loadingComplete && (
+        <motion.div 
+          className="absolute bottom-16 sm:bottom-20 left-1/2 transform -translate-x-1/2 w-64 sm:w-80 max-w-[85vw] sm:max-w-[90vw]"
+          exit={{ opacity: 0, y: 20 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="w-full h-1.5 sm:h-2 bg-white/20 rounded-full overflow-hidden mb-3 sm:mb-4">
+            <motion.div
+              className="h-full bg-gradient-to-r from-club-o-purple to-club-o-orange rounded-full"
+              initial={{ width: "0%" }}
+              animate={{ width: "100%" }}
+              transition={{ duration: 10, ease: "linear" }}
+              data-testid="progress-bar"
+            />
+          </div>
+          <div className="text-center text-white/60 text-xs sm:text-sm font-inter">
+            Chargement en cours...
+          </div>
+        </motion.div>
+      )}
     </div>
   );
 };
