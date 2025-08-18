@@ -42,15 +42,35 @@ const PinCreationProScreen: React.FC = () => {
   useEffect(() => {
     const handleUrlChange = () => {
       const newStep = getStepFromURL();
+      console.log('🔄 PAGE 21 - Changement URL détecté, nouvelle étape:', newStep);
       if (newStep !== step) {
         setStep(newStep);
       }
     };
 
     window.addEventListener('popstate', handleUrlChange);
+    
+    // Vérifier aussi les changements de URL via History API
+    const originalPushState = window.history.pushState;
+    const originalReplaceState = window.history.replaceState;
+    
+    window.history.pushState = function(...args) {
+      originalPushState.apply(window.history, args);
+      setTimeout(handleUrlChange, 0);
+    };
+    
+    window.history.replaceState = function(...args) {
+      originalReplaceState.apply(window.history, args);
+      setTimeout(handleUrlChange, 0);
+    };
+    
     handleUrlChange(); // Vérifier au montage
     
-    return () => window.removeEventListener('popstate', handleUrlChange);
+    return () => {
+      window.removeEventListener('popstate', handleUrlChange);
+      window.history.pushState = originalPushState;
+      window.history.replaceState = originalReplaceState;
+    };
   }, [step]);
 
   // Focus sur le premier input au montage
@@ -183,6 +203,8 @@ const PinCreationProScreen: React.FC = () => {
       
       setStep('confirm');
       setConfirmPin(['', '', '', '', '', '']);
+      // Synchroniser l'URL avec l'étape
+      window.history.pushState(null, '', '/auth/create-pin-pro?step=2');
     } else if (step === 'confirm') {
       if (pin.join('') !== confirmPin.join('')) {
         setError('Les codes PIN ne correspondent pas. Veuillez réessayer.');
@@ -196,6 +218,8 @@ const PinCreationProScreen: React.FC = () => {
       // Simuler la sauvegarde du PIN Pro
       setTimeout(() => {
         setStep('success');
+        // Synchroniser l'URL avec l'étape
+        window.history.pushState(null, '', '/auth/create-pin-pro?step=3');
         setTimeout(() => {
           setLocation('/profile/setup-success'); // Redirection vers confirmation
         }, 2000);
@@ -208,6 +232,8 @@ const PinCreationProScreen: React.FC = () => {
       setStep('create');
       setError('');
       setConfirmPin(['', '', '', '', '', '']);
+      // Synchroniser l'URL avec l'étape
+      window.history.pushState(null, '', '/auth/create-pin-pro?step=1');
     } else {
       setLocation('/profile/setup-pro'); // Retour à la page précédente
     }
