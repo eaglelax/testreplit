@@ -143,7 +143,7 @@ const ProfileSetupSuccessScreen: React.FC = () => {
           transition={{ delay: 0.6 }}
         >
           <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-purple-600 to-orange-500 flex items-center justify-center">
-            <span className="text-white font-inter font-semibold text-lg">JK</span>
+            <span className="text-white font-inter font-semibold text-lg">JD</span>
           </div>
         </motion.div>
 
@@ -154,7 +154,7 @@ const ProfileSetupSuccessScreen: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
         >
-          <h1 className="font-manrope font-bold text-3xl text-white">Bienvenue Jean !</h1>
+          <h1 className="font-manrope font-bold text-3xl text-white">Bienvenue John !</h1>
         </motion.div>
 
         {/* Message de succès */}
