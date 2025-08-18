@@ -146,31 +146,7 @@ const GroupIntegrationSuccessScreen = () => {
       <div className="w-full max-w-md mx-auto relative z-10">
         {/* Success Animation Container */}
         <div className="relative text-center mb-8">
-          {/* Club O Logo Animation */}
-          <motion.div 
-            className="mb-6"
-            initial={{ opacity: 0, y: 30, scale: 0.8 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          >
-            <motion.div
-              animate={{ 
-                rotate: [0, 5, -5, 0],
-                scale: [1, 1.02, 1.02, 1]
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              <img 
-                src={clubOLogoUrl} 
-                alt="Club O Logo" 
-                className="w-24 h-24 object-contain scale-150 mx-auto"
-              />
-            </motion.div>
-          </motion.div>
+          
 
           {/* Group Avatar */}
           <motion.div 
