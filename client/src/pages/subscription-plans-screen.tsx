@@ -73,8 +73,8 @@ const SubscriptionPlansScreen = () => {
       price: "35 000",
       currency: "FCFA/mois",
       icon: UsersIcon,
-      iconBg: "bg-purple-100",
-      iconColor: "text-club-o-purple",
+      iconBg: "bg-orange-100",
+      iconColor: "text-club-o-orange",
       buttonText: "Choisir Pro",
       buttonStyle: "secondary",
       features: [
