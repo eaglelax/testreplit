@@ -56,6 +56,7 @@ const GroupIntegrationSuccessScreen = () => {
   const [currentStep, setCurrentStep] = useState(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const step = urlParams.get('step');
+    console.log('🔧 PAGE 24 - URL initial:', window.location.search, 'Step détecté:', step);
     return step ? parseInt(step, 10) : 1;
   });
 
@@ -64,8 +65,18 @@ const GroupIntegrationSuccessScreen = () => {
     const handlePopState = () => {
       const urlParams = new URLSearchParams(window.location.search);
       const step = urlParams.get('step');
+      console.log('🔧 PAGE 24 - PopState URL:', window.location.search, 'Step:', step);
       setCurrentStep(step ? parseInt(step, 10) : 1);
     };
+
+    // Vérifier immédiatement au chargement
+    const urlParams = new URLSearchParams(window.location.search);
+    const step = urlParams.get('step');
+    if (step) {
+      const newStep = parseInt(step, 10);
+      console.log('🔧 PAGE 24 - Mise à jour étape:', newStep);
+      setCurrentStep(newStep);
+    }
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -130,6 +141,9 @@ const GroupIntegrationSuccessScreen = () => {
   };
 
   const stepContent = getStepContent();
+  
+  // Debug des étapes
+  console.log('🔧 PAGE 24 - Étape actuelle:', currentStep, 'Configuration:', stepContent);
 
   // Configuration des particules de confetti avec plus d'éléments festifs
   const confettiParticles = Array.from({ length: 80 }, (_, i) => i);
