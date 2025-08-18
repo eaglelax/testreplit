@@ -255,8 +255,8 @@ const PinCreationScreen: React.FC = () => {
           {/* Progress Bar */}
           <div className="mb-6 px-4">
             <StepProgressBar 
-              currentStep={step === 'create' ? 1 : 2} 
-              totalSteps={2}
+              currentStep={step === 'create' ? 1 : step === 'confirm' ? 2 : 3} 
+              totalSteps={3}
               stepLabel="Étape"
               completedColor="bg-purple-600"
               stepColor="bg-purple-200"
