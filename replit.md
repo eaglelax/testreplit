@@ -1,9 +1,17 @@
 # Overview
 
-Club O is a premium services application designed to provide users with a unified platform for accessing various lifestyle services, including supermarkets, fast food, restaurants, hotels, nightlife, events, construction, automotive, and fashion. The project aims to offer a sophisticated user experience, starting with a unique "Tennis Ball Genesis" splash screen animation using official Club O assets.
+Club O is a premium services application designed to provide users with a unified platform for accessing various lifestyle services across 10 service families. The application features 259 complete screens across comprehensive user journeys (Nouveaux utilisateurs, Particuliers, Professionnels, Utilisation quotidienne). Key features include family account management with up to 14 sub-accounts, professional team management, and integrated payment solutions via Mobile Money and Visa cards.
+
+## Application Structure (259 Écrans Total)
+- **Phase I - Onboarding**: Nouveaux utilisateurs (écrans 1-10)
+- **Phase II - Parcours Particuliers**: Configuration et gestion familiale (écrans 11-24)  
+- **Phase III - Parcours Professionnels**: Configuration entreprise et équipe (écrans 25-34)
+- **Phase IV - Utilisation Quotidienne**: Interface principale et services
+- **10 Familles de Services**: Restauration, Hébergement, Supermarché, Bien-être, By Night, Construction, Automobile, Électroménager, Vêtements, Événementiel
 
 ## Recent Changes
-- PAGE 28 (UserProfileScreen): Created comprehensive user profile dashboard with header showing user info, plan status, and total savings; sub-accounts management with swipeable cards for active/suspended accounts; statistics section with savings, transactions, and account metrics; recent activity feed; FAB for quick account creation; full orange theme integration
+- **Document de Référence Intégré**: Tableau complet des 259 écrans Club O avec parcours utilisateur détaillés, types d'utilisateur, formules d'abonnement et informations système clés ajouté au replit.md
+- PAGE 28 (UserProfileScreen): Updated with white background and full orange theme conversion; comprehensive user profile dashboard with header showing user info, plan status, and total savings; sub-accounts management with swipeable cards for active/suspended accounts; statistics section with savings, transactions, and account metrics; recent activity feed; FAB for quick account creation
 - PAGE 27 (SubscriptionActiveScreen): Updated navigation to redirect to UserProfileScreen for both "Create Sub-accounts" and "Explore Services" buttons
 - SuperAdminMenu: Updated with PAGE 28 complete status, description, and slide structure
 
@@ -49,6 +57,34 @@ SuperAdmin Menu: Always update the floating menu (SuperAdminMenu.tsx) systematic
 - Respecter le style graphique spécifique à chaque groupe  
 - Maintenir la cohérence avec le gradient violet Club O (#492884 → #1C1636)
 - Utiliser les codes couleurs exacts pour tous les nouveaux écrans
+
+## Document de Référence - Écrans Club O
+
+### Types d'Utilisateur Définis
+- **Nouveau**: Utilisateur en cours d'onboarding (écrans 1-10)
+- **Particulier**: Compte familial avec jusqu'à 4 sous-comptes (écrans 11-24)
+- **Professionnel**: Compte entreprise avec jusqu'à 10 collaborateurs (écrans 25-34)
+- **Abonné**: Utilisateur actif avec abonnement validé
+- **Tous**: Fonctionnalités transversales
+
+### Informations Clés du Système
+- **259 écrans identifiés** au total dans l'application
+- **14 sous-comptes maximum** par compte principal
+- **10 familles de services** intégrées
+- **2 parcours utilisateur principaux** (Particulier/Professionnel)
+- **Paiements**: Mobile Money et Carte Visa (pas d'espèces)
+- **Formules Particulier**: 5k, 10k, 20k FCFA avec essai gratuit
+- **Formules Professionnel**: 25k, 50k, 100k FCFA avec validation admin
+
+### Parcours Utilisateur Détaillés
+#### I. Onboarding Nouveaux Utilisateurs (Écrans 1-10)
+1. Page téléchargement → 2. Page ouverture → 3a/3b. Présentation promesses → 4. Autorisation notifications → 5. Création compte → 6. Vérification compte → 7. Authentification réussie → 8. Présentation familles services → 9. Découverte application → 10. Choix profil utilisateur
+
+#### II. Parcours Particuliers (Écrans 11-24)
+11. Configuration profil particulier → 12. Création mot de passe → 13. Configuration réussie → 14. Rejoindre groupe → 15. Intégration réussie → 16. Souscription abonnement → 17. Règlement abonnement → 18. Activation abonnement → 19. Profil utilisateur → 20. Création sous-compte adulte → 22. Création sous-compte enfant → 24. Page d'accueil particulier
+
+#### III. Parcours Professionnels (Écrans 25-34)
+25. Configuration profil pro → 26. Création mot de passe pro → 27. Configuration réussie pro → 28. Souscription abonnement pro → 29. Règlement abonnement pro → 30. Activation abonnement pro → 31. Profil utilisateur pro → 32. Création collaborateur → 34. Page d'accueil pro
 
 # System Architecture
 
