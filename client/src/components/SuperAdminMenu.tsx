@@ -445,7 +445,15 @@ const SuperAdminMenu = () => {
   const lots = Array.from(new Set(pages.map(page => page.lot)));
 
   const navigateTo = (path: string) => {
+    console.log('🔀 SuperAdminMenu Navigation vers:', path);
     setLocation(path);
+    setIsOpen(false);
+  };
+
+  const navigateToStep = (path: string, step: number) => {
+    const fullPath = `${path}?step=${step}`;
+    console.log('🎯 SuperAdminMenu Navigation étape vers:', fullPath);
+    setLocation(fullPath);
     setIsOpen(false);
   };
 
@@ -588,8 +596,16 @@ const SuperAdminMenu = () => {
                                       {page.slides.map((slide) => (
                                         <motion.button
                                           key={slide.step}
-                                          onClick={() => navigateTo(slide.path || `${page.path}?step=${slide.step}`)}
-                                          className="px-2 py-1 bg-purple-600 hover:bg-purple-500 rounded text-white text-xs transition-all duration-200 font-medium shadow-sm"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            e.preventDefault();
+                                            if (slide.path) {
+                                              navigateTo(slide.path);
+                                            } else {
+                                              navigateToStep(page.path, slide.step);
+                                            }
+                                          }}
+                                          className="px-2 py-1 bg-purple-600 hover:bg-purple-500 rounded text-white text-xs transition-all duration-200 font-medium shadow-sm cursor-pointer"
                                           whileHover={{ scale: 1.05 }}
                                           whileTap={{ scale: 0.95 }}
                                           data-testid={`step-${slide.step}-${page.name}`}
