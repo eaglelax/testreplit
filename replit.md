@@ -17,6 +17,7 @@ Club O is a premium services application designed to provide users with a unifie
 - **Menu Flottant Amélioré**: Slide active surlignée en orange, ouverture automatique sur la page active avec scroll centré
 - **Logo Club O**: Remplacement du texte "leclub" par le logo officiel Club O avec filtre blanc sur PAGE 19 ProfileFormProScreen
 - **Navigation Étapes PAGE 20/21**: Correction navigation des étapes depuis menu flottant avec synchronisation URL et événements PopState pour les deux pages de création PIN
+- **Harmonisation Noms Ivoiriens**: Mise à jour complète des données utilisateur - Profil Particulier : Awa KOFFI, Profil Pro : Pierre KONAN (KONAN DIGITAL SARL), sous-comptes avec noms ivoiriens (Fatou KOFFI, Kouamé KOFFI)
 - **Menu Flottant Amélioré**: Accès direct à toutes les étapes via boutons navigables sans conditions depuis SuperAdminMenu avec animations et code couleur
 - **Navigation Directe Étapes**: Système de navigation immédiate vers n'importe quelle étape des pages multi-étapes depuis menu admin
 - **Composant StepProgressBar**: Barre progression réutilisable avec animation Framer Motion, couleurs personnalisables, support étapes multiples avec indicateur textuel centré

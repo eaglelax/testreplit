@@ -41,11 +41,11 @@ const UserProfileScreen = () => {
 
   const subAccounts = [
     {
-      id: "marie",
-      name: "Marie Dupont",
+      id: "fatou",
+      name: "Fatou KOFFI",
       type: "Adulte",
       status: "active",
-      avatar: "MD",
+      avatar: "FK",
       savings: "25 000 F",
       lastActive: "Il y a 2h",
       borderColor: "border-green-500",
@@ -54,11 +54,11 @@ const UserProfileScreen = () => {
       avatarColor: "text-blue-600"
     },
     {
-      id: "lucas",
-      name: "Lucas Dupont",
-      type: "Enfant (12 ans)",
+      id: "kouame",
+      name: "Kouamé KOFFI",
+      type: "Enfant (14 ans)",
       status: "active",
-      avatar: "LD",
+      avatar: "KK",
       limit: "50 000 F",
       used: "15 000 F",
       borderColor: "border-green-500",
@@ -68,10 +68,10 @@ const UserProfileScreen = () => {
     },
     {
       id: "team",
-      name: "Équipe Marketing",
+      name: "Équipe Digital",
       type: "Professionnel",
       status: "suspended",
-      avatar: "EM",
+      avatar: "ED",
       members: "5 collaborateurs",
       suspended: "2 jours",
       borderColor: "border-gray-400",
@@ -114,21 +114,21 @@ const UserProfileScreen = () => {
       amount: "-15 500 F",
       savings: "+2 500 F",
       time: "Il y a 2h",
-      account: "Marie Dupont"
+      account: "Fatou KOFFI"
     },
     {
       title: "Restaurant Chez Kader",
       amount: "-8 000 F",
       savings: "+1 200 F",
       time: "Hier",
-      account: "Jean Dupont"
+      account: "Awa KOFFI"
     },
     {
       title: "Pharmacie Nouvelle",
       amount: "-12 000 F",
       savings: "+1 800 F",
       time: "Avant-hier",
-      account: "Lucas Dupont"
+      account: "Kouamé KOFFI"
     }
   ];
 
@@ -152,7 +152,7 @@ const UserProfileScreen = () => {
                 transition={{ duration: 0.5, delay: 0.2, type: "spring" }}
               >
                 <div className="w-20 h-20 bg-club-o-orange rounded-full flex items-center justify-center text-white font-bold text-2xl border-4 border-club-o-orange">
-                  JD
+                  AK
                 </div>
                 {/* Badge Plan */}
                 <motion.div 
@@ -172,14 +172,14 @@ const UserProfileScreen = () => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
               >
-                <h1 className="text-2xl font-manrope font-bold text-gray-900">Jean Dupont</h1>
+                <h1 className="text-2xl font-manrope font-bold text-gray-900">Awa KOFFI</h1>
                 <p className="text-sm text-gray-600 flex items-center">
                   <PhoneIcon className="w-4 h-4 mr-1" />
-                  jean.dupont@email.com
+                  awa.koffi@email.com
                 </p>
                 <p className="text-sm text-gray-600 flex items-center">
                   <PhoneIcon className="w-4 h-4 mr-1" />
-                  +225 07 12 34 56 78
+                  +225 07 45 89 32 67
                 </p>
               </motion.div>
             </div>
