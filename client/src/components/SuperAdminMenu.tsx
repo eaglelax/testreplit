@@ -479,16 +479,21 @@ const SuperAdminMenu = () => {
 
   return (
     <>
-      {/* Bouton toggle pour masquer/afficher le menu */}
+      {/* Bouton toggle pour masquer/afficher le menu - DÉPLAÇABLE */}
       <motion.button
+        drag
+        dragElastic={0.1}
+        dragMomentum={false}
+        initial={{ x: window.innerWidth - 60, y: 8 }}
         onClick={() => setIsVisible(!isVisible)}
-        className={`fixed top-2 right-2 z-60 p-2 rounded-lg shadow-lg transition-all duration-200 text-xs font-mono ${
+        className={`fixed z-60 p-2 rounded-lg shadow-lg transition-all duration-200 text-xs font-mono cursor-move ${
           isVisible 
-            ? 'bg-red-600 hover:bg-red-700 text-white' 
+            ? 'bg-purple-600 hover:bg-purple-700 text-white' 
             : 'bg-gray-600 hover:bg-gray-500 text-gray-300'
         }`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
+        whileDrag={{ scale: 1.05 }}
         data-testid="menu-visibility-toggle"
         title={isVisible ? "Masquer le menu admin" : "Afficher le menu admin"}
       >
