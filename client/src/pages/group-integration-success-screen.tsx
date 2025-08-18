@@ -204,10 +204,6 @@ const GroupIntegrationSuccessScreen = () => {
                 Adhésion communauté DIAMANT confirmée
               </p>
             </div>
-
-            <p className="text-gray-600 text-base">
-              Bienvenue dans le groupe DIAMANT ! Vous faites maintenant partie de notre communauté premium.
-            </p>
           </motion.div>
 
           {/* Message de bienvenue expandable */}
