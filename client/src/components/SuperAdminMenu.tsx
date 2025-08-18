@@ -523,24 +523,20 @@ const SuperAdminMenu = () => {
         dragMomentum={false}
         initial={{ x: 0, y: 0 }}
         onClick={() => setIsVisible(!isVisible)}
-        className={`fixed top-2 right-2 z-[9999] p-2 rounded-lg shadow-lg transition-all duration-200 text-xs font-mono cursor-move ${
-          isVisible 
-            ? 'bg-purple-600/30 hover:bg-purple-700/40 text-white backdrop-blur-sm border border-purple-400/50' 
-            : 'bg-gray-600/20 hover:bg-gray-500/30 text-gray-300 backdrop-blur-sm border border-gray-400/30'
-        }`}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        whileDrag={{ scale: 1.05 }}
+        className="fixed top-2 right-2 z-[9999] cursor-move transition-all duration-200"
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+        whileDrag={{ scale: 1.1 }}
         data-testid="menu-visibility-toggle"
         title={isVisible ? "Masquer le menu admin" : "Afficher le menu admin"}
       >
         {isVisible ? (
-          <EyeIcon className="w-4 h-4" />
+          <EyeIcon className={`w-5 h-5 ${isVisible ? 'text-purple-500' : 'text-gray-400'}`} />
         ) : (
           <div className="relative">
-            <EyeIcon className="w-4 h-4 opacity-50" />
+            <EyeIcon className="w-5 h-5 text-gray-400 opacity-60" />
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-5 h-0.5 bg-gray-300 rotate-45"></div>
+              <div className="w-6 h-0.5 bg-gray-400 rotate-45"></div>
             </div>
           </div>
         )}
