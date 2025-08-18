@@ -173,34 +173,32 @@ const ProfileFormParticularScreen: React.FC = () => {
       }}
     >
       {/* Header avec logo et progress */}
-      <div className="bg-white/10 backdrop-blur-sm border-b border-white/20">
-        <div className="max-w-md mx-auto px-4 py-6">
-          
-          
-          {/* Progress bar */}
-          <motion.div 
-            className="mb-4"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-          >
-            <div className="flex justify-between items-center mb-2">
-              <div className="flex space-x-2 flex-1">
-                {[1, 2, 3, 4].map((step) => (
-                  <div 
-                    key={step}
-                    className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-                      step <= currentStep ? 'bg-white' : 'bg-white/30'
-                    }`}
-                  />
-                ))}
-              </div>
+      <div className="max-w-md mx-auto px-4 py-6">
+        
+        
+        {/* Progress bar */}
+        <motion.div 
+          className="mb-4"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+        >
+          <div className="flex justify-between items-center mb-2">
+            <div className="flex space-x-2 flex-1">
+              {[1, 2, 3, 4].map((step) => (
+                <div 
+                  key={step}
+                  className={`h-1 flex-1 rounded-full transition-all duration-300 ${
+                    step <= currentStep ? 'bg-white' : 'bg-white/30'
+                  }`}
+                />
+              ))}
             </div>
-            <p className="text-sm text-white/80 text-center">
-              Étape {currentStep} sur 4
-            </p>
-          </motion.div>
-        </div>
+          </div>
+          <p className="text-sm text-white/80 text-center">
+            Étape {currentStep} sur 4
+          </p>
+        </motion.div>
       </div>
       {/* Formulaire principal */}
       <div className="flex-1 flex items-center justify-center px-4 py-8">
