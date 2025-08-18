@@ -468,7 +468,7 @@ const SuperAdminMenu = () => {
 
   const navigateToStep = (path: string, step: number) => {
     const fullPath = `${path}?step=${step}`;
-    console.log('🎯 SuperAdminMenu Navigation étape vers:', fullPath);
+    console.log('SuperAdminMenu Navigation étape vers:', fullPath);
     
     // Forcer la navigation même si on est déjà sur la même page
     if (window.location.pathname === path.split('?')[0]) {

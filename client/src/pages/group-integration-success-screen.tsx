@@ -10,7 +10,8 @@ import {
   EnvelopeOpenIcon,
   ChevronDownIcon,
   ChevronUpIcon,
-  UserIcon
+  UserIcon,
+  HeartIcon
 } from "@heroicons/react/24/outline";
 import { useLocation } from "wouter";
 import clubOLogoUrl from "@assets/LOGO O 2025_Plan de travail 1 copie copy 6_1755414254711.png";
@@ -122,11 +123,10 @@ const GroupIntegrationSuccessScreen = () => {
         {Array.from({ length: 10 }, (_, i) => (
           <motion.div
             key={`heart-${i}`}
-            className="absolute text-red-400"
+            className="absolute"
             style={{
               left: `${Math.random() * 100}%`,
-              top: '-25px',
-              fontSize: `${Math.random() * 8 + 12}px`
+              top: '-25px'
             }}
             initial={{ 
               y: -25, 
@@ -146,7 +146,7 @@ const GroupIntegrationSuccessScreen = () => {
               ease: "easeOut"
             }}
           >
-            ♥
+            <HeartIcon className="w-4 h-4 text-red-400" strokeWidth={2} />
           </motion.div>
         ))}
       </div>
@@ -261,7 +261,7 @@ const GroupIntegrationSuccessScreen = () => {
                   
                   <div className="bg-gray-50 rounded-lg p-3">
                     <p className="text-gray-700 text-sm leading-relaxed">
-                      🎉 <strong>Félicitations et bienvenue !</strong>
+                      <strong>Félicitations et bienvenue !</strong>
                       <br /><br />
                       Vous venez de rejoindre le groupe DIAMANT, notre communauté la plus exclusive. En tant que membre particulier, vous bénéficiez désormais de :
                       <br /><br />
@@ -272,7 +272,7 @@ const GroupIntegrationSuccessScreen = () => {
                       <br /><br />
                       Votre prochaine étape : choisir votre formule d'abonnement pour activer tous vos avantages.
                       <br /><br />
-                      Encore bienvenue dans la famille Club O ! 💎
+                      Encore bienvenue dans la famille Club O !
                     </p>
                   </div>
                 </div>
@@ -300,7 +300,7 @@ const GroupIntegrationSuccessScreen = () => {
               iconColor: 'text-yellow-600',
               title: 'Adhésion Communauté',
               description: 'Membre actif du groupe DIAMANT',
-              badge: '💎',
+              badge: null,
               badgeColor: 'text-yellow-600',
               delay: 1.6
             },

@@ -52,7 +52,7 @@ const ProfileFormParticularScreen: React.FC = () => {
   useEffect(() => {
     const handleUrlChange = () => {
       const newStep = getStepFromURL();
-      console.log('🎯 PAGE 18 - Changement URL détecté:', { currentStep, newStep, url: window.location.href });
+      console.log('PAGE 18 - Changement URL détecté:', { currentStep, newStep, url: window.location.href });
       if (newStep !== currentStep && newStep >= 1 && newStep <= 4) {
         console.log('✅ PAGE 18 - Mise à jour étape:', newStep);
         setCurrentStep(newStep);
