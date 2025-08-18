@@ -47,11 +47,11 @@ const SuperAdminMenu = () => {
 
     // Lot 2 — Onboarding Complet
     { path: "/welcome", name: "PAGE 8 - WelcomeScreen", description: "Page d'accueil première visite", status: 'created', phase: 'MVP', lot: "Onboarding" },
-    { path: "/onboarding/promesses-particulier", name: "PAGE 9 - PromisesParticularScreen", description: "Promesses pour particuliers", status: 'created', phase: 'MVP', lot: "Onboarding" },
+    { path: "/onboarding/promesses-particulier", name: "PAGE 9 - PromisesParticularScreen", description: "Promesses pour particuliers + StepProgressBar standardisé", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/promesses-pro", name: "PAGE 10 - PromisesProScreen", description: "Promesses pour professionnels", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/permissions/notifications", name: "PAGE 11 - NotificationPermissionScreen", description: "Autorisation notifications", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/register", name: "PAGE 12 - SignUpScreen", description: "Création compte", status: 'created', phase: 'MVP', lot: "Onboarding" },
-    { path: "/auth/verify-otp", name: "PAGE 13 - OTPVerificationScreen", description: "Vérification code SMS", status: 'created', phase: 'MVP', lot: "Onboarding" },
+    { path: "/auth/verify-otp", name: "PAGE 13 - OTPVerificationScreen", description: "Vérification code SMS (barre d'étapes supprimée - écran unique)", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/auth/success", name: "PAGE 14 - AuthSuccessScreen", description: "Confirmation authentification", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/services", name: "PAGE 15 - ServiceFamiliesScreen", description: "Présentation 10 familles", status: 'created', phase: 'MVP', lot: "Onboarding" },
     { path: "/onboarding/discovery", name: "PAGE 16 - AppDiscoveryScreen", description: "Navigation libre limitée", status: 'created', phase: 'MVP', lot: "Onboarding" },
@@ -69,7 +69,7 @@ const SuperAdminMenu = () => {
     { 
       path: "/profile/setup-particulier", 
       name: "PAGE 18 - ProfileFormParticularScreen", 
-      description: "Formulaire profil particulier 4 étapes", 
+      description: "Formulaire profil particulier 4 étapes + StepProgressBar standardisé", 
       status: 'created', 
       phase: 'MVP', 
       lot: "Onboarding",
@@ -83,7 +83,7 @@ const SuperAdminMenu = () => {
     { 
       path: "/profile/setup-pro", 
       name: "PAGE 19 - ProfileFormProScreen", 
-      description: "Formulaire profil professionnel 7 étapes", 
+      description: "Formulaire profil professionnel (barre d'étapes supprimée - écran unique)", 
       status: 'created', 
       phase: 'MVP', 
       lot: "Onboarding",
@@ -100,7 +100,7 @@ const SuperAdminMenu = () => {
     { 
       path: "/auth/create-pin", 
       name: "PAGE 20 - PinCreationScreen", 
-      description: "Création code PIN sécurisé", 
+      description: "Création code PIN sécurisé + StepProgressBar standardisé", 
       status: 'created', 
       phase: 'MVP', 
       lot: "Onboarding",
@@ -113,7 +113,7 @@ const SuperAdminMenu = () => {
     { 
       path: "/auth/create-pin-pro", 
       name: "PAGE 21 - PinCreationProScreen", 
-      description: "PIN renforcé professionnel 6 chiffres", 
+      description: "PIN renforcé professionnel 6 chiffres + StepProgressBar standardisé", 
       status: 'created', 
       phase: 'MVP', 
       lot: "Onboarding",
