@@ -7,6 +7,7 @@ import {
   InformationCircleIcon,
   SparklesIcon
 } from "@heroicons/react/24/outline";
+import backgroundImage from "@assets/3_1755497706004.png";
 
 const JoinGroupScreen = () => {
   const [selectedOption, setSelectedOption] = useState<'diamant' | 'custom'>('diamant');
@@ -40,8 +41,19 @@ const JoinGroupScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-4">
-      <div className="w-full max-w-md mx-auto">
+    <div 
+      className="min-h-screen flex items-center justify-center p-4 relative"
+      style={{
+        backgroundImage: `url(${backgroundImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Overlay for content readability */}
+      <div className="absolute inset-0 bg-white/85 backdrop-blur-sm"></div>
+      
+      <div className="w-full max-w-md mx-auto relative z-10">
         {/* Header avec icône et titre */}
         <motion.div 
           className="text-center mt-[29px] mb-[29px]"
