@@ -49,7 +49,6 @@ const ConfettiParticle = ({ delay, color, startX }: { delay: number; color: stri
 
 const GroupIntegrationSuccessScreen = () => {
   const [, setLocation] = useLocation();
-  const [showConfetti, setShowConfetti] = useState(true);
   const [showMessage, setShowMessage] = useState(false);
   
   // Gestion des étapes via les paramètres d'URL
@@ -148,155 +147,170 @@ const GroupIntegrationSuccessScreen = () => {
   // Configuration des particules de confetti avec plus d'éléments festifs
   const confettiParticles = Array.from({ length: 80 }, (_, i) => i);
   const confettiColors = ['#492884', '#EC681F', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4', '#F97316'];
-  const confettiShapes = ['circle', 'square', 'triangle', 'star'];
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center p-4 relative overflow-hidden">
       {/* Animation de confetti festive améliorée */}
       {stepContent.showConfetti && (
         <div className="absolute inset-0 pointer-events-none z-30">
-        {confettiParticles.map((particle) => {
-          const shape = confettiShapes[Math.floor(Math.random() * confettiShapes.length)];
-          const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
-          const size = Math.random() * 8 + 4; // Tailles variées 4-12px
+          {confettiParticles.map((particle) => {
+            const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+            
+            return (
+              <ConfettiParticle
+                key={`confetti-${particle}`}
+                delay={Math.random() * 3}
+                color={color}
+                startX={Math.random() * 100}
+              />
+            );
+          })}
           
-          return (
-            <ConfettiParticle
-              key={`confetti-${particle}`}
-              delay={Math.random() * 3}
-              color={color}
-              startX={Math.random() * 100}
-            />
-          );
-        })}
-        
-        {/* Particules d'étoiles spéciales */}
-        {Array.from({ length: 15 }, (_, i) => (
-          <motion.div
-            key={`star-${i}`}
-            className="absolute"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: '-30px'
-            }}
-            initial={{ 
-              y: -30, 
-              scale: 0,
-              rotate: 0,
-              opacity: 1
-            }}
-            animate={{ 
-              y: window.innerHeight + 50,
-              scale: [0, 1.5, 1, 0.5, 0],
-              rotate: 1440,
-              opacity: [0, 1, 1, 0.5, 0]
-            }}
-            transition={{
-              duration: Math.random() * 5 + 4,
-              delay: Math.random() * 2.5,
-              ease: "easeOut"
-            }}
-          >
-            <StarIcon className="w-4 h-4 text-yellow-400" strokeWidth={2} />
-          </motion.div>
-        ))}
-        
-        {/* Particules en forme de cœur pour la célébration */}
-        {Array.from({ length: 10 }, (_, i) => (
-          <motion.div
-            key={`heart-${i}`}
-            className="absolute"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: '-25px'
-            }}
-            initial={{ 
-              y: -25, 
-              scale: 0,
-              rotate: 0,
-              opacity: 1
-            }}
-            animate={{ 
-              y: window.innerHeight + 30,
-              scale: [0, 1.2, 1, 0.6, 0],
-              rotate: Math.random() * 720,
-              opacity: [0, 1, 0.8, 0.3, 0]
-            }}
-            transition={{
-              duration: Math.random() * 4 + 3.5,
-              delay: Math.random() * 1.5,
-              ease: "easeOut"
-            }}
-          >
-            <HeartIcon className="w-4 h-4 text-red-400" strokeWidth={2} />
-          </motion.div>
-        ))}
+          {/* Particules d'étoiles spéciales */}
+          {Array.from({ length: 15 }, (_, i) => (
+            <motion.div
+              key={`star-${i}`}
+              className="absolute"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: '-30px'
+              }}
+              initial={{ 
+                y: -30, 
+                scale: 0,
+                rotate: 0,
+                opacity: 1
+              }}
+              animate={{ 
+                y: window.innerHeight + 50,
+                scale: [0, 1.5, 1, 0.5, 0],
+                rotate: 1440,
+                opacity: [0, 1, 1, 0.5, 0]
+              }}
+              transition={{
+                duration: Math.random() * 5 + 4,
+                delay: Math.random() * 2.5,
+                ease: "easeOut"
+              }}
+            >
+              <StarIcon className="w-4 h-4 text-yellow-400" strokeWidth={2} />
+            </motion.div>
+          ))}
+          
+          {/* Particules de coeurs flottants */}
+          {Array.from({ length: 12 }, (_, i) => (
+            <motion.div
+              key={`heart-${i}`}
+              className="absolute"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: '-20px'
+              }}
+              initial={{ 
+                y: -20, 
+                scale: 0,
+                rotate: 0,
+                opacity: 1
+              }}
+              animate={{ 
+                y: window.innerHeight + 30,
+                scale: [0, 1.2, 1, 0.6, 0],
+                rotate: Math.random() * 720,
+                opacity: [0, 1, 0.8, 0.3, 0]
+              }}
+              transition={{
+                duration: Math.random() * 4 + 3.5,
+                delay: Math.random() * 1.5,
+                ease: "easeOut"
+              }}
+            >
+              <HeartIcon className="w-4 h-4 text-red-400" strokeWidth={2} />
+            </motion.div>
+          ))}
         </div>
       )}
 
       <div className="w-full max-w-md mx-auto relative z-10">
-
+        {/* Indicateur d'étape */}
+        <div className="text-center mb-6 bg-white rounded-2xl p-4 shadow-md">
+          <h2 className="font-manrope font-bold text-xl text-gray-900 mb-2">
+            {stepContent.title}
+          </h2>
+          <div className="flex justify-center space-x-2">
+            {[1, 2, 3].map((step) => (
+              <div
+                key={step}
+                className={`w-3 h-3 rounded-full transition-colors ${
+                  step === currentStep
+                    ? 'bg-club-o-orange'
+                    : step < currentStep
+                    ? 'bg-club-o-purple'
+                    : 'bg-gray-300'
+                }`}
+              />
+            ))}
+          </div>
+          <p className="text-sm text-gray-600 mt-2">Étape {currentStep} sur 3</p>
+        </div>
 
         {/* Success Animation Container */}
-        <div className="relative text-center mb-8">
-
-
-          {/* Group Avatar */}
-          <motion.div 
-            className="mb-4"
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-          >
+        {stepContent.showAnimation && (
+          <div className="relative text-center mb-8">
+            {/* Group Avatar */}
             <motion.div 
-              className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full"
-              animate={{ scale: [1, 1.05, 1] }}
-              transition={{ duration: 2, ease: "easeInOut" }}
+              className="mb-4"
+              initial={{ opacity: 0, y: 20, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
             >
-              <StarIcon className="w-8 h-8 text-white" strokeWidth={1.5} />
+              <motion.div 
+                className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full"
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 2, ease: "easeInOut" }}
+              >
+                <StarIcon className="w-8 h-8 text-white" strokeWidth={1.5} />
+              </motion.div>
+              <div className="mt-2">
+                <span className="inline-block bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">
+                  Groupe DIAMANT
+                </span>
+              </div>
             </motion.div>
-            <div className="mt-2">
-              <span className="inline-block bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">
-                Groupe DIAMANT
-              </span>
-            </div>
-          </motion.div>
+          </div>
+        )}
 
-          {/* Confirmation et statut */}
+        {/* Statut et confirmation */}
+        {stepContent.showStatus && (
+          <div className="bg-white rounded-2xl p-6 shadow-md mb-6">
+            <div className="text-center space-y-4">
+              <div className="flex items-center justify-center space-x-2">
+                <UserIcon className="w-5 h-5 text-club-o-purple" />
+                <span className="text-sm font-medium text-club-o-purple bg-purple-50 px-3 py-1 rounded-full">
+                  Profil Particulier
+                </span>
+              </div>
+              
+              <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                <div className="flex items-center justify-center space-x-2">
+                  <CheckIcon className="w-5 h-5 text-green-600" />
+                  <span className="font-medium text-green-800">Confirmation groupe</span>
+                </div>
+                <p className="text-center text-green-700 text-sm mt-1">
+                  Adhésion communauté DIAMANT confirmée
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Message de bienvenue expandable */}
+        {stepContent.showMessage && (
           <motion.div 
-            className="space-y-3 mb-6"
+            className="mb-6"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.5, delay: 1, ease: "easeOut" }}
           >
-            <div className="flex items-center justify-center space-x-2 mb-2">
-              <UserIcon className="w-5 h-5 text-club-o-purple" />
-              <span className="text-sm font-medium text-club-o-purple bg-purple-50 px-3 py-1 rounded-full">
-                Profil Particulier
-              </span>
-            </div>
-            
-            
-            
-            <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
-              <div className="flex items-center justify-center space-x-2">
-                <CheckIcon className="w-5 h-5 text-green-600" />
-                <span className="font-medium text-green-800">Confirmation groupe</span>
-              </div>
-              <p className="text-center text-green-700 text-sm mt-1">
-                Adhésion communauté DIAMANT confirmée
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Message de bienvenue expandable */}
-          {stepContent.showMessage && (
-            <motion.div 
-              className="mb-6"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1, ease: "easeOut" }}
-            >
             <button
               onClick={handleReadMessage}
               className="w-full bg-gradient-to-r from-yellow-50 to-orange-50 border border-orange-200 rounded-lg p-4 hover:shadow-md transition-all duration-200"
@@ -356,130 +370,108 @@ const GroupIntegrationSuccessScreen = () => {
                 </div>
               </motion.div>
             )}
-            </motion.div>
-          )}
-        </div>
+          </motion.div>
+        )}
 
         {/* Benefits Cards */}
         {stepContent.showBenefits && (
           <div className="space-y-4 mb-8">
-          {[
-            {
-              icon: CurrencyDollarIcon,
-              iconBg: 'bg-green-100',
-              iconColor: 'text-green-600',
-              title: 'Économies Collectives',
-              description: "Jusqu'à 60% de remise sur vos achats groupés",
-              badge: '-60%',
-              badgeColor: 'text-club-o-orange',
-              delay: 1.4
-            },
-            {
-              icon: UsersIcon,
-              iconBg: 'bg-yellow-100',
-              iconColor: 'text-yellow-600',
-              title: 'Adhésion Communauté',
-              description: 'Membre actif du groupe DIAMANT',
-              badge: null,
-              badgeColor: 'text-yellow-600',
-              delay: 1.6
-            },
-            {
-              icon: SparklesIcon,
-              iconBg: 'bg-purple-100',
-              iconColor: 'text-purple-600',
-              title: 'IA Premium',
-              description: 'Recommandations personnalisées avancées',
-              badge: null,
-              delay: 1.8
-            },
-            {
-              icon: BoltIcon,
-              iconBg: 'bg-blue-100',
-              iconColor: 'text-blue-600',
-              title: 'Accès Prioritaire',
-              description: 'Nouvelles offres en avant-première',
-              badge: null,
-              delay: 2
-            }
-          ].map((benefit, index) => (
-            <motion.div 
-              key={index}
-              className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: benefit.delay, ease: "easeOut" }}
-              data-testid={`benefit-card-${index}`}
-            >
-              <div className="flex items-center space-x-3">
-                <div className={`w-10 h-10 ${benefit.iconBg} rounded-xl flex items-center justify-center`}>
-                  <benefit.icon className={`w-5 h-5 ${benefit.iconColor}`} strokeWidth={1.5} />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-medium text-gray-900">{benefit.title}</h3>
-                  <p className="text-sm text-gray-600">{benefit.description}</p>
-                </div>
-                {benefit.badge ? (
-                  <div className={`font-bold text-lg ${benefit.badgeColor}`}>
-                    {benefit.badge}
+            {[
+              {
+                icon: CurrencyDollarIcon,
+                iconBg: 'bg-green-100',
+                iconColor: 'text-green-600',
+                title: 'Économies Collectives',
+                description: "Jusqu'à 60% de remise sur vos achats groupés",
+                badge: '-60%',
+                badgeColor: 'text-club-o-orange',
+                delay: 1.4
+              },
+              {
+                icon: UsersIcon,
+                iconBg: 'bg-yellow-100',
+                iconColor: 'text-yellow-600',
+                title: 'Adhésion Communauté',
+                description: 'Membre actif du groupe DIAMANT',
+                badge: null,
+                badgeColor: 'text-yellow-600',
+                delay: 1.6
+              },
+              {
+                icon: SparklesIcon,
+                iconBg: 'bg-purple-100',
+                iconColor: 'text-purple-600',
+                title: 'IA Premium',
+                description: 'Recommandations personnalisées avancées',
+                badge: null,
+                delay: 1.8
+              },
+              {
+                icon: BoltIcon,
+                iconBg: 'bg-blue-100',
+                iconColor: 'text-blue-600',
+                title: 'Accès Prioritaire',
+                description: 'Nouvelles offres en avant-première',
+                badge: null,
+                delay: 2
+              }
+            ].map((benefit, index) => (
+              <motion.div 
+                key={index}
+                className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: benefit.delay, ease: "easeOut" }}
+                data-testid={`benefit-card-${index}`}
+              >
+                <div className="flex items-center space-x-3">
+                  <div className={`w-10 h-10 ${benefit.iconBg} rounded-xl flex items-center justify-center`}>
+                    <benefit.icon className={`w-5 h-5 ${benefit.iconColor}`} strokeWidth={1.5} />
                   </div>
-                ) : (
-                  <div className="w-6 h-6 bg-club-o-purple rounded-full flex items-center justify-center">
-                    <CheckIcon className="w-3 h-3 text-white" strokeWidth={2} />
+                  <div className="flex-1">
+                    <h3 className="font-medium text-gray-900">{benefit.title}</h3>
+                    <p className="text-sm text-gray-600">{benefit.description}</p>
                   </div>
-                )}
-              </div>
-            </motion.div>
-          ))}
+                  {benefit.badge ? (
+                    <div className={`font-bold text-lg ${benefit.badgeColor}`}>
+                      {benefit.badge}
+                    </div>
+                  ) : (
+                    <div className="w-6 h-6 bg-club-o-purple rounded-full flex items-center justify-center">
+                      <CheckIcon className="w-3 h-3 text-white" strokeWidth={2} />
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            ))}
           </div>
         )}
 
         {/* CTA Button - Souscription abonnement */}
         {stepContent.showSubscriptionButton && (
           <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 2.2, ease: "easeOut" }}
-        >
-          <motion.button 
-            onClick={handleChooseSubscription}
-            className="w-full bg-club-o-purple text-white font-medium py-4 px-6 rounded-2xl hover:bg-club-o-orange transition-all duration-200 shadow-lg"
-            whileHover={{ 
-              scale: 1.02,
-              boxShadow: '0 8px 25px rgba(73, 40, 132, 0.3)'
-            }}
-            whileTap={{ scale: 0.98 }}
-            data-testid="choose-subscription-button"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 2.2, ease: "easeOut" }}
           >
-            → Souscription abonnement
-          </motion.button>
-          
-          <p className="text-center text-sm text-gray-500 mt-2">
-            Activez vos avantages groupe DIAMANT
-          </p>
+            <motion.button 
+              onClick={handleChooseSubscription}
+              className="w-full bg-club-o-purple text-white font-medium py-4 px-6 rounded-2xl hover:bg-club-o-orange transition-all duration-200 shadow-lg"
+              whileHover={{ 
+                scale: 1.02,
+                boxShadow: '0 8px 25px rgba(73, 40, 132, 0.3)'
+              }}
+              whileTap={{ scale: 0.98 }}
+              data-testid="choose-subscription-button"
+            >
+              → Souscription abonnement
+            </motion.button>
+            
+            <p className="text-center text-sm text-gray-500 mt-2">
+              Activez vos avantages groupe DIAMANT
+            </p>
           </motion.div>
         )}
-
-        {/* Bouton Suivant */}
-        <motion.div 
-          className="text-center mt-6"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 2.4, ease: "easeOut" }}
-        >
-          <motion.button 
-            onClick={handleNext}
-            className="w-full bg-club-o-orange text-white font-medium py-3 px-6 rounded-xl hover:bg-club-o-purple transition-all duration-200"
-            whileHover={{ 
-              scale: 1.02,
-              boxShadow: '0 8px 25px rgba(236, 104, 31, 0.3)'
-            }}
-            whileTap={{ scale: 0.98 }}
-            data-testid="next-button"
-          >
-            Continuer
-          </motion.button>
-        </motion.div>
       </div>
     </div>
   );
