@@ -52,7 +52,9 @@ const ProfileFormParticularScreen: React.FC = () => {
   useEffect(() => {
     const handleUrlChange = () => {
       const newStep = getStepFromURL();
+      console.log('🎯 PAGE 18 - Changement URL détecté:', { currentStep, newStep, url: window.location.href });
       if (newStep !== currentStep && newStep >= 1 && newStep <= 4) {
+        console.log('✅ PAGE 18 - Mise à jour étape:', newStep);
         setCurrentStep(newStep);
       }
     };
@@ -60,13 +62,24 @@ const ProfileFormParticularScreen: React.FC = () => {
     // Écouter les changements d'URL
     window.addEventListener('popstate', handleUrlChange);
     
-    // Vérifier l'URL au montage du composant
-    handleUrlChange();
+    // Vérifier l'URL au montage du composant et à chaque changement externe
+    const checkUrl = () => {
+      const urlStep = getStepFromURL();
+      if (urlStep !== currentStep && urlStep >= 1 && urlStep <= 4) {
+        console.log('🔄 PAGE 18 - Synchronisation URL:', urlStep);
+        setCurrentStep(urlStep);
+      }
+    };
+    
+    // Vérifier immédiatement et périodiquement pour les changements programmatiques
+    checkUrl();
+    const intervalId = setInterval(checkUrl, 100);
 
     return () => {
       window.removeEventListener('popstate', handleUrlChange);
+      clearInterval(intervalId);
     };
-  }, [currentStep]);
+  }, []);
 
   const validateStep = (step: number): boolean => {
     const newErrors: Record<string, string> = {};
@@ -113,15 +126,7 @@ const ProfileFormParticularScreen: React.FC = () => {
     }
   };
 
-  // Écouter les changements d'URL pour synchroniser l'étape
-  React.useEffect(() => {
-    const handlePopState = () => {
-      setCurrentStep(getStepFromURL());
-    };
-    
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+
 
   const handleInputChange = (field: keyof FormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
