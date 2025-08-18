@@ -83,19 +83,10 @@ const SuperAdminMenu = () => {
     { 
       path: "/profile/setup-pro", 
       name: "PAGE 19 - ProfileFormProScreen", 
-      description: "Formulaire profil professionnel (barre d'étapes supprimée - écran unique)", 
+      description: "Formulaire profil professionnel (écran unique, pas d'étapes)", 
       status: 'created', 
       phase: 'MVP', 
-      lot: "Onboarding",
-      slides: [
-        { step: 1, name: "Identité", path: "/profile/setup-pro?step=1" },
-        { step: 2, name: "Contact", path: "/profile/setup-pro?step=2" },
-        { step: 3, name: "Adresse", path: "/profile/setup-pro?step=3" },
-        { step: 4, name: "Localisation", path: "/profile/setup-pro?step=4" },
-        { step: 5, name: "Besoins", path: "/profile/setup-pro?step=5" },
-        { step: 6, name: "Équipe", path: "/profile/setup-pro?step=6" },
-        { step: 7, name: "Documents", path: "/profile/setup-pro?step=7" }
-      ]
+      lot: "Onboarding"
     },
     { 
       path: "/auth/create-pin", 
