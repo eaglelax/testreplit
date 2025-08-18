@@ -9,6 +9,7 @@ import {
   XCircleIcon,
   FingerPrintIcon
 } from '@heroicons/react/24/outline';
+import StepProgressBar from '../components/StepProgressBar';
 
 const PinCreationScreen: React.FC = () => {
   const [, setLocation] = useLocation();
@@ -222,6 +223,18 @@ const PinCreationScreen: React.FC = () => {
         transition={{ duration: 0.6 }}
       >
         <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+          {/* Progress Bar */}
+          <div className="mb-6 px-4">
+            <StepProgressBar 
+              currentStep={step === 'create' ? 1 : 2} 
+              totalSteps={2}
+              stepLabel="Étape"
+              completedColor="bg-purple-600"
+              stepColor="bg-purple-200"
+              textColor="text-purple-600"
+            />
+          </div>
+          
           {/* Header */}
           <div className="text-center mb-6">
             <div className="w-12 h-12 mx-auto bg-purple-100 rounded-full flex items-center justify-center mb-4">

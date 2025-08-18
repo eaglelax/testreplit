@@ -10,6 +10,7 @@ import {
   InformationCircleIcon,
   LockClosedIcon
 } from '@heroicons/react/24/outline';
+import StepProgressBar from '../components/StepProgressBar';
 
 const PinCreationProScreen: React.FC = () => {
   const [, setLocation] = useLocation();
@@ -290,6 +291,18 @@ const PinCreationProScreen: React.FC = () => {
         transition={{ duration: 0.6, delay: 0.2 }}
       >
         <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+          {/* Progress Bar */}
+          <div className="mb-6 px-4">
+            <StepProgressBar 
+              currentStep={step === 'create' ? 1 : 2} 
+              totalSteps={2}
+              stepLabel="Étape"
+              completedColor="bg-orange-600"
+              stepColor="bg-orange-200"
+              textColor="text-orange-600"
+            />
+          </div>
+          
           {/* Header */}
           <div className="text-center mb-6">
             <div className="w-16 h-16 mx-auto bg-orange-50 rounded-full flex items-center justify-center mb-4">

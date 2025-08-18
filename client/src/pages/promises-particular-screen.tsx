@@ -173,20 +173,23 @@ const PromisesParticularScreen = () => {
           ))}
         </motion.div>
       </div>
-      {/* Pagination dots */}
-      <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 flex space-x-3 mt-[20px] mb-[20px]">
-        {Array.from({ length: totalSlides }).map((_, index) => (
-          <button
-            key={index}
-            onClick={() => handleSlideChange(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${
-              index === currentSlide
-                ? 'bg-club-o-orange scale-125'
-                : 'bg-club-o-purple opacity-40'
-            }`}
-            data-testid={`pagination-dot-${index}`}
-          />
-        ))}
+      {/* Progress bar with steps */}
+      <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 w-full max-w-md px-8">
+        <div className="flex justify-between items-center mb-2">
+          <div className="flex space-x-2 flex-1">
+            {Array.from({ length: totalSlides }).map((_, index) => (
+              <div 
+                key={index}
+                className={`h-1 flex-1 rounded-full transition-all duration-300 ${
+                  index <= currentSlide ? 'bg-white' : 'bg-white/30'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+        <p className="text-sm text-white/80 text-center">
+          Étape {currentSlide + 1} sur {totalSlides}
+        </p>
       </div>
       {/* CTA Button */}
       <div className="absolute bottom-6 left-6 right-6">

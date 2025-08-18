@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ShieldCheckIcon, InformationCircleIcon } from "@heroicons/react/24/outline";
+import StepProgressBar from '../components/StepProgressBar';
 
 const OTPVerificationScreen = () => {
   const [otp, setOtp] = useState<string[]>(new Array(6).fill(""));
@@ -127,6 +128,18 @@ const OTPVerificationScreen = () => {
       >
         {/* Card Container */}
         <div className="bg-white rounded-3xl p-8 shadow-2xl border border-gray-100">
+          {/* Progress Bar */}
+          <div className="mb-6 px-4">
+            <StepProgressBar 
+              currentStep={1} 
+              totalSteps={1}
+              stepLabel="Vérification"
+              completedColor="bg-club-o-orange"
+              stepColor="bg-orange-200"
+              textColor="text-club-o-orange"
+            />
+          </div>
+          
           {/* Header */}
           <div className="text-center mb-8">
             {/* Icon */}

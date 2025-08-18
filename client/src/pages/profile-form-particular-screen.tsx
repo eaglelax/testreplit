@@ -9,6 +9,7 @@ import {
   CheckIcon 
 } from '@heroicons/react/24/outline';
 import backgroundImage from '@assets/13_1755501193323.png';
+import StepProgressBar from '../components/StepProgressBar';
 
 interface FormData {
   firstName: string;
@@ -177,28 +178,10 @@ const ProfileFormParticularScreen: React.FC = () => {
         
         
         {/* Progress bar */}
-        <motion.div 
-          className="mb-4"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-        >
-          <div className="flex justify-between items-center mb-2">
-            <div className="flex space-x-2 flex-1">
-              {[1, 2, 3, 4].map((step) => (
-                <div 
-                  key={step}
-                  className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-                    step <= currentStep ? 'bg-white' : 'bg-white/30'
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-          <p className="text-sm text-white/80 text-center">
-            Étape {currentStep} sur 4
-          </p>
-        </motion.div>
+        <StepProgressBar 
+          currentStep={currentStep} 
+          totalSteps={4} 
+        />
       </div>
       {/* Formulaire principal */}
       <div className="flex-1 flex items-center justify-center px-4 py-8">

@@ -243,8 +243,7 @@ const ProfileFormProScreen: React.FC = () => {
           </div>
         </div>
         
-        {/* Progress Bar */}
-        <div className="h-1 bg-gradient-to-r from-white to-white/50"></div>
+
       </div>
 
       <div className="max-w-2xl mx-auto p-6 space-y-8">

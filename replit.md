@@ -9,6 +9,10 @@ Club O is a premium services application designed to provide users with a unifie
 - **10 Familles de Services**: Restauration, Hébergement, Supermarché, Bien-être, By Night, Construction, Automobile, Électroménager, Vêtements, Événementiel
 
 ## Recent Changes
+- **Standardisation Barres d'Étapes**: Créé composant StepProgressBar réutilisable basé sur PAGE 18 et appliqué sur toutes pages multi-étapes (PAGE 18 ProfileFormParticularScreen, PAGE 19 ProfileFormProScreen, PromisesParticularScreen, OTPVerificationScreen, PinCreationScreen, PinCreationProScreen) pour cohérence visuelle uniforme
+- **PAGE 18 (ProfileFormParticularScreen)**: Suppression cadre transparent header et intégration composant StepProgressBar standardisé
+- **PAGE 19 (ProfileFormProScreen)**: Suppression barre décorative remplacée par système standardisé
+- **Composant StepProgressBar**: Barre progression réutilisable avec animation Framer Motion, couleurs personnalisables, support étapes multiples avec indicateur textuel centré
 - **Chronologie Officielle Intégrée**: Structure complète des 191 écrans Club O organisés en 3 phases de développement (MVP Core 88 écrans, Extension Services 50 écrans, Optimisation 53 écrans) avec lots précis et timing
 - **Numérotation Pages Corrigée**: PAGE 14 = AuthSuccessScreen (/auth/success) selon chronologie officielle définitive
 - **PAGE 14 (AuthSuccessScreen)**: Intégration image d'arrière-plan avec overlay violet Club O pour préserver lisibilité et identité visuelle
