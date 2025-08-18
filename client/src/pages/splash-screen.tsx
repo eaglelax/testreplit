@@ -117,7 +117,7 @@ const SplashScreen = () => {
           className="text-center space-y-3"
           data-testid="welcome-message"
         >
-          <h1 className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-manrope font-bold px-4">Bienvenue dans Le Club O</h1>
+          <h1 className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-manrope font-bold px-4">Bienvenue !</h1>
         </motion.div>
 
         {/* Bouton PASSER (apparaît après 10 secondes) */}
