@@ -1,17 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
-import { UserIcon, UsersIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
+import { UserIcon, UsersIcon, CheckCircleIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 
 const ProfileTypeScreen: React.FC = () => {
   const [, setLocation] = useLocation();
+  const [selectedProfile, setSelectedProfile] = useState<'particulier' | 'professionnel' | null>(null);
 
   const handleParticulierClick = () => {
-    setLocation('/profile/setup-particulier');
+    setSelectedProfile('particulier');
   };
 
   const handleProClick = () => {
-    setLocation('/profile/setup-pro');
+    setSelectedProfile('professionnel');
+  };
+
+  const handleContinue = () => {
+    if (selectedProfile === 'particulier') {
+      setLocation('/profile/setup-particulier');
+    } else if (selectedProfile === 'professionnel') {
+      setLocation('/profile/setup-pro');
+    }
   };
 
   return (
@@ -45,16 +54,27 @@ const ProfileTypeScreen: React.FC = () => {
             <h1 className="font-bold text-3xl md:text-4xl lg:text-5xl text-white mb-4">
               Choisissez votre profil
             </h1>
-            <p className="text-lg text-gray-200 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-200 max-w-2xl mx-auto mb-4">
               Sélectionnez le type de compte qui correspond le mieux à vos besoins pour une expérience personnalisée
             </p>
+            <div className="flex items-center justify-center space-x-2 text-gray-300">
+              <span className="text-sm">Étape 1</span>
+              <ArrowRightIcon className="w-4 h-4" />
+              <span className="text-sm opacity-60">Configuration profil</span>
+              <ArrowRightIcon className="w-4 h-4" />
+              <span className="text-sm opacity-60">Bifurcation parcours</span>
+            </div>
           </motion.div>
 
           {/* Profile Cards */}
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* Particulier Card */}
             <motion.div 
-              className="bg-white rounded-3xl border-2 border-gray-200 p-8 relative cursor-pointer transition-all duration-200 hover:border-purple-400 hover:shadow-xl hover:scale-105"
+              className={`bg-white rounded-3xl border-2 p-8 relative cursor-pointer transition-all duration-200 hover:shadow-xl hover:scale-105 ${
+                selectedProfile === 'particulier' 
+                  ? 'border-purple-400 shadow-xl ring-4 ring-purple-100' 
+                  : 'border-gray-200 hover:border-purple-400'
+              }`}
               onClick={handleParticulierClick}
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
@@ -63,6 +83,14 @@ const ProfileTypeScreen: React.FC = () => {
               whileTap={{ scale: 0.98 }}
               data-testid="card-particulier"
             >
+              {/* Selection indicator */}
+              {selectedProfile === 'particulier' && (
+                <div className="absolute -top-3 -right-3">
+                  <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                    <CheckCircleIcon className="w-5 h-5 text-white" />
+                  </div>
+                </div>
+              )}
               {/* Icon */}
               <div className="flex justify-center mb-6">
                 <div className="w-20 h-20 bg-purple-50 rounded-2xl flex items-center justify-center">
@@ -108,21 +136,21 @@ const ProfileTypeScreen: React.FC = () => {
                 <div className="text-sm text-gray-500">par mois</div>
               </div>
 
-              {/* CTA Button */}
-              <motion.button 
-                className="w-full py-4 px-6 text-white font-medium rounded-xl transition-all duration-300 hover:shadow-lg"
-                style={{ backgroundColor: '#492884' }}
-                whileHover={{ backgroundColor: '#EC681F', scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                data-testid="button-particulier"
-              >
-                Choisir Particulier
-              </motion.button>
+              {/* Profile type tag */}
+              <div className="text-center">
+                <span className="inline-block px-4 py-2 bg-purple-50 text-purple-700 rounded-full text-sm font-medium">
+                  Configuration Simple
+                </span>
+              </div>
             </motion.div>
 
             {/* Professionnel Card */}
             <motion.div 
-              className="bg-white rounded-3xl border-2 border-gray-200 p-8 relative cursor-pointer transition-all duration-200 hover:border-orange-400 hover:shadow-xl hover:scale-105"
+              className={`bg-white rounded-3xl border-2 p-8 relative cursor-pointer transition-all duration-200 hover:shadow-xl hover:scale-105 ${
+                selectedProfile === 'professionnel' 
+                  ? 'border-orange-400 shadow-xl ring-4 ring-orange-100' 
+                  : 'border-gray-200 hover:border-orange-400'
+              }`}
               onClick={handleProClick}
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
@@ -131,12 +159,22 @@ const ProfileTypeScreen: React.FC = () => {
               whileTap={{ scale: 0.98 }}
               data-testid="card-professionnel"
             >
-              {/* Pro Badge */}
-              <div className="absolute -top-3 -right-3">
-                <div className="text-white px-3 py-1 rounded-full text-xs font-medium tracking-wider" style={{ backgroundColor: '#EC681F' }}>
-                  PRO
+              {/* Selection indicator */}
+              {selectedProfile === 'professionnel' && (
+                <div className="absolute -top-3 -right-3">
+                  <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
+                    <CheckCircleIcon className="w-5 h-5 text-white" />
+                  </div>
                 </div>
-              </div>
+              )}
+              {/* Pro Badge - only show if not selected */}
+              {selectedProfile !== 'professionnel' && (
+                <div className="absolute -top-3 -right-3">
+                  <div className="text-white px-3 py-1 rounded-full text-xs font-medium tracking-wider" style={{ backgroundColor: '#EC681F' }}>
+                    PRO
+                  </div>
+                </div>
+              )}
 
               {/* Icon */}
               <div className="flex justify-center mb-6">
@@ -183,29 +221,69 @@ const ProfileTypeScreen: React.FC = () => {
                 <div className="text-sm text-gray-500">par mois</div>
               </div>
 
-              {/* CTA Button */}
-              <motion.button 
-                className="w-full py-4 px-6 text-white font-medium rounded-xl transition-all duration-300 hover:shadow-lg"
-                style={{ backgroundColor: '#EC681F' }}
-                whileHover={{ filter: 'brightness(1.1)', scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                data-testid="button-professionnel"
-              >
-                Choisir Professionnel
-              </motion.button>
+              {/* Profile type tag */}
+              <div className="text-center">
+                <span className="inline-block px-4 py-2 bg-orange-50 text-orange-700 rounded-full text-sm font-medium">
+                  Configuration Avancée
+                </span>
+              </div>
             </motion.div>
           </div>
 
-          {/* Footer Note */}
+          {/* Continue Button */}
+          {selectedProfile && (
+            <motion.div 
+              className="flex justify-center mt-12"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
+            >
+              <motion.button
+                onClick={handleContinue}
+                className="px-12 py-4 bg-white text-gray-900 font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                data-testid="button-suivant"
+              >
+                <div className="flex items-center space-x-3">
+                  <span>SUIVANT</span>
+                  <ArrowRightIcon className="w-5 h-5" />
+                </div>
+              </motion.button>
+            </motion.div>
+          )}
+
+          {/* Bifurcation Info */}
           <motion.div 
             className="text-center mt-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
+            transition={{ delay: 1.0, duration: 0.6 }}
           >
-            <p className="text-gray-500 text-sm max-w-md mx-auto">
-              Vous pourrez changer de type de compte à tout moment depuis votre profil
-            </p>
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 max-w-2xl mx-auto">
+              <h3 className="text-white font-semibold mb-3">Bifurcation du parcours</h3>
+              <div className="grid md:grid-cols-2 gap-4 text-sm">
+                <div className="bg-purple-500/20 rounded-lg p-3">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <UserIcon className="w-4 h-4 text-purple-300" />
+                    <span className="text-purple-200 font-medium">Particulier</span>
+                  </div>
+                  <p className="text-gray-300">→ Configuration familiale simple</p>
+                  <p className="text-gray-300">→ Gestion jusqu'à 4 sous-comptes</p>
+                </div>
+                <div className="bg-orange-500/20 rounded-lg p-3">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <UsersIcon className="w-4 h-4 text-orange-300" />
+                    <span className="text-orange-200 font-medium">Professionnel</span>
+                  </div>
+                  <p className="text-gray-300">→ Configuration équipe avancée</p>
+                  <p className="text-gray-300">→ Gestion jusqu'à 10 collaborateurs</p>
+                </div>
+              </div>
+              <p className="text-gray-400 text-xs mt-4">
+                Vous pourrez changer de type de compte à tout moment depuis votre profil
+              </p>
+            </div>
           </motion.div>
         </div>
       </div>
