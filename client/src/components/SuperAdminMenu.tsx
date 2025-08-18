@@ -554,16 +554,16 @@ const SuperAdminMenu = () => {
             exit={{ opacity: 0, scale: 0.8 }}
             transition={{ duration: 0.3 }}
             onClick={() => setIsOpen(!isOpen)}
-            className="fixed top-4 left-4 z-50 bg-red-600 hover:bg-red-700 text-white p-3 rounded-full shadow-lg transition-colors cursor-move"
+            className="fixed top-4 left-4 z-50 cursor-move transition-colors"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             whileDrag={{ scale: 1.05 }}
             data-testid="super-admin-toggle"
           >
             {isOpen ? (
-              <XMarkIcon className="w-6 h-6" />
+              <XMarkIcon className="w-6 h-6 text-red-500" />
             ) : (
-              <CogIcon className="w-6 h-6" />
+              <CogIcon className="w-6 h-6 text-red-500" />
             )}
           </motion.button>
         )}
