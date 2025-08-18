@@ -145,11 +145,7 @@ const SuperAdminMenu = () => {
       description: "Confirmation création profil avec animations", 
       status: 'created', 
       phase: 'MVP', 
-      lot: "Onboarding",
-      slides: [
-        { step: 1, name: "Succès", path: "/profile/setup-success" },
-        { step: 2, name: "Redirection", path: "/profile/setup-success" }
-      ]
+      lot: "Onboarding"
     },
     { 
       path: "/groups/join", 
@@ -177,12 +173,7 @@ const SuperAdminMenu = () => {
       description: "Choix formules abonnement avec comparatif détaillé", 
       status: 'created', 
       phase: 'MVP', 
-      lot: "Onboarding",
-      slides: [
-        { step: 1, name: "Présentation plans", path: "/subscriptions/plans" },
-        { step: 2, name: "Comparatif détaillé", path: "/subscriptions/plans" },
-        { step: 3, name: "FAQ & CTA final", path: "/subscriptions/plans" }
-      ]
+      lot: "Onboarding"
     },
     { 
       path: "/payments/subscription", 
@@ -190,12 +181,7 @@ const SuperAdminMenu = () => {
       description: "Paiement abonnement avec moyens de paiement locaux", 
       status: 'created', 
       phase: 'MVP', 
-      lot: "Onboarding",
-      slides: [
-        { step: 1, name: "Récap plan", path: "/payments/subscription" },
-        { step: 2, name: "Moyens de paiement", path: "/payments/subscription" },
-        { step: 3, name: "Confirmation", path: "/payments/subscription" }
-      ]
+      lot: "Onboarding"
     },
     { 
       path: "/subscriptions/active", 
@@ -203,12 +189,7 @@ const SuperAdminMenu = () => {
       description: "Confirmation activation abonnement avec animations et confettis", 
       status: 'created', 
       phase: 'MVP', 
-      lot: "Onboarding",
-      slides: [
-        { step: 1, name: "Animation succès", path: "/subscriptions/active" },
-        { step: 2, name: "Bénéfices débloqués", path: "/subscriptions/active" },
-        { step: 3, name: "Actions rapides", path: "/subscriptions/active" }
-      ]
+      lot: "Onboarding"
     },
 
     // Lot 3 — Profils & Sous-comptes
@@ -218,12 +199,7 @@ const SuperAdminMenu = () => {
       description: "Dashboard profil utilisateur avec sous-comptes et statistiques", 
       status: 'created', 
       phase: 'MVP', 
-      lot: "Profils",
-      slides: [
-        { step: 1, name: "Profil principal", path: "/profile/home" },
-        { step: 2, name: "Gestion sous-comptes", path: "/profile/home" },
-        { step: 3, name: "Statistiques", path: "/profile/home" }
-      ]
+      lot: "Profils"
     },
     { path: "/profile/subaccounts/adult/new", name: "CreateSubAccountAdultScreen", description: "Création sous-compte adulte", status: 'placeholder', phase: 'MVP', lot: "Profils" },
     { path: "/profile/subaccounts/child/new", name: "CreateSubAccountChildScreen", description: "Création sous-compte enfant", status: 'placeholder', phase: 'MVP', lot: "Profils" },
