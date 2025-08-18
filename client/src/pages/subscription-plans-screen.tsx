@@ -179,7 +179,7 @@ const SubscriptionPlansScreen = () => {
           </motion.div>
           
           <h1 className="font-manrope font-bold text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
-            Choisissez votre plan Club O
+            Choisissez votre plan <span className="text-club-o-orange">Club O</span>
           </h1>
           
           <p className="font-inter text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
