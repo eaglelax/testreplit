@@ -400,9 +400,7 @@ const AppDiscoveryScreen: React.FC = () => {
             <p className="text-xs text-gray-500">
               Plus de {services.reduce((total, service) => total + service.partners, 0)} partenaires vous attendent
             </p>
-            <p className="text-xs text-orange-600 font-medium">
-              Exploration avant engagement • Abonné potentiel
-            </p>
+
           </div>
         </motion.div>
 
